@@ -83,7 +83,9 @@ def nombres_ruta(ruta):
 # 🚀 CASO DE PRUEBA: SISTEMA REACTIVO VS ANTICIPATORIO
 # ==========================================
 # Vamos a simular un viaje en HORA PICO MATUTINA (7:00 AM)
-fecha_viaje = "2026-01-13"  # Día laboral del caso de prueba original
+# Día laboral del caso de prueba: el último día laboral del dataset (antes era fijo,
+# 2026-01-13, y fallaba con otra ventana de simulación; README.md, Sección 19.4).
+fecha_viaje = df_contexto.loc[df_contexto['tipo_dia'] == 'laboral', 'fecha'].max().strftime("%Y-%m-%d")
 hora_viaje = 7
 horizonte_viaje = MINUTOS_BLOQUE  # la IA proyecta el bloque siguiente
 origen = "Pantitlán"

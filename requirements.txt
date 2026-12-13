@@ -9,3 +9,7 @@ joblib==1.5.3
 matplotlib==3.10.8
 seaborn==0.13.2
 streamlit==1.64.0
+
+# Sección 17 (gráfica dirigida): el simulador usa scipy.sparse. Entorno de prueba con
+# Python 3.15: pandas 3.1.2, numpy 2.5.5, networkx 3.7, scikit-learn 1.10.0, scipy 1.18.1.
+scipy

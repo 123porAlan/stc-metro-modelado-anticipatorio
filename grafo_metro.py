@@ -2,6 +2,9 @@ import pandas as pd
 import networkx as nx
 import matplotlib.pyplot as plt
 
+from parametros_red import (linea_de_nodo, trenes_por_hora_por_linea, caminata_transbordo_min,
+                            espera_media_anden_min)
+
 
 def gtfs_time_to_seconds(time_str):
     """Convierte el formato HH:MM:SS de GTFS a segundos totales, soportando > 24h."""
@@ -29,8 +32,10 @@ estaciones_metro = df_stops[
     df_stops["stop_id"].isin(df_stop_times_metro["stop_id"].unique())
 ]
 
-# 2. Construcción del Grafo (Nodos)
-G_metro = nx.Graph()
+# 2. Construcción de la gráfica (nodos)
+# Gráfica DIRIGIDA (ver README.md, Sección 17.1): cada tramo físico es un par de arcos, uno
+# por sentido, con su propio tiempo y, en el simulador, su propia carga y su propio V/C.
+G_metro = nx.DiGraph()
 posiciones = {}
 
 for index, row in estaciones_metro.iterrows():
@@ -64,7 +69,7 @@ for trip_id, group in df_stop_times_metro.groupby("trip_id"):
         origen = paradas[i]["stop_id"]
         destino = paradas[i + 1]["stop_id"]
 
-        # Conectamos la parada actual con la siguiente (si no existe la arista, se crea)
+        # Arco en el sentido del viaje (si no existe, se crea)
         if not G_metro.has_edge(origen, destino):
             G_metro.add_edge(origen, destino)
 
@@ -76,9 +81,7 @@ for trip_id, group in df_stop_times_metro.groupby("trip_id"):
 
             # Filtramos deltas ilógicos (menores a 0 o mayores a 30 mins entre dos estaciones)
             if 0 < delta_segundos < 1800:
-                tramo = tuple(
-                    sorted((origen, destino))
-                )  # Usamos sorted para grafos no dirigidos
+                tramo = (origen, destino)  # gráfica dirigida: el sentido importa
                 if tramo not in tiempos_tramos:
                     tiempos_tramos[tramo] = []
                 tiempos_tramos[tramo].append(delta_segundos)
@@ -92,7 +95,21 @@ for (nodo1, nodo2), tiempos in tiempos_tramos.items():
             tiempo_promedio_segundos / 60, 2
         )
 
-print(f"Aristas (Conexiones) creadas y pesadas: {G_metro.number_of_edges()}")
+# Arcos sin tiempo válido en el GTFS: toman el del sentido contrario.
+sin_tiempo = [(u, v) for u, v, d in G_metro.edges(data=True) if "tiempo_minutos" not in d]
+for u, v in sin_tiempo:
+    if "tiempo_minutos" in G_metro.get_edge_data(v, u, {}):
+        G_metro[u][v].update(weight=G_metro[v][u]["weight"], tiempo_minutos=G_metro[v][u]["tiempo_minutos"])
+# El Metro opera en ambos sentidos: si el GTFS solo trae uno, se agrega el contrario con el
+# mismo tiempo.
+sin_reverso = [(u, v) for u, v in G_metro.edges() if not G_metro.has_edge(v, u)]
+for u, v in sin_reverso:
+    G_metro.add_edge(v, u, **G_metro[u][v])
+for u, v, d in G_metro.edges(data=True):
+    d["tipo"] = "tramo"
+print(f"Arcos sin tiempo propio (toman el del sentido contrario): {len(sin_tiempo)}")
+print(f"Arcos agregados por faltar el sentido contrario en el GTFS: {len(sin_reverso)}")
+print(f"Arcos de línea (dos por tramo físico) creados y pesados: {G_metro.number_of_edges()}")
 
 # Para verificar que funcionó, imprimimos una muestra de las aristas con sus pesos
 print("\nMuestra de conexiones y tiempos base (sin congestión):")
@@ -116,27 +133,38 @@ for n, data in G_metro.nodes(data=True):
         estaciones_por_nombre[nombre] = []
     estaciones_por_nombre[nombre].append(n)
 
+# Costo de cada arco de transbordo a -> b = caminata entre andenes (diferenciada por
+# estación) + espera media en el andén de la línea de b (mitad de su intervalo entre
+# trenes). Comentario D del asesor; supuestos en parametros_red.py y README.md, Sección 17.3.
+trenes_hora = trenes_por_hora_por_linea(G_metro)
+
 transbordos_creados = 0
 for nombre, andenes in estaciones_por_nombre.items():
-    if len(andenes) > 1: # Si tiene más de 1 andén, es estación de correspondencia
-        for i in range(len(andenes)):
-            for j in range(i + 1, len(andenes)):
-                nodo_a = andenes[i]
-                nodo_b = andenes[j]
-                
-                # Penalización estándar por caminar entre líneas: 5 minutos (300 segundos)
-                # Puedes calibrar esto después si quieres transbordos más largos (ej. Atlalilco)
-                tiempo_caminata = 5.0 
-                
-                G_metro.add_edge(nodo_a, nodo_b, weight=tiempo_caminata, tiempo_minutos=tiempo_caminata, tipo="transbordo")
+    if len(andenes) > 1:  # Si tiene más de 1 andén, es estación de correspondencia
+        caminata = caminata_transbordo_min(nombre)
+        for nodo_a in andenes:
+            for nodo_b in andenes:
+                if nodo_a == nodo_b:
+                    continue
+                espera = espera_media_anden_min(trenes_hora[linea_de_nodo(nodo_b)])
+                tiempo_total = round(caminata + espera, 2)
+                G_metro.add_edge(nodo_a, nodo_b, weight=round(tiempo_total * 60, 2), tiempo_minutos=tiempo_total,
+                                 caminata_minutos=caminata, espera_minutos=round(espera, 2), tipo="transbordo")
                 transbordos_creados += 1
 
-print(f"Transbordos creados: {transbordos_creados}")
+print(f"Arcos de transbordo creados (uno por sentido): {transbordos_creados}")
+costos = sorted({(n, round(G_metro[a][b]['tiempo_minutos'], 1)) for n, ands in estaciones_por_nombre.items()
+                 if len(ands) > 1 for a in ands for b in ands if a != b})
+print("Costo de transbordo por estación (min, según la línea de llegada):")
+for nombre in sorted({n for n, _ in costos}):
+    print(f"   {nombre}: {sorted({t for n, t in costos if n == nombre})}")
 # ----------------------------------------------------
 
 
 
-# 4. Dibujar el Grafo Completo
+print(f"Gráfica final: {G_metro.number_of_nodes()} nodos y {G_metro.number_of_edges()} arcos dirigidos")
+
+# 4. Dibujar la gráfica completa
 print("Generando mapa topológico completo...")
 plt.figure(figsize=(12, 12))
 
@@ -148,7 +176,7 @@ nx.draw_networkx_nodes(
     edgecolors="black",
     alpha=0.9,
 )
-nx.draw_networkx_edges(G_metro, posiciones, edge_color="gray", width=1.5, alpha=0.6)
+nx.draw_networkx_edges(G_metro, posiciones, edge_color="gray", width=1.5, alpha=0.6, arrows=False)
 
 plt.title("Topología de Red del STC Metro (Nodos y Aristas con Pesos)", fontsize=16)
 plt.xlabel("Longitud", fontsize=12)

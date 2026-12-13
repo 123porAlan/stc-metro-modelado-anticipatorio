@@ -114,11 +114,13 @@ def grafo_proyectado(G_base, df_bloque, retraso):
 def ruta_optima(G, origen, destino, peso):
     """Ruta más corta entre estaciones (no andenes): se parte del andén más conveniente."""
     H = G.copy()
-    for virtual, nombre in (('__origen__', origen), ('__destino__', destino)):
-        H.add_node(virtual)
-        for n, data in G.nodes(data=True):
-            if data.get('nombre') == nombre:
-                H.add_edge(virtual, n, **{peso: 0.0})
+    # La gráfica es dirigida: el origen virtual sale hacia sus andenes y los andenes del
+    # destino llegan al destino virtual.
+    for n, data in G.nodes(data=True):
+        if data.get('nombre') == origen:
+            H.add_edge('__origen__', n, **{peso: 0.0})
+        if data.get('nombre') == destino:
+            H.add_edge(n, '__destino__', **{peso: 0.0})
     return nx.shortest_path(H, '__origen__', '__destino__', weight=peso)[1:-1]
 
 def tiempo_ruta(G, ruta, peso):
@@ -220,10 +222,13 @@ with st.sidebar:
                                  help="La lluvia afecta a toda una línea de superficie.")
             afectados = linea_tramo == linea
         else:
-            opciones = list(df_bloque.index[linea_tramo != 'transbordo'])
+            # Un evento afecta al tramo físico: se elige un sentido y se marcan los dos arcos.
+            par = [frozenset(t) for t in zip(df_bloque['nodo_origen'], df_bloque['nodo_destino'])]
+            opciones = [i for i in df_bloque.index[linea_tramo != 'transbordo']
+                        if df_bloque.at[i, 'nodo_origen'] < df_bloque.at[i, 'nodo_destino']]
             tramo = st.selectbox("Tramo afectado", opciones,
                                  format_func=lambda i: f"L{linea_tramo[i]} · {df_bloque.at[i, 'tramo']}")
-            afectados = df_bloque.index == tramo
+            afectados = pd.Series([p == par[tramo] for p in par], index=df_bloque.index)
         severidad = st.slider("Severidad", 0.05, 1.0, 0.4, 0.05)
         minutos_activo = st.select_slider("Activo desde hace", options=list(range(0, 121, MINUTOS_BLOQUE)),
                                           value=0, format_func=lambda m: f"{m} min")

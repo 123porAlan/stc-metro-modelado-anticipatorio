@@ -6,6 +6,10 @@ import collections
 import pandas as pd
 import networkx as nx
 import numpy as np
+from scipy import sparse
+
+from parametros_red import (linea_de_nodo, misma_linea, tramos_por_linea, capacidad_sentido_por_linea,
+                            CAPACIDAD_TRANSBORDO_HORA)
 
 parser = argparse.ArgumentParser(description="Simula la congestión de la red en bloques de 15 min para los días del manifiesto.")
 parser.add_argument("--semilla", type=int, default=42, help="Semilla de los eventos estocásticos")
@@ -21,6 +25,14 @@ parser.add_argument("--prob-error-aviso", type=float, default=None,
                     help="p: con probabilidad p el aviso se equivoca en ±1 bloque de 15 min (δ = −1 o +1 con igual "
                          "probabilidad); si no, es exacto (ver README.md, Sección 11). No se combina con "
                          "--error-aviso-aditivo.")
+parser.add_argument("--evento-fijo", action="append", default=[], metavar="FECHA;LINEA;ESTACION_A;ESTACION_B;HH:MM;BLOQUES;SEVERIDAD",
+                    help="Agrega un incidente de plataforma determinista además de los aleatorios, p. ej. "
+                         "'2026-01-13;9;Mixiuhca;Jamaica;07:30;8;1.0' (ejemplo de la Línea 9, README.md, Sección 17.4). "
+                         "Se puede repetir.")
+parser.add_argument("--sin-choques", action="store_true",
+                    help="Desactiva los choques persistentes del Punto B (factores de demanda AR(1), eventos "
+                         "masivos y recuperación gradual del servicio) para comparar contra el generador anterior "
+                         "(README.md, Sección 18).")
 args = parser.parse_args()
 if args.prob_error_aviso is not None and args.error_aviso_aditivo is not None:
     parser.error("--prob-error-aviso y --error-aviso-aditivo son excluyentes")
@@ -30,8 +42,10 @@ SIGMA_AVISO = args.ruido_aviso or 0.0
 ERROR_ADITIVO_AVISO = args.error_aviso_aditivo or 0
 PROB_ERROR_AVISO = args.prob_error_aviso or 0.0
 
-print("Cargando infraestructura (Grafo Base)...")
+print("Cargando infraestructura (gráfica base dirigida)...")
 G_base = nx.read_gexf("grafo_base_metro.gexf")
+if not G_base.is_directed():
+    raise SystemExit("grafo_base_metro.gexf no es dirigido: vuelva a correr grafo_metro.py (README.md, Sección 17).")
 
 print("Cargando manifiesto de días de simulación (generado por generador_sintetico_horario.py)...")
 df_manifiesto = pd.read_csv("datos_procesados/manifiesto_dias_simulados.csv")
@@ -68,61 +82,23 @@ def hora_de_bloque(bloque):
 def minuto_de_bloque(bloque):
     return (bloque % BLOQUES_POR_HORA) * MINUTOS_BLOQUE
 
-def linea_de_nodo(nodo_id):
-    m = re.search(r"L([0-9A-Za-z]+)[-_]", nodo_id)
-    return m.group(1) if m else None
-
-# Tramos "puros" de cada línea (excluye aristas de transbordo, que conectan dos líneas
-# distintas y no pertenecen operativamente a ninguna de las dos).
-edges_por_linea = collections.defaultdict(list)
-for u, v in G_base.edges():
-    lu, lv = linea_de_nodo(u), linea_de_nodo(v)
-    if lu is not None and lu == lv:
-        edges_por_linea[lu].append((u, v))
+# Tramos físicos de cada línea, como pares (u, v) con u < v (un par por tramo, no por
+# sentido). Los eventos ocurren en un tramo físico y afectan a sus dos arcos.
+edges_por_linea = tramos_por_linea(G_base)
 
 # ====================================================================================
-# CAPACIDAD POR LÍNEA (reemplaza la constante única de 35,000 pasajeros/hora)
+# CAPACIDAD POR LÍNEA Y POR SENTIDO (datos y supuestos en parametros_red.py)
 # ====================================================================================
-# Capacidad por sentido = trenes por hora × carros por tren × pasajeros por carro.
-# Fuentes (ver README.md, Sección 6.1):
-# - Trenes asignados por línea y capacidad por tren: STC, "Parque Vehicular"
-#   (6 carros = 1,020 pasajeros, 9 carros = 1,530 -> 170 por carro).
-# - Carros por tren: trenes de 6 carros neumáticos (29) = Líneas 4 y 6; férreos de
-#   7 carros (30) = Línea 12; Línea A = 22 trenes de 9 carros + 11 de 6 (promedio 8).
-# - Disponibilidad: 256 de 394 trenes en servicio (STC vía transparencia, nov. 2024).
-# - Intervalo mínimo: 2 minutos en hora pico (STC, preguntas frecuentes).
-# La frecuencia por línea no se publica, así que se deriva: los trenes en servicio de
-# la línea recorren un ciclo de ida y vuelta (2 × tiempo de recorrido del GTFS; sin
-# tiempo de maniobra en terminales, que no está documentado).
-PASAJEROS_POR_CARRO = 170
-TRENES_POR_LINEA = {'1': 50, '2': 41, '3': 54, '4': 14, '5': 25, '6': 15, '7': 32,
-                    '8': 30, '9': 34, 'A': 33, 'B': 36, '12': 30}
-CARROS_POR_TREN = {'4': 6, '6': 6, '12': 7, 'A': 8}  # el resto: 9 carros
-DISPONIBILIDAD_TRENES = 256 / 394
-INTERVALO_MINIMO_MIN = 2.0
-# Los pasillos de transbordo no tienen dato de capacidad: conservan el supuesto anterior.
-CAPACIDAD_TRANSBORDO_HORA = 35000
-
-def calcular_capacidad_por_linea():
-    capacidades = {}
-    for linea, tramos in edges_por_linea.items():
-        recorrido_min = sum(G_base[u][v]['tiempo_minutos'] for u, v in tramos)
-        trenes_hora = TRENES_POR_LINEA[linea] * DISPONIBILIDAD_TRENES * 60 / (2 * recorrido_min)
-        trenes_hora = min(trenes_hora, 60 / INTERVALO_MINIMO_MIN)
-        capacidades[linea] = trenes_hora * CARROS_POR_TREN.get(linea, 9) * PASAJEROS_POR_CARRO
-    return capacidades
-
-CAPACIDAD_SENTIDO_POR_LINEA = calcular_capacidad_por_linea()
+CAPACIDAD_SENTIDO_POR_LINEA = capacidad_sentido_por_linea(G_base)
 print("Capacidad por sentido (pasajeros/hora):")
 for _linea, _cap in sorted(CAPACIDAD_SENTIDO_POR_LINEA.items(), key=lambda x: x[1]):
     print(f"   Línea {_linea}: {_cap:,.0f}")
 
 def capacidad_tramo(u, v):
-    """Capacidad por sentido en UN BLOQUE: la horaria repartida proporcionalmente
-    (los trenes de un bloque de 15 min son 1/4 de los de la hora)."""
-    lu, lv = linea_de_nodo(u), linea_de_nodo(v)
-    if lu is not None and lu == lv:
-        capacidad_hora = CAPACIDAD_SENTIDO_POR_LINEA[lu]
+    """Capacidad del arco u -> v (un sentido) en UN BLOQUE: la horaria repartida
+    proporcionalmente (los trenes de un bloque de 15 min son 1/4 de los de la hora)."""
+    if misma_linea(u, v):
+        capacidad_hora = CAPACIDAD_SENTIDO_POR_LINEA[linea_de_nodo(u)]
     else:
         capacidad_hora = CAPACIDAD_TRANSBORDO_HORA
     return capacidad_hora / BLOQUES_POR_HORA
@@ -245,31 +221,62 @@ def generar_eventos_del_dia(rng, fecha, bloques_operacion):
                     "severidad": severidad,
                     "tramos": [tramos_linea[idx]],
                 })
+    eventos.extend(eventos_fijos_de(fecha))
+    for i, evento in enumerate(eventos):
+        evento["id"] = i  # identifica el evento dentro del día (caché de rutas desviadas)
     return eventos
 
 def clave_arista(u, v):
     return (u, v) if u <= v else (v, u)
+
+def eventos_fijos_de(fecha):
+    """Incidentes deterministas pedidos con --evento-fijo para esta fecha. No consumen
+    números aleatorios: los eventos aleatorios de la semilla no cambian."""
+    eventos = []
+    for texto in args.evento_fijo:
+        f, linea, est_a, est_b, hhmm, bloques, severidad = [x.strip() for x in texto.split(";")]
+        if f != str(fecha):
+            continue
+        andenes = {n: d.get('nombre') for n, d in G_base.nodes(data=True) if linea_de_nodo(n) == linea}
+        tramo = [(u, v) for u, v in edges_por_linea[linea] if {andenes.get(u), andenes.get(v)} == {est_a, est_b}]
+        if not tramo:
+            raise SystemExit(f"--evento-fijo: no hay tramo {est_a}-{est_b} en la Línea {linea}")
+        hora, minuto = map(int, hhmm.split(":"))
+        eventos.append({
+            "fecha": fecha, "tipo_evento": "incidente_plataforma", "linea": linea,
+            "bloque_inicio": (hora - horas_operacion[0]) * BLOQUES_POR_HORA + minuto // MINUTOS_BLOQUE,
+            "duracion": int(bloques), "severidad": float(severidad), "tramos": tramo,
+        })
+        print(f"   Evento fijo: incidente en L{linea} {est_a}-{est_b} desde {hhmm}, {bloques} bloques, severidad {severidad}")
+    return eventos
+
+
+def arcos_de_tramo(u, v):
+    """Los dos arcos dirigidos de un tramo físico (solo los que existen en la gráfica)."""
+    return [a for a in ((u, v), (v, u)) if G_base.has_edge(*a)]
 
 # ====================================================================================
 # MOTOR DE SIMULACIÓN (multi-día)
 # ====================================================================================
 print("Iniciando motor de simulación y captura de snapshots (multi-día)...")
 
-# Diccionario para mapear nombres de estaciones a sus IDs en el grafo para el ruteo
+# Diccionario para mapear nombres de estaciones a sus IDs en la gráfica para el ruteo
 nombre_a_nodos = {}
 for n, data in G_base.nodes(data=True):
     nombre = data.get('nombre')
     if nombre:
         nombre_a_nodos.setdefault(nombre, []).append(n)
 
+# Índice de arcos dirigidos: la carga de cada día se guarda como matriz (arco, bloque).
+arcos = list(G_base.edges())
+indice_arco = {a: i for i, a in enumerate(arcos)}
+CAPACIDAD_ARCO = np.array([capacidad_tramo(u, v) for u, v in arcos])
+
 # --- Caché de rutas estáticas ---
-# El ruteo usa 'tiempo_minutos', que es un peso ESTÁTICO del grafo (no cambia entre
-# horas ni entre días). Por lo tanto, la ruta óptima entre un mismo par
-# origen-destino es siempre la misma; solo cambia cuánta gente la usa. La versión de
-# un solo día recalculaba nx.shortest_path por cada fila de la matriz O-D y por cada
-# hora (~616,000 llamadas/día); con varios días eso ya no escala. Aquí la ruta se
-# calcula una sola vez por par (origen, destino) y se reutiliza para todas las horas
-# y todos los días.
+# La ruta "habitual" de cada par origen-destino es la más corta con el peso ESTÁTICO
+# 'tiempo_minutos', que no cambia entre bloques ni entre días: se calcula una vez por par
+# y se reutiliza. Cuando hay un evento, parte de la demanda abandona esta ruta (ver
+# REDISTRIBUCIÓN DE LA DEMANDA, más abajo).
 cache_rutas = {}
 
 def obtener_tramos_ruta(origen_nombre, destino_nombre):
@@ -320,18 +327,17 @@ def bloques_restantes_anunciados(evento, bloque):
     if PROB_ERROR_AVISO > 0 and rng_aviso.random() < PROB_ERROR_AVISO:
         delta = int(rng_aviso.choice([-1, 1]))
     return max(int(round(restante_real * np.exp(epsilon))) + delta, 0)
-def interpolar_demanda_bloques(carga_por_hora):
+
+def interpolar_demanda_bloques(demanda_por_hora):
     """
-    Reparte en bloques de 15 min la carga horaria por sentido de tramo (arreglo de forma
-    (n_sentidos, n_horas)). La demanda O-D solo existe por hora, así que se interpola
-    linealmente entre los centros de horas vecinas (la primera y la última hora no tienen
-    vecina hacia fuera: ahí el perfil es plano) y se reescala para que los bloques de cada
-    hora sumen exactamente la carga de esa hora. Se interpola la carga ya enrutada y no cada
-    par O-D: la ruta de un par no cambia dentro del día, así que el resultado es el mismo
-    salvo por el reescalado, que aquí conserva el total por tramo en vez de por par.
-    Devuelve un arreglo de forma (n_sentidos, BLOQUES_POR_DIA).
+    Reparte en bloques de 15 min una demanda horaria (arreglo de forma (n_filas, n_horas);
+    desde la Sección 17 cada fila es un par origen-destino). La demanda O-D solo existe por
+    hora, así que se interpola linealmente entre los centros de horas vecinas (la primera y
+    la última hora no tienen vecina hacia fuera: ahí el perfil es plano) y se reescala para
+    que los bloques de cada hora sumen exactamente la demanda de esa hora.
+    Devuelve un arreglo de forma (n_filas, BLOQUES_POR_DIA).
     """
-    carga = np.asarray(carga_por_hora, dtype=float)
+    carga = np.asarray(demanda_por_hora, dtype=float)
     anterior = np.concatenate([carga[:, :1], carga[:, :-1]], axis=1)
     siguiente = np.concatenate([carga[:, 1:], carga[:, -1:]], axis=1)
     # Posición del centro de cada bloque respecto al centro de su hora, en horas:
@@ -343,7 +349,205 @@ def interpolar_demanda_bloques(carga_por_hora):
     bloques = np.divide(carga[..., None] * perfil, suma, out=np.zeros_like(perfil), where=suma > 0)
     return bloques.reshape(len(carga), -1)
 
+# ====================================================================================
+# REDISTRIBUCIÓN DE LA DEMANDA ANTE UN EVENTO (comentario A del asesor; README.md, 17.4)
+# ====================================================================================
+# Antes la demanda seguía su ruta habitual aunque un tramo estuviera suspendido, así que
+# el ejemplo de la Línea 9 no podía ocurrir: nadie se desviaba y la línea alterna nunca se
+# saturaba. Ahora, mientras un incidente o una falla está activo, una fracción de los
+# usuarios cuya ruta habitual cruza el tramo afectado se desvía por la ruta que un usuario
+# informado del evento percibe como más rápida (tiempo ideal + penalización del evento, sin
+# conocer la congestión que el propio desvío va a causar). Esa carga desviada se suma a
+# los arcos de la ruta alterna y entra al BPR: es el "contagio" de la demanda desviada.
+# SUPUESTOS (ilustrativos, por calibrar; ver README.md, Sección 17.4):
+# - Solo incidentes y fallas provocan desvío; la lluvia es una marcha lenta generalizada sin
+#   aviso de cierre de un tramo.
+# - La fracción que se desvía crece con la severidad: FRACCION_DESVIO_MAX × s.
+# - La información se difunde en BLOQUES_RAMPA_DESVIO bloques: en el primer bloque del
+#   evento solo se desvía una parte de esa fracción (los usuarios que ya iban en camino o
+#   que no han visto el aviso siguen en su ruta).
+# - Recuperación gradual: al terminar el evento la demanda desviada vuelve a su ruta en
+#   BLOQUES_RECUPERACION bloques, no de golpe.
+TIPOS_CON_DESVIO = ("incidente_plataforma", "falla_mecanica")
+FRACCION_DESVIO_MAX = 0.8
+BLOQUES_RAMPA_DESVIO = 2
+BLOQUES_RECUPERACION = 2
+
+def penalizacion_percibida(evento, u, v):
+    """Minutos extra que un usuario informado del evento espera en el arco u -> v. Solo usa
+    el evento, no la demanda: el usuario no conoce la congestión que el desvío va a causar."""
+    if evento['tipo_evento'] == 'incidente_plataforma':
+        return retraso_por_suspension(evento['severidad'])
+    tiempo_ideal = G_base[u][v]['tiempo_minutos']
+    capacidad = capacidad_tramo(u, v)
+    carga_fantasma = evento['severidad'] * FACTOR_IMPACTO_EVENTO[evento['tipo_evento']] * capacidad
+    return funcion_penalizacion_bpr(tiempo_ideal, carga_fantasma, capacidad) - tiempo_ideal
+
+def tope_desvio(evento, edad):
+    return FRACCION_DESVIO_MAX * evento['severidad'] * min(1.0, (edad + 1) / BLOQUES_RAMPA_DESVIO)
+
+def fraccion_desvio(evento, bloque):
+    """Fracción de la demanda expuesta al evento que va desviada en este bloque."""
+    if evento['tipo_evento'] not in TIPOS_CON_DESVIO:
+        return 0.0
+    edad = bloque - evento['bloque_inicio']
+    if edad < 0:
+        return 0.0
+    if edad < evento['duracion']:
+        return tope_desvio(evento, edad)
+    bloques_desde_fin = edad - evento['duracion'] + 1
+    if bloques_desde_fin > BLOQUES_RECUPERACION:
+        return 0.0
+    return tope_desvio(evento, evento['duracion'] - 1) * (1 - bloques_desde_fin / (BLOQUES_RECUPERACION + 1))
+
+def evento_activo(evento, bloque):
+    return evento['bloque_inicio'] <= bloque < evento['bloque_inicio'] + evento['duracion']
+
+# ====================================================================================
+# CHOQUES PERSISTENTES (comentario B del asesor; README.md, Sección 18)
+# ====================================================================================
+# Si la congestión recurrente fuera "perfil horario + ruido independiente", el promedio
+# histórico por franja sería el mejor predictor posible por construcción y la segunda
+# condición de refutación caería por cómo está escrito el generador. Se agregan tres
+# desviaciones PERSISTENTES respecto del perfil, que un modelo puede detectar en los
+# últimos bloques observados y el promedio histórico no:
+#   1. Factores de demanda AR(1): un día (o un corredor) con demanda alta sigue alto
+#      varias horas.
+#   2. Eventos masivos (conciertos, partidos): pulsos de demanda hacia una sede que crecen
+#      durante dos horas antes del evento y se vacían al terminar.
+#   3. Recuperación gradual del servicio: al terminar una falla o un incidente, el retraso
+#      no desaparece de golpe; decae en BLOQUES_RECUPERACION_SERVICIO bloques (pasajeros
+#      acumulados en andenes y trenes fuera de intervalo).
+# Las tres condiciones del esqueleto:
+#   - Familia paramétrica distinta a la del modelo: procesos log-normales AR(1), pulsos
+#     deterministas y decaimientos lineales, frente a un bosque aleatorio sobre rezagos.
+#   - Parámetros CONGELADOS antes de entrenar: los valores de abajo se fijaron el
+#     2026-12-12, antes de generar cualquier dataset con ellos, y no se ajustan después de
+#     ver resultados.
+#   - Clase de escenarios impredecibles: el modelo no recibe los factores AR(1) ni el
+#     calendario de eventos masivos; solo ve sus efectos en la congestión observada.
+# Todos los valores son SUPUESTOS ILUSTRATIVOS por calibrar (comentario C).
+CHOQUES_ACTIVOS = not args.sin_choques
+
+# 1. Factores AR(1) multiplicativos sobre la demanda O-D, en escala logarítmica:
+#    log f(b) = g(b) + l_linea(b), con g común a toda la red y l_linea propio de la línea
+#    del origen del viaje. Cada proceso es estacionario con desviación estándar SD y
+#    autocorrelación PHI por bloque (vida media = ln 0.5 / ln PHI bloques). Se corrige la
+#    media para que E[f] = 1: los choques no cambian la demanda esperada, solo la desvían.
+PHI_CHOQUE_RED = 0.95        # vida media ~13.5 bloques (~3.4 h)
+SD_CHOQUE_RED = 0.10         # ±10% de la demanda de toda la red (1 desviación estándar)
+PHI_CHOQUE_LINEA = 0.90      # vida media ~6.6 bloques (~1.6 h)
+SD_CHOQUE_LINEA = 0.08       # ±8% adicional por corredor
+
+# 2. Eventos masivos: sedes junto a una estación del Metro y aforo aproximado.
+SEDES_EVENTOS_MASIVOS = [
+    ("Ciudad Deportiva", "Estadio GNP Seguros", 65000),
+    ("Velódromo", "Palacio de los Deportes", 20000),
+    ("Ferrería y Arena Ciudad de México", "Arena Ciudad de México", 22000),
+    ("Auditorio", "Auditorio Nacional", 10000),
+    ("Universidad", "Estadio Olímpico Universitario", 48000),
+    ("San Antonio", "Estadio Ciudad de los Deportes", 33000),
+]
+TASA_EVENTOS_MASIVOS = {"laboral": 0.25, "fin_de_semana": 0.70}   # eventos por día (Poisson)
+OCUPACION_EVENTO = (0.7, 1.0)          # fracción del aforo, uniforme
+PARTICIPACION_METRO_EVENTO = 0.35      # asistentes que llegan y se van en Metro
+HORA_INICIO_EVENTO = {"laboral": (19, 21), "fin_de_semana": (16, 20)}  # rango de inicio
+DURACION_EVENTO_BLOQUES = 12           # 3 h
+# Reparto de las llegadas en los 8 bloques (2 h) previos al inicio, creciente, y de las
+# salidas en los 4 bloques (1 h) posteriores al fin, decreciente.
+PERFIL_LLEGADA_EVENTO = np.arange(1, 9, dtype=float)
+PERFIL_SALIDA_EVENTO = np.array([4, 3, 2, 1], dtype=float)
+
+# 3. Recuperación gradual del servicio tras una falla o un incidente.
+BLOQUES_RECUPERACION_SERVICIO = 3
+
+rng_choques = np.random.default_rng(args.semilla + 2_000_000)
+if CHOQUES_ACTIVOS:
+    print("Choques persistentes (Punto B) activos: factores AR(1), eventos masivos y recuperación gradual.")
+else:
+    print("Choques persistentes (Punto B) DESACTIVADOS (--sin-choques).")
+
+def linea_de_estacion(nombre):
+    """Línea del primer andén de la estación (el mismo que usa el ruteo)."""
+    return linea_de_nodo(nombre_a_nodos[nombre][0]) if nombre in nombre_a_nodos else None
+
+LINEAS_RED = sorted(edges_por_linea)
+
+def proceso_ar1(rng_local, phi, sd, n):
+    x = np.empty(n)
+    x[0] = rng_local.normal(0, sd)
+    innovacion = sd * np.sqrt(1 - phi ** 2)
+    for t in range(1, n):
+        x[t] = phi * x[t - 1] + rng_local.normal(0, innovacion)
+    return x
+
+def factores_demanda_del_dia(rng_local):
+    """Factor multiplicativo por línea de origen y bloque: {linea: arreglo(BLOQUES_POR_DIA)}."""
+    red = proceso_ar1(rng_local, PHI_CHOQUE_RED, SD_CHOQUE_RED, BLOQUES_POR_DIA)
+    correccion = 0.5 * (SD_CHOQUE_RED ** 2 + SD_CHOQUE_LINEA ** 2)
+    return {linea: np.exp(red + proceso_ar1(rng_local, PHI_CHOQUE_LINEA, SD_CHOQUE_LINEA, BLOQUES_POR_DIA) - correccion)
+            for linea in LINEAS_RED}
+
+def generar_eventos_masivos(rng_local, fecha, tipo_dia):
+    """Eventos masivos del día: a lo más uno por sede, sedes sin repetir."""
+    n = min(rng_local.poisson(TASA_EVENTOS_MASIVOS[tipo_dia]), len(SEDES_EVENTOS_MASIVOS))
+    indices = rng_local.choice(len(SEDES_EVENTOS_MASIVOS), size=n, replace=False) if n else []
+    eventos = []
+    for i in indices:
+        estacion, sede, aforo = SEDES_EVENTOS_MASIVOS[i]
+        h0, h1 = HORA_INICIO_EVENTO[tipo_dia]
+        bloque_inicio = int(rng_local.integers((h0 - horas_operacion[0]) * BLOQUES_POR_HORA,
+                                               (h1 - horas_operacion[0]) * BLOQUES_POR_HORA + 1))
+        asistentes_metro = aforo * rng_local.uniform(*OCUPACION_EVENTO) * PARTICIPACION_METRO_EVENTO
+        eventos.append({"fecha": fecha, "estacion": estacion, "sede": sede, "bloque_inicio": bloque_inicio,
+                        "hora_inicio": f"{hora_de_bloque(bloque_inicio)}:{minuto_de_bloque(bloque_inicio):02d}",
+                        "asistentes_metro": round(asistentes_metro)})
+    return eventos
+
+def demanda_eventos_masivos(eventos, od_bloque_df):
+    """
+    Viajes adicionales de los eventos masivos, como DataFrame (origen, destino) x bloque.
+    Los asistentes llegan desde las estaciones en proporción a su demanda del día y
+    regresan a la misma estación. Las salidas posteriores al cierre del servicio se pierden
+    (el Metro cierra a las 24:00).
+    """
+    origenes = od_bloque_df.sum(axis=1).groupby(level='origen').sum()
+    filas = []
+    for ev in eventos:
+        if ev['estacion'] not in nombre_a_nodos:
+            continue
+        pesos = origenes.drop(ev['estacion'], errors='ignore')
+        pesos = pesos / pesos.sum()
+        llegada = np.zeros(BLOQUES_POR_DIA)
+        salida = np.zeros(BLOQUES_POR_DIA)
+        for perfil, inicio, destino_arr in ((PERFIL_LLEGADA_EVENTO, ev['bloque_inicio'] - len(PERFIL_LLEGADA_EVENTO), llegada),
+                                            (PERFIL_SALIDA_EVENTO, ev['bloque_inicio'] + DURACION_EVENTO_BLOQUES, salida)):
+            for k, w in enumerate(perfil / perfil.sum()):
+                if 0 <= inicio + k < BLOQUES_POR_DIA:
+                    destino_arr[inicio + k] += w * ev['asistentes_metro']
+        for estacion, w in pesos.items():
+            filas.append(((estacion, ev['estacion']), w * llegada))
+            filas.append(((ev['estacion'], estacion), w * salida))
+    if not filas:
+        return od_bloque_df.iloc[:0]
+    indice = pd.MultiIndex.from_tuples([f[0] for f in filas], names=od_bloque_df.index.names)
+    return pd.DataFrame(np.vstack([f[1] for f in filas]), index=indice, columns=od_bloque_df.columns)
+
+def recuperacion_servicio(evento, bloque):
+    """Fracción del impacto de una falla/incidente que persiste después de que termina:
+    decae linealmente en BLOQUES_RECUPERACION_SERVICIO bloques (0 si no aplica)."""
+    if not CHOQUES_ACTIVOS or evento['tipo_evento'] not in TIPOS_CON_DESVIO:
+        return 0.0
+    bloques_desde_fin = bloque - (evento['bloque_inicio'] + evento['duracion']) + 1
+    if not 1 <= bloques_desde_fin <= BLOQUES_RECUPERACION_SERVICIO:
+        return 0.0
+    return 1 - bloques_desde_fin / (BLOQUES_RECUPERACION_SERVICIO + 1)
+
+registro_factores = []
+registro_masivos = []
+
 datos_ml = []
+verificacion_fifo = []
 total_eventos_generados = 0
 # Ventanas del snapshot: 4 rezagos (hasta 60 min atrás) y 4 horizontes de predicción
 # (15, 30, 45 y 60 min), el rango de 10-60 min que pide el objetivo de la tesis.
@@ -361,36 +565,119 @@ for _, fila_manifiesto in df_manifiesto.iterrows():
     total_eventos_generados += len(eventos_dia)
     print(f"   Eventos estocásticos generados: {len(eventos_dia)}")
 
-    # 1. ENRUTAMIENTO HORARIO (usa la caché de rutas estáticas). El grafo es no dirigido,
-    # pero la capacidad es POR SENTIDO: se lleva la carga de cada sentido por separado y la
-    # congestión se calcula con el sentido más cargado.
-    carga_sentido_hora = collections.defaultdict(lambda: np.zeros(len(horas_operacion)))
-    for hora, origen, destino, pasajeros in zip(df_od['hora'], df_od['origen'], df_od['destino'], df_od['pasajeros_viaje']):
-        if hora not in indice_hora:
-            continue
-        tramos = obtener_tramos_ruta(origen, destino)
-        if tramos is None:
-            continue
-        for u, v in tramos:
-            carga_sentido_hora[(u, v)][indice_hora[hora]] += pasajeros
+    # 1. DEMANDA POR PAR ORIGEN-DESTINO, REPARTIDA EN BLOQUES DE 15 MIN
+    df_od = df_od[df_od['hora'].isin(indice_hora)]
+    od_hora = (df_od.groupby(['origen', 'destino', 'hora'])['pasajeros_viaje'].sum()
+               .unstack('hora', fill_value=0).reindex(columns=list(horas_operacion), fill_value=0))
+    od_bloque_df = pd.DataFrame(interpolar_demanda_bloques(od_hora.to_numpy()), index=od_hora.index)
 
-    # 2. REPARTO DE LA CARGA HORARIA EN BLOQUES DE 15 MIN
-    sentidos = list(carga_sentido_hora)
-    matriz_horaria = np.array([carga_sentido_hora[s] for s in sentidos]).reshape(len(sentidos), len(horas_operacion))
-    carga_sentido_bloque = dict(zip(sentidos, interpolar_demanda_bloques(matriz_horaria)))
-    sin_carga = np.zeros(BLOQUES_POR_DIA)
+    # 1b. CHOQUES PERSISTENTES (Punto B): factores AR(1) por línea de origen y eventos masivos.
+    if CHOQUES_ACTIVOS:
+        factores = factores_demanda_del_dia(rng_choques)
+        linea_origen = od_bloque_df.index.get_level_values('origen').map(linea_de_estacion)
+        matriz_factores = np.vstack([factores.get(l, np.ones(BLOQUES_POR_DIA)) for l in linea_origen])
+        od_bloque_df = od_bloque_df * matriz_factores
+        masivos = generar_eventos_masivos(rng_choques, dia_simulacion, tipo_dia)
+        if masivos:
+            od_bloque_df = (pd.concat([od_bloque_df, demanda_eventos_masivos(masivos, od_bloque_df)])
+                            .groupby(level=['origen', 'destino']).sum())
+        for linea, f in factores.items():
+            registro_factores.extend({'fecha': dia_simulacion, 'linea': linea, 'bloque': b, 'factor': round(x, 4)}
+                                     for b, x in enumerate(f))
+        registro_masivos.extend(masivos)
+        print(f"   Factor de demanda de la red: {min(f.min() for f in factores.values()):.2f}"
+              f"-{max(f.max() for f in factores.values()):.2f}; eventos masivos: "
+              + (", ".join(f"{m['sede']} {m['hora_inicio']} ({m['asistentes_metro']:,} en Metro)" for m in masivos) or "ninguno"))
+
+    # 2. RUTA HABITUAL Y CARGA POR ARCO DIRIGIDO
+    # carga[arco, bloque] = pasajeros que recorren ese arco en ese sentido en el bloque.
+    rutas_pares = [obtener_tramos_ruta(o, d) for o, d in od_bloque_df.index]
+    con_ruta = np.array([r is not None for r in rutas_pares])
+    od_bloque = od_bloque_df.to_numpy()[con_ruta]
+    rutas_pares = [r for r in rutas_pares if r is not None]
+    nodos_pares = [(r[0][0], r[-1][1]) for r in rutas_pares]
+    arcos_ruta = [np.array([indice_arco[a] for a in r]) for r in rutas_pares]
+    filas = np.concatenate(arcos_ruta)
+    columnas = np.repeat(np.arange(len(arcos_ruta)), [len(r) for r in arcos_ruta])
+    incidencia = sparse.csr_matrix((np.ones(len(filas)), (filas, columnas)), shape=(len(arcos), len(arcos_ruta)))
+    carga = np.asarray(incidencia @ od_bloque)
+    # Demanda que un evento podría empujar a cada arco (feature del modelo, ver 17.5).
+    desvio_potencial = np.zeros_like(carga)
+
+    # Pares cuya ruta habitual cruza cada tramo físico (para saber a quién afecta un evento).
+    pares_por_tramo = collections.defaultdict(list)
+    for p, ruta in enumerate(rutas_pares):
+        for u, v in ruta:
+            if misma_linea(u, v):
+                pares_por_tramo[clave_arista(u, v)].append(p)
+
+    # 3. REDISTRIBUCIÓN DE LA DEMANDA ANTE EVENTOS
+    # La gráfica "percibida" depende solo del conjunto de eventos en curso: se cachea, igual
+    # que las rutas alternas de cada par bajo ese conjunto.
+    cache_percibido = {}
+    pasajeros_desviados_dia = 0.0
+    for bloque in bloques_operacion:
+        en_curso = [(e, fraccion_desvio(e, bloque)) for e in eventos_dia]
+        en_curso = [(e, f) for e, f in en_curso if f > 0]
+        if not en_curso:
+            continue
+        firma = frozenset(e['id'] for e, _ in en_curso)
+        if firma not in cache_percibido:
+            penalizacion = collections.defaultdict(float)
+            for e, _ in en_curso:
+                for u, v in e['tramos']:
+                    for a, b in arcos_de_tramo(u, v):
+                        penalizacion[(a, b)] = max(penalizacion[(a, b)], penalizacion_percibida(e, a, b))
+            G_percibido = G_base.copy()
+            for a, b, data in G_percibido.edges(data=True):
+                data['peso_percibido'] = data['tiempo_minutos'] + penalizacion.get((a, b), 0.0)
+            cache_percibido[firma] = {'G': G_percibido, 'caminos': {}, 'alternas': {}}
+        percibido = cache_percibido[firma]
+
+        # Fracción desviada de cada par afectado (el evento más fuerte de su ruta manda) y si
+        # alguno de sus eventos sigue activo (para el desvío potencial).
+        fraccion_par, par_con_evento_activo = {}, set()
+        for e, f in en_curso:
+            for u, v in e['tramos']:
+                for p in pares_por_tramo.get(clave_arista(u, v), ()):
+                    fraccion_par[p] = max(fraccion_par.get(p, 0.0), f)
+                    if evento_activo(e, bloque):
+                        par_con_evento_activo.add(p)
+
+        for p, f in fraccion_par.items():
+            if p not in percibido['alternas']:
+                o, d = nodos_pares[p]
+                if o not in percibido['caminos']:
+                    percibido['caminos'][o] = nx.single_source_dijkstra_path(percibido['G'], o, weight='peso_percibido')
+                camino = percibido['caminos'][o].get(d)
+                alterna = None
+                if camino is not None:
+                    arcos_alterna = np.array([indice_arco[a] for a in zip(camino[:-1], camino[1:])])
+                    if not np.array_equal(arcos_alterna, arcos_ruta[p]):
+                        alterna = arcos_alterna
+                percibido['alternas'][p] = alterna
+            alterna = percibido['alternas'][p]
+            if alterna is None:
+                continue  # no hay una ruta percibida mejor: el usuario se queda en la suya
+            demanda = od_bloque[p, bloque]
+            desviados = f * demanda
+            carga[arcos_ruta[p], bloque] -= desviados
+            carga[alterna, bloque] += desviados
+            pasajeros_desviados_dia += desviados
+            if p in par_con_evento_activo:
+                nuevos = np.setdiff1d(alterna, arcos_ruta[p])
+                desvio_potencial[nuevos, bloque] += demanda
+    print(f"   Pasajeros desviados por eventos (suma de bloques): {pasajeros_desviados_dia:,.0f}")
 
     grafos_temporales = {}
     info_eventos_por_bloque = {}
+    pesos_dia = np.zeros((len(arcos), BLOQUES_POR_DIA))
 
     for bloque in bloques_operacion:
         G_bloque = G_base.copy()
 
-        # 3. EVENTOS ESTOCÁSTICOS ACTIVOS ESTE BLOQUE
-        eventos_activos = [
-            e for e in eventos_dia
-            if e['bloque_inicio'] <= bloque < e['bloque_inicio'] + e['duracion']
-        ]
+        # 4. EVENTOS ESTOCÁSTICOS ACTIVOS ESTE BLOQUE
+        eventos_activos = [e for e in eventos_dia if evento_activo(e, bloque)]
         info_tramos_bloque = {}
         carga_fantasma_por_tramo = collections.defaultdict(float)
         retraso_suspension_por_tramo = collections.defaultdict(float)
@@ -402,6 +689,7 @@ for _, fila_manifiesto in df_manifiesto.iterrows():
                         retraso_suspension_por_tramo[k],
                         retraso_por_suspension(evento['severidad']))
                 else:
+                    # Capacidad de un sentido: los dos arcos del tramo tienen la misma.
                     carga_fantasma_por_tramo[k] += evento['severidad'] * FACTOR_IMPACTO_EVENTO[evento['tipo_evento']] * capacidad_tramo(u, v)
                 previo = info_tramos_bloque.get(k)
                 if previo is None or evento['severidad'] > previo['severidad']:
@@ -417,31 +705,62 @@ for _, fila_manifiesto in df_manifiesto.iterrows():
                         info_tramos_bloque[k]['aviso'] = bloques_restantes_anunciados(evento, bloque)
         info_eventos_por_bloque[bloque] = info_tramos_bloque
 
-        # 4. CÁLCULO DE CONGESTIÓN (BPR) con carga y capacidad del bloque: la carga
-        # fantasma de un evento se suma solo para calcular el tiempo congestionado, NO se
-        # escribe en 'carga_pasajeros' (esa columna refleja únicamente el ridership real
-        # enrutado, ambos sentidos; el efecto del evento se aprende de forma explícita vía
-        # hay_evento/tipo_evento/severidad_evento). La suspensión por incidente de
-        # plataforma se suma aparte, después del BPR.
+        # 4b. RECUPERACIÓN GRADUAL (Punto B): el impacto de una falla o incidente que ya
+        # terminó decae linealmente. El tramo ya no figura con evento (hay_evento = 0): el
+        # modelo solo puede inferir la recuperación de la congestión reciente.
+        for evento in eventos_dia:
+            resto = recuperacion_servicio(evento, bloque)
+            if resto <= 0:
+                continue
+            for u, v in evento['tramos']:
+                k = clave_arista(u, v)
+                if evento['tipo_evento'] == 'incidente_plataforma':
+                    retraso_suspension_por_tramo[k] = max(retraso_suspension_por_tramo[k],
+                                                          resto * retraso_por_suspension(evento['severidad']))
+                else:
+                    carga_fantasma_por_tramo[k] += resto * evento['severidad'] * FACTOR_IMPACTO_EVENTO[evento['tipo_evento']] * capacidad_tramo(u, v)
+
+        # 5. CÁLCULO DE CONGESTIÓN (BPR) POR ARCO DIRIGIDO (Sección 17.2): V es la carga del
+        # arco en SU sentido (ya con la demanda desviada) y C la capacidad de un sentido.
+        # La carga fantasma de un evento se suma solo para calcular el tiempo congestionado,
+        # NO se escribe en 'carga_pasajeros' (esa columna refleja únicamente el ridership
+        # real del arco). La suspensión por incidente de plataforma se suma después del BPR.
         for u, v, data in G_bloque.edges(data=True):
-            carga_uv = carga_sentido_bloque.get((u, v), sin_carga)[bloque]
-            carga_vu = carga_sentido_bloque.get((v, u), sin_carga)[bloque]
+            i = indice_arco[(u, v)]
+            carga_arco = max(carga[i, bloque], 0.0)
             tiempo_ideal = data.get('tiempo_minutos', 2.0)
             k = clave_arista(u, v)
-            carga_tramo_efectiva = max(carga_uv, carga_vu) + carga_fantasma_por_tramo.get(k, 0.0)
+            carga_efectiva = carga_arco + carga_fantasma_por_tramo.get(k, 0.0)
 
-            nuevo_tiempo = funcion_penalizacion_bpr(tiempo_ideal, carga_tramo_efectiva, capacidad_tramo(u, v))
+            nuevo_tiempo = funcion_penalizacion_bpr(tiempo_ideal, carga_efectiva, CAPACIDAD_ARCO[i])
             nuevo_tiempo += retraso_suspension_por_tramo.get(k, 0.0)
 
-            data['carga_pasajeros'] = round(carga_uv + carga_vu, 1)
+            data['carga_pasajeros'] = round(carga_arco, 1)
             data['weight'] = round(nuevo_tiempo, 2)
             data['congestibilidad'] = round(nuevo_tiempo - tiempo_ideal, 2)
+            data['desvio_potencial_vc'] = round(desvio_potencial[i, bloque] / CAPACIDAD_ARCO[i], 4)
+            pesos_dia[i, bloque] = nuevo_tiempo
 
         grafos_temporales[bloque] = G_bloque
 
+    # 6. VERIFICACIÓN DE LA PROPIEDAD FIFO (README.md, Sección 17.6). Con tiempos que
+    # cambian por bloques, quien entra a un arco al inicio del bloque b+1 no debe salir antes
+    # que quien entró al inicio del bloque b: τ(b+1) ≥ τ(b) − 15 min. Si el tiempo de un arco
+    # cae más de un bloque entre bloques consecutivos, esperar en el andén permitiría llegar
+    # antes y Dijkstra dependiente del tiempo dejaría de ser exacto.
+    caida = pesos_dia[:, :-1] - pesos_dia[:, 1:]
+    verificacion_fifo.append({
+        'fecha': dia_simulacion,
+        'transiciones': caida.size,
+        'transiciones_con_caida': int((caida > 1e-9).sum()),
+        'violaciones_fifo': int((caida > MINUTOS_BLOQUE).sum()),
+        'caida_maxima_min': round(float(caida.max()), 3),
+    })
+
     # --- DATA PIPELINE: Extracción de snapshots para Machine Learning ---
     # Solo bloques con N_REZAGOS bloques previos y N_HORIZONTES bloques posteriores el
-    # mismo día (no se cruza la noche: el servicio se interrumpe).
+    # mismo día (no se cruza la noche: el servicio se interrumpe). Una fila por arco
+    # dirigido: cada sentido de un tramo tiene su propia congestión.
     for bloque in bloques_operacion[N_REZAGOS:BLOQUES_POR_DIA - N_HORIZONTES]:
         G_actual = grafos_temporales[bloque]
         info_tramos_actual = info_eventos_por_bloque[bloque]
@@ -451,6 +770,7 @@ for _, fila_manifiesto in df_manifiesto.iterrows():
             nombre_destino = G_actual.nodes[v].get('nombre', str(v))
             tramo_id = f"{nombre_origen}-{nombre_destino}"
 
+            # Un evento afecta a los dos sentidos de su tramo físico.
             info_evento = info_tramos_actual.get(clave_arista(u, v))
             hay_evento = int(info_evento is not None)
             tipo_evento = info_evento['tipo_evento'] if info_evento else 'ninguno'
@@ -478,20 +798,36 @@ for _, fila_manifiesto in df_manifiesto.iterrows():
                 'tipo_evento': tipo_evento,
                 'severidad_evento': severidad_evento,
                 'edad_evento': edad_evento,
+                'desvio_potencial_vc': data.get('desvio_potencial_vc', 0.0),
                 **({'bloques_restantes_anunciados': info_evento['aviso'] if info_evento else -1}
                    if GENERAR_AVISO else {}),
                 **{f'target_congestibilidad_t_plus_{h}': congestibilidad_en(h) for h in range(1, N_HORIZONTES + 1)},
             })
 
 print(f"\nTotal de eventos estocásticos generados en {len(df_manifiesto)} días: {total_eventos_generados}")
+
+os.makedirs(os.path.dirname(args.salida) or ".", exist_ok=True)
+df_fifo = pd.DataFrame(verificacion_fifo)
+if CHOQUES_ACTIVOS:
+    directorio = os.path.dirname(args.salida) or "."
+    pd.DataFrame(registro_factores).to_csv(os.path.join(directorio, "factores_demanda.csv"), index=False)
+    pd.DataFrame(registro_masivos, columns=['fecha', 'estacion', 'sede', 'bloque_inicio', 'hora_inicio', 'asistentes_metro']
+                 ).to_csv(os.path.join(directorio, "eventos_masivos.csv"), index=False, encoding='utf-8-sig')
+    print(f"Choques del Punto B: {len(registro_masivos)} eventos masivos; factores y calendario en {directorio}/")
+archivo_fifo = os.path.join(os.path.dirname(args.salida) or ".", "verificacion_fifo.csv")
+df_fifo.to_csv(archivo_fifo, index=False)
+print(f"Verificación FIFO: {df_fifo['violaciones_fifo'].sum()} violaciones en {df_fifo['transiciones'].sum():,} "
+      f"transiciones arco-bloque (caída máxima {df_fifo['caida_maxima_min'].max():.2f} min; "
+      f"tope sin violar: {MINUTOS_BLOQUE} min). Detalle: {archivo_fifo}")
+
 print("Simulación completada. Procesando dataset para la IA...")
 
 df_ml = pd.DataFrame(datos_ml)
-os.makedirs(os.path.dirname(args.salida) or ".", exist_ok=True)
 archivo_dataset = args.salida
 df_ml.to_csv(archivo_dataset, index=False, encoding='utf-8-sig')
 
 print(f"¡Dataset tabular (Snapshots) generado exitosamente con {len(df_ml)} registros de la red!")
 print(f"Guardado en: {archivo_dataset}")
 print(f"Filas con evento activo: {df_ml['hay_evento'].sum()} ({100*df_ml['hay_evento'].mean():.2f}%)")
+print(f"Filas con desvío potencial > 0: {(df_ml['desvio_potencial_vc'] > 0).sum()}")
 print(df_ml[df_ml['hay_evento'] == 1]['tipo_evento'].value_counts())

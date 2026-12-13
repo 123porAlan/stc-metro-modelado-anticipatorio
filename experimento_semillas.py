@@ -24,7 +24,13 @@ import pandas as pd
 # horas con incidentes de impacto y la comparación de sistemas no era concluyente.
 SEMILLAS = [42, 7, 13, 101, 2026] + list(range(1001, 1026))
 CORRIDAS_EN_PARALELO = 3
-DIRECTORIO_SALIDA = "datos_procesados/semillas"
+# Desde la Sección 17 (gráfica dirigida, V/C por arco, transbordos diferenciados y
+# redistribución de la demanda) los resultados van a carpetas nuevas: los de las Secciones
+# 7-15 se quedan en datos_procesados/semillas y modelos/ sin sobrescribirse.
+VERSION_RESULTADOS = "v3_dirigida"
+DIRECTORIO_SALIDA = f"datos_procesados/semillas_{VERSION_RESULTADOS}"
+DIRECTORIO_RESULTADOS = f"modelos/{VERSION_RESULTADOS}"
+os.makedirs(DIRECTORIO_RESULTADOS, exist_ok=True)
 
 # Variantes del experimento (ver README.md, Sección 7.5). Cada una escribe en
 # DIRECTORIO_SALIDA/<variante>/semilla_<s>/ para no sobrescribir a las demás.
@@ -33,6 +39,9 @@ DIRECTORIO_SALIDA = "datos_procesados/semillas"
 #   necesitan resimular: con la misma semilla el dataset sería idéntico).
 VARIANTES = {
     'base': {'simulador': [], 'entrenador': [], 'dataset_de': None},
+    # Generador sin los choques persistentes del Punto B (README.md, Sección 18): mismos
+    # eventos aleatorios que 'base' para la comparación pareada (--comparar base sin_choques).
+    'sin_choques': {'simulador': ['--sin-choques'], 'entrenador': [], 'dataset_de': None},
     'hgb': {'simulador': [], 'entrenador': ['--configuracion', 'HistGradientBoosting+geo'], 'dataset_de': 'base'},
     'aviso_perfecto': {'simulador': ['--ruido-aviso', '0'], 'entrenador': [], 'dataset_de': None},
     'aviso_ruidoso': {'simulador': ['--ruido-aviso', '0.5'], 'entrenador': [], 'dataset_de': None},
@@ -54,7 +63,7 @@ ARGS_ENTRENADOR_COMUNES = ['--sin-comparacion']
 def archivo_resultados(nombre, variante):
     # 'base' conserva los nombres de la Sección 7
     sufijo = "" if variante == 'base' else f"_{variante}"
-    return f"modelos/resultados_semillas_{nombre}{sufijo}.csv"
+    return f"{DIRECTORIO_RESULTADOS}/resultados_semillas_{nombre}{sufijo}.csv"
 
 def rutas_semilla(semilla, variante='base'):
     base = os.path.join(DIRECTORIO_SALIDA, variante, f"semilla_{semilla}")
@@ -316,7 +325,7 @@ def comparar_variantes(variante_a, variante_b):
     filas = []
     for horizonte in HORIZONTES:
         filas += comparar_variantes_horizonte(variante_a, variante_b, horizonte)
-    pd.DataFrame(filas).to_csv(f"modelos/comparacion_pareada_{variante_b}_vs_{variante_a}.csv", index=False)
+    pd.DataFrame(filas).to_csv(f"{DIRECTORIO_RESULTADOS}/comparacion_pareada_{variante_b}_vs_{variante_a}.csv", index=False)
 
 def comparar_variantes_horizonte(variante_a, variante_b, horizonte):
     """
@@ -435,7 +444,7 @@ def resumen_sensibilidad_aviso():
             fila_sensibilidad(fila, boot)
             filas.append(fila)
     df = pd.DataFrame(filas)
-    df.to_csv("modelos/resultados_sensibilidad_aviso.csv", index=False)
+    df.to_csv(f"{DIRECTORIO_RESULTADOS}/resultados_sensibilidad_aviso.csv", index=False)
     print("\n=== Sensibilidad a la probabilidad de error del aviso ===")
     print(df[['horizonte_min', 'variante', 'prob_error', 'pct_termina_sigue_correcto', 'pct_capturado_anticipatorio',
               'prob_anticipatorio_ahorra_mas', 'prob_anticipatorio_ahorra_mas_que_duracion']].round(2).to_string(index=False))
@@ -469,7 +478,7 @@ def resumen_hibrido_umbral(variantes):
                     fila[f'prob_pierde_menos_{nombre}'] = boot.loc[f'prob_{b}_pierde_menos_que_{a}', 'puntual']
                 filas.append(fila)
     df = pd.DataFrame(filas)
-    df.to_csv("modelos/resultados_hibrido_umbral.csv", index=False)
+    df.to_csv(f"{DIRECTORIO_RESULTADOS}/resultados_hibrido_umbral.csv", index=False)
     print("\n=== Híbrido y sensibilidad del umbral de la regla ===")
     print(df[['horizonte_min', 'variante', 'umbral_edad_h', 'pct_capturado_regla', 'pct_capturado_ia', 'pct_capturado_hibrido',
               'prob_ahorra_mas_hibrido_vs_regla', 'prob_ahorra_mas_hibrido_vs_ia',
@@ -549,7 +558,7 @@ def resumen_horizontes(variantes):
                 fila[f'modelo_{clave}'] = metricas.loc[horizonte, clave]
             filas.append(fila)
     df = pd.DataFrame(filas)
-    df.to_csv("modelos/resultados_horizontes.csv", index=False)
+    df.to_csv(f"{DIRECTORIO_RESULTADOS}/resultados_horizontes.csv", index=False)
     print("\n=== Resumen por horizonte ===")
     print(df[['variante', 'horizonte_min'] + [f'pct_capturado_{s}' for s in SISTEMAS_TABLA_HORIZONTES]
              + ['prob_anticipatorio_ahorra_mas', 'modelo_RMSE_evento']].round(2).to_string(index=False))
