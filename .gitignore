@@ -40,3 +40,5 @@ Thumbs.db
 
 datos_crudos/
 datos_procesados/
+
+.venv/

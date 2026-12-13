@@ -41,9 +41,12 @@ FEATURES_BASE = [
 # Aviso de restablecimiento del simulador (ver README.md, Sección 7.5), en bloques. Solo
 # existe si el dataset se generó con algún argumento de aviso.
 FEATURE_AVISO = 'bloques_restantes_anunciados'
+# Demanda que los eventos en curso podrían empujar al arco, relativa a su capacidad
+# (ver README.md, Sección 17.5). Solo existe en datasets del simulador con redistribución.
+FEATURE_DESVIO = 'desvio_potencial_vc'
 
 def features_base_de(df):
-    return FEATURES_BASE + [FEATURE_AVISO] if FEATURE_AVISO in df.columns else list(FEATURES_BASE)
+    return list(FEATURES_BASE) + [f for f in (FEATURE_DESVIO, FEATURE_AVISO) if f in df.columns]
 
 # Suavizado del target encoding de 'tramo': un tramo con pocas observaciones se acerca a
 # la media global en vez de confiar ciegamente en su propio promedio.
@@ -150,6 +153,30 @@ def calcular_metricas(y, y_pred, hay_evento):
         'n_evento': int(evento.sum()),
     }
 
+# ====================================================================================
+# LÍNEAS BASE (comentario B del asesor; README.md, Sección 18.3)
+# ====================================================================================
+# La segunda condición de refutación compara el modelo contra el promedio histórico por
+# franja. Se reporta junto con la persistencia (la congestión futura es igual a la actual).
+LINEAS_BASE = ('PromedioHistoricoFranja', 'Persistencia')
+CLAVE_ARCO = ['nodo_origen', 'nodo_destino']
+
+def predecir_linea_base(nombre, df_train, df_eval, target=TARGET):
+    """
+    PromedioHistoricoFranja: media del target en entrenamiento para el mismo arco dirigido,
+    tipo de día y bloque de 15 min. Si esa franja no aparece en entrenamiento (p. ej. un
+    tipo de día nuevo) usa la media del arco en ese bloque y, al final, la del arco.
+    Persistencia: congestibilidad_t.
+    """
+    if nombre == 'Persistencia':
+        return df_eval['congestibilidad_t'].to_numpy(dtype=float)
+    pred = pd.Series(np.nan, index=df_eval.index)
+    for claves in (CLAVE_ARCO + ['tipo_dia', 'bloque'], CLAVE_ARCO + ['bloque'], CLAVE_ARCO):
+        medias = df_train.groupby(claves)[target].mean().rename('_media')
+        faltan = pred.isna()
+        pred[faltan] = df_eval.loc[faltan, claves].join(medias, on=claves)['_media']
+    return pred.fillna(df_train[target].mean()).to_numpy()
+
 def entrenar_configuracion(df_train, nombre_modelo, usar_geo, target=TARGET):
     codificacion = ajustar_codificacion(df_train, target)
     X_train = construir_features(df_train, codificacion, usar_geo)
@@ -161,6 +188,8 @@ def configuraciones():
     return [(nombre, usar_geo) for usar_geo in (False, True) for nombre in CANDIDATOS]
 
 def nombre_configuracion(nombre_modelo, usar_geo):
+    if nombre_modelo in LINEAS_BASE:
+        return f"{nombre_modelo} (línea base)"
     return f"{nombre_modelo} {'+ línea/tramo' if usar_geo else '(sin ubicación)'}"
 
 def separar_train_test(df):
@@ -196,9 +225,14 @@ def evaluar_validacion_por_dias(df):
             y_pred.setdefault(config, []).append(predecir(modelo, construir_features(df_dia, codificacion, config[1])))
             y_real.setdefault(config, []).append(df_dia[TARGET].values)
             eventos.setdefault(config, []).append(df_dia['hay_evento'].values)
+        for nombre in LINEAS_BASE:
+            config = (nombre, False)
+            y_pred.setdefault(config, []).append(np.clip(predecir_linea_base(nombre, df_train, df_dia), 0, None))
+            y_real.setdefault(config, []).append(df_dia[TARGET].values)
+            eventos.setdefault(config, []).append(df_dia['hay_evento'].values)
 
     resultados = []
-    for nombre_modelo, usar_geo in configuraciones():
+    for nombre_modelo, usar_geo in configuraciones() + [(n, False) for n in LINEAS_BASE]:
         config = (nombre_modelo, usar_geo)
         metricas = calcular_metricas(np.concatenate(y_real[config]), np.concatenate(y_pred[config]), np.concatenate(eventos[config]))
         resultados.append({'evaluacion': f'validacion_{DIAS_VALIDACION}_dias', 'modelo': nombre_modelo, 'usar_geo': usar_geo, **metricas})
@@ -248,6 +282,11 @@ def entrenar_modelo_final(df_train, df_test, nombre_modelo, usar_geo):
         modelo, codificacion = entrenar_configuracion(df_train, nombre_modelo, usar_geo, target)
         X_test = construir_features(df_test, codificacion, usar_geo)
         metricas = calcular_metricas(df_test[target], predecir(modelo, X_test), df_test['hay_evento'])
+        for nombre, sufijo in zip(LINEAS_BASE, ('hist', 'persist')):
+            base = calcular_metricas(df_test[target], predecir_linea_base(nombre, df_train, df_test, target), df_test['hay_evento'])
+            metricas.update({f'{k}_{sufijo}': v for k, v in base.items() if k != 'n_evento'})
+        # Mejora relativa sobre el promedio histórico por franja (>0: el modelo lo supera).
+        metricas['mejora_RMSE_vs_hist'] = 1 - metricas['RMSE'] / metricas['RMSE_hist']
         resultados[minutos] = {'modelo': modelo, 'codificacion': codificacion, 'X_test': X_test, 'metricas_test': metricas}
         print(f"   [OK] Horizonte {minutos} min entrenado.")
 
@@ -255,6 +294,9 @@ def entrenar_modelo_final(df_train, df_test, nombre_modelo, usar_geo):
     print("--- RESULTADOS DEL MODELO (minutos) ---")
     tabla = pd.DataFrame({f'{m} min': r['metricas_test'] for m, r in resultados.items()}).T
     print(tabla[['MAE', 'RMSE', 'MAE_evento', 'RMSE_evento', 'n_evento']].to_string(float_format=lambda x: f"{x:.4f}"))
+    print("--- LÍNEAS BASE (mismo conjunto de prueba) ---")
+    print(tabla[['RMSE_hist', 'RMSE_evento_hist', 'RMSE_persist', 'RMSE_evento_persist', 'mejora_RMSE_vs_hist']]
+          .to_string(float_format=lambda x: f"{x:.4f}"))
     print("---------------------------------------")
 
     return resultados

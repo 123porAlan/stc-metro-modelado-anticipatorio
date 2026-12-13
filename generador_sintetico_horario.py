@@ -1,41 +1,27 @@
 import re
+import argparse
 import collections
 
 import pandas as pd
 import numpy as np
 import networkx as nx
 
+from parametros_red import limpiar_texto, limpiar_estacion
+
+parser = argparse.ArgumentParser(description="Genera las matrices O-D horarias de los días a simular.")
+parser.add_argument("--demanda", choices=["eod2017", "gravitacional"], default="eod2017",
+                    help="eod2017 (por defecto): perfil horario y destinos de la Encuesta Origen-Destino 2017 "
+                         "(correr antes calibracion_eod2017.py; README.md, Sección 19). gravitacional: modelo "
+                         "de las Secciones 15-18 (perfiles supuestos + atractividad por periodo).")
+parser.add_argument("--inicio", default="2025-10-27", help="Primer día a simular (AAAA-MM-DD)")
+parser.add_argument("--fin", default="2025-12-07", help="Último día a simular (AAAA-MM-DD)")
+args = parser.parse_args()
+
 print("Cargando dataset de afluencia diaria...")
 # Asegúrate de tener tu archivo original en la misma ruta
 df_diario = pd.read_csv("afluenciastc_desglosado_01_2026.csv")
 
-def limpiar_texto(texto):
-    if isinstance(texto, str):
-        try:
-            return texto.encode("latin1").decode("utf-8")
-        except:
-            return texto
-    return texto
-
-# Nombres del CSV que no coinciden con los del grafo GTFS (grafo_base_metro.gexf). Sin
-# este mapeo el simulador no encuentra el nodo de esas estaciones y descarta en silencio
-# todos sus viajes (ver README.md, Sección 15).
-ALIAS_ESTACIONES = {
-    "Chapultepec": "Chapultepec ",
-    "Etiopía/Plaza de la Transparencia": "Etiopía y Plaza de la Transparencia",
-    "Ferrería/Arena Ciudad de México": "Ferrería y Arena Ciudad de México",
-    "Garibaldi/Lagunilla": "Garibaldi y Lagunilla",
-    "Gómez Farias": "Gómez Farías",
-    "La Villa/Basílica": "La Villa y Basílica",
-    "Niños Héroes": "Niños Héroes y  Poder Judicial CDMX",
-    "Peñón Viejo": "Penón Viejo",
-    "Peñón viejo": "Penón Viejo",
-    "UAM-Azcapotzalco": "UAM Azcapotzalco",
-    "Viveros/Derechos Humanos": "Viveros y  Derechos Humanos",
-    "Zócalo/Tenochtitlan": "Zócalo",
-}
-
-df_diario["estacion"] = df_diario["estacion"].apply(limpiar_texto).replace(ALIAS_ESTACIONES)
+df_diario["estacion"] = df_diario["estacion"].map(limpiar_estacion)
 df_diario["linea"] = df_diario["linea"].apply(limpiar_texto)
 df_historico = df_diario  # el histórico completo se usa para derivar los perfiles
 
@@ -46,10 +32,26 @@ df_historico = df_diario  # el histórico completo se usa para derivar los perfi
 # completas) tomada de enero 2026, el único mes con datos reales completos en el
 # archivo fuente. Esto garantiza una mezcla real de días laborales y fines de semana
 # (10 laborales + 4 de fin de semana) en lugar de un solo perfil fijo.
-DIAS_SIMULACION = [d.strftime("%Y-%m-%d") for d in pd.date_range("2026-01-05", "2026-01-18")]
+# Desde la Sección 19 (comentario C del asesor) la ventana por defecto son seis semanas
+# completas de 2025-10-27 a 2025-12-07 (30 laborales + 12 de fin de semana, con el festivo
+# del 17 de noviembre). Enero es atípico (vacaciones escolares la primera semana) y dos
+# semanas no bastan para fijar la estacionalidad semanal. La ventana se eligió porque la
+# Línea 1 ya había reabierto (en septiembre-octubre de 2025 su afluencia era la mitad) y
+# antes de las vacaciones de diciembre. Para repetir la ventana anterior:
+# --inicio 2026-01-05 --fin 2026-01-18.
+DIAS_SIMULACION = [d.strftime("%Y-%m-%d") for d in pd.date_range(args.inicio, args.fin)]
+
+# Días de descanso obligatorio (Ley Federal del Trabajo, art. 74) en el rango de los datos:
+# se simulan con el patrón de fin de semana.
+FESTIVOS = {
+    "2025-01-01", "2025-02-03", "2025-03-17", "2025-05-01", "2025-09-16", "2025-11-17", "2025-12-25",
+    "2026-01-01",
+}
 
 def tipo_de_dia(fecha_str):
-    """Laboral (lunes-viernes) vs fin de semana (sábado-domingo)."""
+    """Laboral (lunes-viernes no festivo) vs fin de semana (sábado, domingo o festivo)."""
+    if fecha_str in FESTIVOS:
+        return "fin_de_semana"
     return "fin_de_semana" if pd.Timestamp(fecha_str).weekday() >= 5 else "laboral"
 
 # Restringimos el pipeline horario a solo los días que efectivamente vamos a simular:
@@ -148,7 +150,7 @@ def indice_traslado(df_afluencia):
     df = df_afluencia[df_afluencia["fecha"].between(*VENTANA_ESTADISTICAS)]
     total = df.groupby(["fecha", "estacion"])["afluencia"].sum().reset_index()
     fecha = pd.to_datetime(total["fecha"])
-    dia_semana = fecha.dt.dayofweek
+    dia_semana = fecha.dt.day_of_week
     vacaciones = pd.Series(False, index=total.index)
     for inicio, fin in VACACIONES:
         vacaciones |= fecha.between(inicio, fin)
@@ -174,13 +176,15 @@ def indice_origen(G):
         tiempos = [min(distancias[a].get(b, np.inf) for a in nodos for b in otros)
                    for otra, otros in andenes.items() if otra != estacion]
         tiempo_medio[estacion] = np.mean(tiempos)
-    # Terminal: algún andén con un solo tramo de su propia línea.
-    grado_linea = collections.Counter()
+    # Terminal: algún andén con un solo tramo de su propia línea. La gráfica es dirigida
+    # (dos arcos por tramo), así que se cuentan vecinos distintos y no arcos.
+    vecinos_linea = collections.defaultdict(set)
     for u, v in G.edges():
         if linea_de_nodo(u) is not None and linea_de_nodo(u) == linea_de_nodo(v):
-            grado_linea[u] += 1
-            grado_linea[v] += 1
-    terminal = {estacion: int(any(grado_linea[n] == 1 for n in nodos)) for estacion, nodos in andenes.items()}
+            vecinos_linea[u].add(v)
+            vecinos_linea[v].add(u)
+    grado_linea = {n: len(vecinos) for n, vecinos in vecinos_linea.items()}
+    terminal = {estacion: int(any(grado_linea.get(n) == 1 for n in nodos)) for estacion, nodos in andenes.items()}
     df = pd.DataFrame({"tiempo_medio_min": tiempo_medio, "terminal": terminal})
     df["periferia"] = df["tiempo_medio_min"].rank(pct=True)
     df["a"] = (df["periferia"] + df["terminal"]) / 2
@@ -216,16 +220,47 @@ df_total_diario = df_total_diario.merge(df_perfiles[["estacion", "perfil", "w_or
 
 print("Cruzando datos y calculando afluencia de ENTRADA por hora...")
 
-# Unimos por tipo_dia (no por producto cartesiano global): cada fecha solo se cruza
-# con las 24 horas de SU perfil (laboral o fin de semana).
-df_horario = pd.merge(df_total_diario, perfiles_horarios, on="tipo_dia")
+# ====================================================================================
+# DEMANDA CALIBRADA CON LA EOD 2017 (comentario C; README.md, Sección 19)
+# ====================================================================================
+# Entradas de la estación s el día d a la hora h = entradas observadas del día (afluencia)
+# x fracción de las entradas de s que ocurren a la hora h según la EOD 2017. El volumen
+# diario sigue saliendo de los datos del día; la EOD da la forma horaria propia de cada
+# estación y, más abajo, los destinos. La EOD encuestó días entre semana y sábados: los
+# fines de semana y festivos usan el patrón del sábado.
+ARCHIVO_PERFIL_EOD = "datos_procesados/eod2017_perfil_horario.csv"
+ARCHIVO_DESTINO_EOD = "datos_procesados/eod2017_prob_destino.csv"
+TIPO_DIA_EOD = {"laboral": "entre_semana", "fin_de_semana": "sabado"}
+USAR_EOD = args.demanda == "eod2017"
 
-# Curva horaria propia de cada estación: mezcla de las curvas de los tres perfiles con
-# los pesos derivados de los datos.
-curva_estacion = sum(df_horario[f"w_{p}"] * df_horario[f"peso_{p}"] for p in PERFILES)
-df_horario["afluencia_sintetica_hora"] = (df_horario["afluencia"] * curva_estacion).astype(int)
-df_horario = df_horario.drop(columns=["afluencia"] + [f"peso_{p}" for p in PERFILES]).sort_values(by=["fecha", "linea", "estacion", "hora"])
-df_horario = df_horario[df_horario["hora"] >= 5]
+if USAR_EOD:
+    import os
+    if not (os.path.exists(ARCHIVO_PERFIL_EOD) and os.path.exists(ARCHIVO_DESTINO_EOD)):
+        raise SystemExit("Faltan las tablas de la EOD 2017: corre antes `python calibracion_eod2017.py`.")
+    perfil_eod = pd.read_csv(ARCHIVO_PERFIL_EOD)
+    prob_destino_eod = pd.read_csv(ARCHIVO_DESTINO_EOD)
+    print(f"Demanda: EOD 2017 (perfil horario de {perfil_eod['estacion'].nunique()} estaciones y "
+          f"{len(prob_destino_eod):,} probabilidades de destino)")
+    df_horario = df_total_diario.assign(tipo_eod=df_total_diario["tipo_dia"].map(TIPO_DIA_EOD)).merge(
+        perfil_eod.rename(columns={"tipo_dia": "tipo_eod"}), on=["tipo_eod", "estacion"], how="left")
+    sin_perfil = df_horario.loc[df_horario["hora"].isna(), "estacion"].unique()
+    if len(sin_perfil):
+        raise SystemExit(f"Estaciones de la afluencia sin perfil en la EOD 2017: {list(sin_perfil)}")
+    df_horario["hora"] = df_horario["hora"].astype(int)
+    df_horario["afluencia_sintetica_hora"] = (df_horario["afluencia"] * df_horario["fraccion"]).round(2)
+    df_horario = df_horario.drop(columns=["afluencia", "fraccion"]).sort_values(by=["fecha", "linea", "estacion", "hora"])
+else:
+    print("Demanda: modelo gravitacional (Secciones 15-18)")
+    # Unimos por tipo_dia (no por producto cartesiano global): cada fecha solo se cruza
+    # con las 24 horas de SU perfil (laboral o fin de semana).
+    df_horario = pd.merge(df_total_diario, perfiles_horarios, on="tipo_dia")
+
+    # Curva horaria propia de cada estación: mezcla de las curvas de los tres perfiles con
+    # los pesos derivados de los datos.
+    curva_estacion = sum(df_horario[f"w_{p}"] * df_horario[f"peso_{p}"] for p in PERFILES)
+    df_horario["afluencia_sintetica_hora"] = (df_horario["afluencia"] * curva_estacion).astype(int)
+    df_horario = df_horario.drop(columns=["afluencia"] + [f"peso_{p}" for p in PERFILES]).sort_values(by=["fecha", "linea", "estacion", "hora"])
+    df_horario = df_horario[df_horario["hora"] >= 5]
 
 # Guardamos el archivo base (entradas), ya multi-día.
 df_horario.to_csv("datos_procesados/entradas_sinteticas_horarias.csv", index=False, encoding="utf-8-sig")
@@ -233,7 +268,7 @@ df_horario.to_csv("datos_procesados/entradas_sinteticas_horarias.csv", index=Fal
 # ====================================================================================
 # PUNTO 1 DE LA TESIS - CONSTRUCCIÓN DEL AMBIENTE (MATRIZ ORIGEN-DESTINO), POR DÍA
 # ====================================================================================
-print("\n--- Iniciando Generación de Matrices Origen-Destino (Modelo Gravitacional) ---")
+print(f"\n--- Iniciando Generación de Matrices Origen-Destino ({'EOD 2017' if USAR_EOD else 'Modelo Gravitacional'}) ---")
 
 # Peso de atracción de cada perfil como destino, por periodo del día (supuesto): en la
 # mañana atraen las zonas laborales ('destino'), en la tarde la gente regresa a casa
@@ -257,6 +292,30 @@ def calcular_atractividad_destino(df):
     tabla = pd.DataFrame(ATRACTIVIDAD_POR_PERIODO).T
     por_periodo = tabla.loc[df["hora"].map(periodo_del_dia)].reset_index(drop=True)
     return sum(df[f"w_{p}"].to_numpy() * por_periodo[p].to_numpy() for p in PERFILES)
+
+def generar_matriz_od_eod(df_horario, dia_simulacion):
+    """
+    Matriz O-D de un día con los destinos de la EOD 2017: viajes(o, d, h) = entradas(o, h)
+    x p(d | o, h, tipo de día). Solo se admiten destinos con entradas ese día (una estación
+    cerrada tampoco recibe salidas) y la probabilidad se renormaliza entre ellos. Las
+    entradas de una estación con varias líneas se suman (la afluencia viene por línea).
+    """
+    df_dia = df_horario[df_horario['fecha'] == dia_simulacion]
+    if df_dia.empty:
+        raise ValueError(f"No hay datos de afluencia para el día {dia_simulacion}.")
+    entradas = df_dia.groupby(['hora', 'estacion'])['afluencia_sintetica_hora'].sum()
+    abiertas = set(entradas[entradas > 0].index.get_level_values('estacion'))
+    tipo_eod = TIPO_DIA_EOD[tipo_de_dia(dia_simulacion)]
+    p = prob_destino_eod[(prob_destino_eod['tipo_dia'] == tipo_eod) & prob_destino_eod['destino'].isin(abiertas)]
+    p = p.assign(probabilidad=p['probabilidad'] / p.groupby(['hora', 'origen'])['probabilidad'].transform('sum'))
+    df_od = p.merge(entradas.rename('entradas').reset_index().rename(columns={'estacion': 'origen'}),
+                    on=['hora', 'origen'])
+    df_od['pasajeros_viaje'] = (df_od['entradas'] * df_od['probabilidad']).round(2)
+    df_od_final = df_od.loc[df_od['pasajeros_viaje'] >= 0.01, ['hora', 'origen', 'destino', 'pasajeros_viaje']]
+
+    archivo_od = f"datos_procesados/matriz_od_sintetica_{dia_simulacion}.csv"
+    df_od_final.to_csv(archivo_od, index=False, encoding="utf-8-sig")
+    return archivo_od, len(df_od_final)
 
 def generar_matriz_od(df_horario, dia_simulacion):
     """Construye la matriz O-D sintética de un único día a partir del dataframe
@@ -294,7 +353,7 @@ def generar_matriz_od(df_horario, dia_simulacion):
 manifiesto = []
 for dia in DIAS_SIMULACION:
     print(f"Generando matriz O-D para {dia} ({tipo_de_dia(dia)})...")
-    archivo_od, n_filas = generar_matriz_od(df_horario, dia)
+    archivo_od, n_filas = (generar_matriz_od_eod if USAR_EOD else generar_matriz_od)(df_horario, dia)
     print(f"   -> {archivo_od} ({n_filas} viajes origen-destino)")
     manifiesto.append({"fecha": dia, "tipo_dia": tipo_de_dia(dia), "archivo_od": archivo_od})
 
@@ -308,8 +367,8 @@ print("\n--- Muestra del comportamiento simulado (último día generado) ---")
 df_muestra = pd.read_csv(manifiesto[-1]["archivo_od"])
 viajes_manana = df_muestra[(df_muestra['hora'] == 7) & (df_muestra['origen'] == 'Pantitlán')].sort_values(by='pasajeros_viaje', ascending=False)
 print(f"Top 3 destinos desde Pantitlán a las 7:00 AM ({manifiesto[-1]['fecha']}):")
-print(viajes_manana.head(3)[['destino', 'perfil_destino', 'pasajeros_viaje']])
+print(viajes_manana.head(3)[['destino', 'pasajeros_viaje']])
 
 viajes_tarde = df_muestra[(df_muestra['hora'] == 18) & (df_muestra['origen'] == 'Polanco')].sort_values(by='pasajeros_viaje', ascending=False)
 print(f"\nTop 3 destinos desde Polanco a las 6:00 PM ({manifiesto[-1]['fecha']}):")
-print(viajes_tarde.head(3)[['destino', 'perfil_destino', 'pasajeros_viaje']])
+print(viajes_tarde.head(3)[['destino', 'pasajeros_viaje']])

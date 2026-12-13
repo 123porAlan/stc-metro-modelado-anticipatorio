@@ -1,12 +1,14 @@
 <?xml version='1.0' encoding='utf-8'?>
 <gexf xmlns="http://www.gexf.net/1.2draft" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.gexf.net/1.2draft http://www.gexf.net/1.2draft/gexf.xsd" version="1.2">
-  <meta lastmodifieddate="2026-05-13">
-    <creator>NetworkX 3.6.1</creator>
+  <meta lastmodifieddate="2026-12-12">
+    <creator>NetworkX 3.7</creator>
   </meta>
-  <graph defaultedgetype="undirected" mode="static" name="">
+  <graph defaultedgetype="directed" mode="static" name="">
     <attributes mode="static" class="edge">
       <attribute id="1" title="tiempo_minutos" type="double" />
       <attribute id="2" title="tipo" type="string" />
+      <attribute id="3" title="caminata_minutos" type="double" />
+      <attribute id="4" title="espera_minutos" type="double" />
     </attributes>
     <attributes mode="static" class="node">
       <attribute id="0" title="nombre" type="string" />
@@ -992,1138 +994,2789 @@
       <edge source="B_020L12-TLAHUAC" target="B_020L12-TLALTENCO" id="0" weight="197.0">
         <attvalues>
           <attvalue for="1" value="3.28" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-TLALTENCO" target="B_020L12-ZAPOTITLAN" id="1" weight="173.0">
+      <edge source="B_020L12-TLALTENCO" target="B_020L12-TLAHUAC" id="1" weight="197.0">
+        <attvalues>
+          <attvalue for="1" value="3.28" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-TLALTENCO" target="B_020L12-ZAPOTITLAN" id="2" weight="173.0">
         <attvalues>
           <attvalue for="1" value="2.88" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-ZAPOTITLAN" target="B_020L12-NOPALERA" id="2" weight="193.0">
+      <edge source="B_020L12-ZAPOTITLAN" target="B_020L12-TLALTENCO" id="3" weight="173.0">
+        <attvalues>
+          <attvalue for="1" value="2.88" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-ZAPOTITLAN" target="B_020L12-NOPALERA" id="4" weight="193.0">
         <attvalues>
           <attvalue for="1" value="3.22" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-NOPALERA" target="B_020L12-OLIVOS" id="3" weight="206.0">
+      <edge source="B_020L12-NOPALERA" target="B_020L12-ZAPOTITLAN" id="5" weight="193.0">
+        <attvalues>
+          <attvalue for="1" value="3.22" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-NOPALERA" target="B_020L12-OLIVOS" id="6" weight="206.0">
         <attvalues>
           <attvalue for="1" value="3.43" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-OLIVOS" target="B_020L12-TEZONCO" id="4" weight="87.0">
+      <edge source="B_020L12-OLIVOS" target="B_020L12-NOPALERA" id="7" weight="206.0">
+        <attvalues>
+          <attvalue for="1" value="3.43" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-OLIVOS" target="B_020L12-TEZONCO" id="8" weight="87.0">
         <attvalues>
           <attvalue for="1" value="1.45" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-TEZONCO" target="B_020L12-PERIFERICOOTE" id="5" weight="231.0">
+      <edge source="B_020L12-TEZONCO" target="B_020L12-OLIVOS" id="9" weight="87.0">
+        <attvalues>
+          <attvalue for="1" value="1.45" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-TEZONCO" target="B_020L12-PERIFERICOOTE" id="10" weight="231.0">
         <attvalues>
           <attvalue for="1" value="3.85" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-PERIFERICOOTE" target="B_020L12-CALLE11" id="6" weight="171.0">
+      <edge source="B_020L12-PERIFERICOOTE" target="B_020L12-TEZONCO" id="11" weight="231.0">
+        <attvalues>
+          <attvalue for="1" value="3.85" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-PERIFERICOOTE" target="B_020L12-CALLE11" id="12" weight="171.0">
         <attvalues>
           <attvalue for="1" value="2.85" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-CALLE11" target="B_020L12-LOMASESTRELLA" id="7" weight="143.0">
+      <edge source="B_020L12-CALLE11" target="B_020L12-PERIFERICOOTE" id="13" weight="171.0">
+        <attvalues>
+          <attvalue for="1" value="2.85" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-CALLE11" target="B_020L12-LOMASESTRELLA" id="14" weight="143.0">
         <attvalues>
           <attvalue for="1" value="2.38" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-LOMASESTRELLA" target="B_020L12-SANANDRESTO" id="8" weight="165.0">
+      <edge source="B_020L12-LOMASESTRELLA" target="B_020L12-CALLE11" id="15" weight="143.0">
+        <attvalues>
+          <attvalue for="1" value="2.38" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-LOMASESTRELLA" target="B_020L12-SANANDRESTO" id="16" weight="165.0">
         <attvalues>
           <attvalue for="1" value="2.75" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-SANANDRESTO" target="B_020L12-CULHUACAN" id="9" weight="156.0">
+      <edge source="B_020L12-SANANDRESTO" target="B_020L12-LOMASESTRELLA" id="17" weight="165.0">
+        <attvalues>
+          <attvalue for="1" value="2.75" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-SANANDRESTO" target="B_020L12-CULHUACAN" id="18" weight="156.0">
         <attvalues>
           <attvalue for="1" value="2.6" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-CULHUACAN" target="B_020L12-ATLALILCO" id="10" weight="243.0">
+      <edge source="B_020L12-CULHUACAN" target="B_020L12-SANANDRESTO" id="19" weight="156.0">
+        <attvalues>
+          <attvalue for="1" value="2.6" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-CULHUACAN" target="B_020L12-ATLALILCO" id="20" weight="243.0">
         <attvalues>
           <attvalue for="1" value="4.05" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-ATLALILCO" target="B_020L12-MEXICALTZINGO" id="11" weight="287.0">
+      <edge source="B_020L12-ATLALILCO" target="B_020L12-CULHUACAN" id="21" weight="243.0">
+        <attvalues>
+          <attvalue for="1" value="4.05" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-ATLALILCO" target="B_020L12-MEXICALTZINGO" id="22" weight="287.0">
         <attvalues>
           <attvalue for="1" value="4.78" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-ATLALILCO" target="B_0200L8-ATLALILCO" id="12" weight="5.0">
+      <edge source="B_020L12-ATLALILCO" target="B_0200L8-ATLALILCO" id="23" weight="574.8">
         <attvalues>
-          <attvalue for="1" value="5.0" />
+          <attvalue for="1" value="9.58" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.58" />
           <attvalue for="2" value="transbordo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-MEXICALTZINGO" target="B_020L12-ERMITA" id="13" weight="266.0">
+      <edge source="B_020L12-MEXICALTZINGO" target="B_020L12-ATLALILCO" id="24" weight="287.0">
+        <attvalues>
+          <attvalue for="1" value="4.78" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-MEXICALTZINGO" target="B_020L12-ERMITA" id="25" weight="266.0">
         <attvalues>
           <attvalue for="1" value="4.43" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-ERMITA" target="B_020L12-EJECENTRAL" id="14" weight="142.0">
+      <edge source="B_020L12-ERMITA" target="B_020L12-MEXICALTZINGO" id="26" weight="266.0">
+        <attvalues>
+          <attvalue for="1" value="4.43" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-ERMITA" target="B_020L12-EJECENTRAL" id="27" weight="142.0">
         <attvalues>
           <attvalue for="1" value="2.37" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-ERMITA" target="B_0200L2-ERMITA" id="15" weight="5.0">
+      <edge source="B_020L12-ERMITA" target="B_0200L2-ERMITA" id="28" weight="266.4">
         <attvalues>
-          <attvalue for="1" value="5.0" />
+          <attvalue for="1" value="4.44" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.44" />
           <attvalue for="2" value="transbordo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-EJECENTRAL" target="B_020L12-PARQUEVENADOS" id="16" weight="198.0">
+      <edge source="B_020L12-EJECENTRAL" target="B_020L12-ERMITA" id="29" weight="142.0">
+        <attvalues>
+          <attvalue for="1" value="2.37" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-EJECENTRAL" target="B_020L12-PARQUEVENADOS" id="30" weight="198.0">
         <attvalues>
           <attvalue for="1" value="3.3" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-PARQUEVENADOS" target="B_020L12-ZAPATA" id="17" weight="100.0">
+      <edge source="B_020L12-PARQUEVENADOS" target="B_020L12-EJECENTRAL" id="31" weight="198.0">
+        <attvalues>
+          <attvalue for="1" value="3.3" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-PARQUEVENADOS" target="B_020L12-ZAPATA" id="32" weight="100.0">
         <attvalues>
           <attvalue for="1" value="1.67" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-ZAPATA" target="B_020L12-HOSPITAL20" id="18" weight="77.0">
+      <edge source="B_020L12-ZAPATA" target="B_020L12-PARQUEVENADOS" id="33" weight="100.0">
+        <attvalues>
+          <attvalue for="1" value="1.67" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-ZAPATA" target="B_020L12-HOSPITAL20" id="34" weight="77.0">
         <attvalues>
           <attvalue for="1" value="1.28" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-ZAPATA" target="B_0200L3-ZAPATA" id="19" weight="5.0">
+      <edge source="B_020L12-ZAPATA" target="B_0200L3-ZAPATA" id="35" weight="246.6">
         <attvalues>
-          <attvalue for="1" value="5.0" />
+          <attvalue for="1" value="4.11" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.11" />
           <attvalue for="2" value="transbordo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-HOSPITAL20" target="B_020L12-INSURGENTESSUR" id="20" weight="108.0">
+      <edge source="B_020L12-HOSPITAL20" target="B_020L12-ZAPATA" id="36" weight="77.0">
+        <attvalues>
+          <attvalue for="1" value="1.28" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-HOSPITAL20" target="B_020L12-INSURGENTESSUR" id="37" weight="108.0">
         <attvalues>
           <attvalue for="1" value="1.8" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-INSURGENTESSUR" target="B_020L12-MIXCOAC" id="21" weight="125.0">
+      <edge source="B_020L12-INSURGENTESSUR" target="B_020L12-HOSPITAL20" id="38" weight="108.0">
+        <attvalues>
+          <attvalue for="1" value="1.8" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-INSURGENTESSUR" target="B_020L12-MIXCOAC" id="39" weight="125.0">
         <attvalues>
           <attvalue for="1" value="2.08" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_020L12-MIXCOAC" target="B_0200L7-MIXCOAC" id="22" weight="5.0">
+      <edge source="B_020L12-MIXCOAC" target="B_020L12-INSURGENTESSUR" id="40" weight="125.0">
         <attvalues>
-          <attvalue for="1" value="5.0" />
+          <attvalue for="1" value="2.08" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_020L12-MIXCOAC" target="B_0200L7-MIXCOAC" id="41" weight="259.2">
+        <attvalues>
+          <attvalue for="1" value="4.32" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.32" />
           <attvalue for="2" value="transbordo" />
         </attvalues>
       </edge>
-      <edge source="B_0200LB-BUENAVISTA" target="B_0200LB-GUERRERO" id="23" weight="75.0">
+      <edge source="B_0200LB-BUENAVISTA" target="B_0200LB-GUERRERO" id="42" weight="75.0">
         <attvalues>
           <attvalue for="1" value="1.25" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200LB-GUERRERO" target="B_0200LB-GARIBALDI" id="24" weight="100.0">
+      <edge source="B_0200LB-GUERRERO" target="B_0200LB-GARIBALDI" id="43" weight="100.0">
         <attvalues>
           <attvalue for="1" value="1.67" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200LB-GUERRERO" target="B_0200L3-GUERRERO" id="25" weight="5.0">
+      <edge source="B_0200LB-GUERRERO" target="B_0200LB-BUENAVISTA" id="44" weight="75.0">
         <attvalues>
-          <attvalue for="1" value="5.0" />
+          <attvalue for="1" value="1.25" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-GUERRERO" target="B_0200L3-GUERRERO" id="45" weight="246.6">
+        <attvalues>
+          <attvalue for="1" value="4.11" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.11" />
           <attvalue for="2" value="transbordo" />
         </attvalues>
       </edge>
-      <edge source="B_0200LB-GARIBALDI" target="B_0200LB-LAGUNILLA" id="26" weight="91.0">
+      <edge source="B_0200LB-GARIBALDI" target="B_0200LB-LAGUNILLA" id="46" weight="91.0">
         <attvalues>
           <attvalue for="1" value="1.52" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200LB-GARIBALDI" target="B_0200L8-GARIBALDI" id="27" weight="5.0">
+      <edge source="B_0200LB-GARIBALDI" target="B_0200LB-GUERRERO" id="47" weight="100.0">
         <attvalues>
-          <attvalue for="1" value="5.0" />
+          <attvalue for="1" value="1.67" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-GARIBALDI" target="B_0200L8-GARIBALDI" id="48" weight="274.8">
+        <attvalues>
+          <attvalue for="1" value="4.58" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.58" />
           <attvalue for="2" value="transbordo" />
         </attvalues>
       </edge>
-      <edge source="B_0200LB-LAGUNILLA" target="B_0200LB-TEPITO" id="28" weight="73.0">
+      <edge source="B_0200LB-LAGUNILLA" target="B_0200LB-TEPITO" id="49" weight="73.0">
         <attvalues>
           <attvalue for="1" value="1.22" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200LB-TEPITO" target="B_0200LB-MORELOS" id="29" weight="73.0">
+      <edge source="B_0200LB-LAGUNILLA" target="B_0200LB-GARIBALDI" id="50" weight="91.0">
+        <attvalues>
+          <attvalue for="1" value="1.52" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-TEPITO" target="B_0200LB-MORELOS" id="51" weight="73.0">
         <attvalues>
           <attvalue for="1" value="1.22" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200LB-MORELOS" target="B_0200LB-SANLAZARO" id="30" weight="158.0">
+      <edge source="B_0200LB-TEPITO" target="B_0200LB-LAGUNILLA" id="52" weight="73.0">
+        <attvalues>
+          <attvalue for="1" value="1.22" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-MORELOS" target="B_0200LB-SANLAZARO" id="53" weight="158.0">
         <attvalues>
           <attvalue for="1" value="2.63" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200LB-MORELOS" target="B_0200L4-MORELOS" id="31" weight="5.0">
+      <edge source="B_0200LB-MORELOS" target="B_0200LB-TEPITO" id="54" weight="73.0">
         <attvalues>
-          <attvalue for="1" value="5.0" />
+          <attvalue for="1" value="1.22" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-MORELOS" target="B_0200L4-MORELOS" id="55" weight="284.4">
+        <attvalues>
+          <attvalue for="1" value="4.74" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.74" />
           <attvalue for="2" value="transbordo" />
         </attvalues>
       </edge>
-      <edge source="B_0200LB-SANLAZARO" target="B_0200LB-RFLORESMAGON" id="32" weight="122.0">
+      <edge source="B_0200LB-SANLAZARO" target="B_0200LB-RFLORESMAGON" id="56" weight="122.0">
         <attvalues>
           <attvalue for="1" value="2.03" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200LB-SANLAZARO" target="B_0200L1-SANLAZARO" id="33" weight="5.0">
+      <edge source="B_0200LB-SANLAZARO" target="B_0200LB-MORELOS" id="57" weight="158.0">
         <attvalues>
-          <attvalue for="1" value="5.0" />
+          <attvalue for="1" value="2.63" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-SANLAZARO" target="B_0200L1-SANLAZARO" id="58" weight="240.0">
+        <attvalues>
+          <attvalue for="1" value="4.0" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.0" />
           <attvalue for="2" value="transbordo" />
         </attvalues>
       </edge>
-      <edge source="B_0200LB-RFLORESMAGON" target="B_0200LB-ROMERORUBIO" id="34" weight="125.0">
+      <edge source="B_0200LB-RFLORESMAGON" target="B_0200LB-ROMERORUBIO" id="59" weight="125.0">
         <attvalues>
           <attvalue for="1" value="2.08" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200LB-ROMERORUBIO" target="B_0200LB-OCEANIA" id="35" weight="103.0">
+      <edge source="B_0200LB-RFLORESMAGON" target="B_0200LB-SANLAZARO" id="60" weight="122.0">
+        <attvalues>
+          <attvalue for="1" value="2.03" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-ROMERORUBIO" target="B_0200LB-OCEANIA" id="61" weight="103.0">
         <attvalues>
           <attvalue for="1" value="1.72" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200LB-OCEANIA" target="B_0200LB-DPVOOCEANIA" id="36" weight="116.0">
+      <edge source="B_0200LB-ROMERORUBIO" target="B_0200LB-RFLORESMAGON" id="62" weight="125.0">
+        <attvalues>
+          <attvalue for="1" value="2.08" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-OCEANIA" target="B_0200LB-DPVOOCEANIA" id="63" weight="116.0">
         <attvalues>
           <attvalue for="1" value="1.93" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200LB-OCEANIA" target="B_0200L5-OCEANIA" id="37" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LB-DPVOOCEANIA" target="B_0200LB-BOSQUEARAGON" id="38" weight="149.0">
-        <attvalues>
-          <attvalue for="1" value="2.48" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LB-BOSQUEARAGON" target="B_0200LB-VILLAARAGON" id="39" weight="106.0">
-        <attvalues>
-          <attvalue for="1" value="1.77" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LB-VILLAARAGON" target="B_0200LB-NEZAHUALCO" id="40" weight="169.0">
-        <attvalues>
-          <attvalue for="1" value="2.82" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LB-NEZAHUALCO" target="B_0200LB-IMPULSORA" id="41" weight="175.0">
-        <attvalues>
-          <attvalue for="1" value="2.92" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LB-IMPULSORA" target="B_0200LB-RIOREMEDIOS" id="42" weight="67.0">
-        <attvalues>
-          <attvalue for="1" value="1.12" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LB-RIOREMEDIOS" target="B_0200LB-MUZQUIZ" id="43" weight="147.0">
-        <attvalues>
-          <attvalue for="1" value="2.45" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LB-MUZQUIZ" target="B_0200LB-ECATEPEC" id="44" weight="186.0">
-        <attvalues>
-          <attvalue for="1" value="3.1" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LB-ECATEPEC" target="B_0200LB-OLIMPICA" id="45" weight="85.0">
-        <attvalues>
-          <attvalue for="1" value="1.42" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LB-OLIMPICA" target="B_0200LB-PLAZAARAGON" id="46" weight="97.0">
-        <attvalues>
-          <attvalue for="1" value="1.62" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LB-PLAZAARAGON" target="B_0200LB-CIUDADAZTECA" id="47" weight="82.0">
-        <attvalues>
-          <attvalue for="1" value="1.37" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LA-LAPAZ" target="B_0200LA-LOSREYES" id="48" weight="208.0">
-        <attvalues>
-          <attvalue for="1" value="3.47" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LA-LOSREYES" target="B_0200LA-STAMARTA" id="49" weight="191.0">
-        <attvalues>
-          <attvalue for="1" value="3.18" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LA-STAMARTA" target="B_0200LA-ACATITLA" id="50" weight="123.0">
-        <attvalues>
-          <attvalue for="1" value="2.05" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LA-ACATITLA" target="B_0200LA-PENONVIEJO" id="51" weight="151.0">
-        <attvalues>
-          <attvalue for="1" value="2.52" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LA-PENONVIEJO" target="B_0200LA-GUELATAO" id="52" weight="233.0">
-        <attvalues>
-          <attvalue for="1" value="3.88" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LA-GUELATAO" target="B_0200LA-TEPALCATES" id="53" weight="129.0">
-        <attvalues>
-          <attvalue for="1" value="2.15" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LA-TEPALCATES" target="B_0200LA-CANALSANJUAN" id="54" weight="159.0">
-        <attvalues>
-          <attvalue for="1" value="2.65" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LA-CANALSANJUAN" target="B_0200LA-AGRICOLA" id="55" weight="123.0">
-        <attvalues>
-          <attvalue for="1" value="2.05" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LA-AGRICOLA" target="B_0200LA-PANTITLAN" id="56" weight="153.0">
-        <attvalues>
-          <attvalue for="1" value="2.55" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LA-PANTITLAN" target="B_0200L9-PANTITLAN" id="57" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LA-PANTITLAN" target="B_0200L5-PANTITLAN" id="58" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200LA-PANTITLAN" target="B_0200L1-PANTITLAN" id="59" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-PANTITLAN" target="B_0200L9-PUEBLA" id="60" weight="148.5">
-        <attvalues>
-          <attvalue for="1" value="2.48" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-PANTITLAN" target="B_0200L5-PANTITLAN" id="61" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-PANTITLAN" target="B_0200L1-PANTITLAN" id="62" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-PUEBLA" target="B_0200L9-CIUDADDVA" id="63" weight="110.5">
-        <attvalues>
-          <attvalue for="1" value="1.84" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-CIUDADDVA" target="B_0200L9-VELODROMO" id="64" weight="139.5">
-        <attvalues>
-          <attvalue for="1" value="2.33" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-VELODROMO" target="B_0200L9-MIXIUHCA" id="65" weight="121.0">
-        <attvalues>
-          <attvalue for="1" value="2.02" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-MIXIUHCA" target="B_0200L9-JAMAICA" id="66" weight="115.0">
-        <attvalues>
-          <attvalue for="1" value="1.92" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-JAMAICA" target="B_0200L9-CHABACANO" id="67" weight="132.0">
-        <attvalues>
-          <attvalue for="1" value="2.2" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-JAMAICA" target="B_0200L4-JAMAICA" id="68" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-CHABACANO" target="B_0200L9-LAZAROCAR" id="69" weight="115.0">
-        <attvalues>
-          <attvalue for="1" value="1.92" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-CHABACANO" target="B_0200L8-CHABACANO" id="70" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-CHABACANO" target="B_0200L2-CHABACANO" id="71" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-LAZAROCAR" target="B_0200L9-CENTROMEDICO" id="72" weight="121.0">
-        <attvalues>
-          <attvalue for="1" value="2.02" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-CENTROMEDICO" target="B_0200L9-CHILPANCINGO" id="73" weight="139.5">
-        <attvalues>
-          <attvalue for="1" value="2.33" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-CENTROMEDICO" target="B_0200L3-CENTROMEDICO" id="74" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-CHILPANCINGO" target="B_0200L9-PATRIOTISMO" id="75" weight="110.5">
-        <attvalues>
-          <attvalue for="1" value="1.84" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-PATRIOTISMO" target="B_0200L9-TACUBAYA" id="76" weight="148.5">
-        <attvalues>
-          <attvalue for="1" value="2.48" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-TACUBAYA" target="B_0200L7-TACUBAYA" id="77" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L9-TACUBAYA" target="B_0200L1-TACUBAYA" id="78" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-CONST1917" target="B_0200L8-UAM-I" id="79" weight="135.0">
-        <attvalues>
-          <attvalue for="1" value="2.25" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-UAM-I" target="B_0200L8-CERROESTRELLA" id="80" weight="132.0">
-        <attvalues>
-          <attvalue for="1" value="2.2" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-CERROESTRELLA" target="B_0200L8-IZTAPALAPA" id="81" weight="96.0">
-        <attvalues>
-          <attvalue for="1" value="1.6" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-IZTAPALAPA" target="B_0200L8-ATLALILCO" id="82" weight="89.0">
-        <attvalues>
-          <attvalue for="1" value="1.48" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-ATLALILCO" target="B_0200L8-ESCUADRON" id="83" weight="198.0">
-        <attvalues>
-          <attvalue for="1" value="3.3" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-ESCUADRON" target="B_0200L8-ACULCO" id="84" weight="99.0">
-        <attvalues>
-          <attvalue for="1" value="1.65" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-ACULCO" target="B_0200L8-APATLACO" id="85" weight="71.0">
-        <attvalues>
-          <attvalue for="1" value="1.18" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-APATLACO" target="B_0200L8-IZTACALCO" id="86" weight="111.0">
-        <attvalues>
-          <attvalue for="1" value="1.85" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-IZTACALCO" target="B_0200L8-COYUYA" id="87" weight="120.0">
-        <attvalues>
-          <attvalue for="1" value="2.0" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-COYUYA" target="B_0200L8-STAANITA" id="88" weight="122.0">
-        <attvalues>
-          <attvalue for="1" value="2.03" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-STAANITA" target="B_0200L8-LAVIGA" id="89" weight="82.0">
-        <attvalues>
-          <attvalue for="1" value="1.37" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-STAANITA" target="B_0200L4-SNTAANITA" id="90" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-LAVIGA" target="B_0200L8-CHABACANO" id="91" weight="101.0">
-        <attvalues>
-          <attvalue for="1" value="1.68" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-CHABACANO" target="B_0200L8-OBRERA" id="92" weight="136.0">
-        <attvalues>
-          <attvalue for="1" value="2.27" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-CHABACANO" target="B_0200L2-CHABACANO" id="93" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-OBRERA" target="B_0200L8-DOCTORES" id="94" weight="97.0">
-        <attvalues>
-          <attvalue for="1" value="1.62" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-DOCTORES" target="B_0200L8-SALTOAGUA" id="95" weight="73.0">
-        <attvalues>
-          <attvalue for="1" value="1.22" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-SALTOAGUA" target="B_0200L8-SANJUANLETRAN" id="96" weight="45.0">
-        <attvalues>
-          <attvalue for="1" value="0.75" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-SALTOAGUA" target="B_0200L1-SALTODELAGUA" id="97" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-SANJUANLETRAN" target="B_0200L8-BELLASARTES" id="98" weight="63.0">
-        <attvalues>
-          <attvalue for="1" value="1.05" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-BELLASARTES" target="B_0200L8-GARIBALDI" id="99" weight="83.0">
-        <attvalues>
-          <attvalue for="1" value="1.38" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L8-BELLASARTES" target="B_0200L2-BELLASARTES" id="100" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-BARRANCA" target="B_0200L7-MIXCOAC" id="101" weight="160.0">
-        <attvalues>
-          <attvalue for="1" value="2.67" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-MIXCOAC" target="B_0200L7-SANANTONIO" id="102" weight="87.0">
-        <attvalues>
-          <attvalue for="1" value="1.45" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-SANANTONIO" target="B_0200L7-SANPEDROPINOS" id="103" weight="77.0">
-        <attvalues>
-          <attvalue for="1" value="1.28" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-SANPEDROPINOS" target="B_0200L7-TACUBAYA" id="104" weight="121.0">
-        <attvalues>
-          <attvalue for="1" value="2.02" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-TACUBAYA" target="B_0200L7-CONSTITUYENTES" id="105" weight="113.0">
-        <attvalues>
-          <attvalue for="1" value="1.88" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-TACUBAYA" target="B_0200L1-TACUBAYA" id="106" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-CONSTITUYENTES" target="B_0200L7-AUDITORIO" id="107" weight="161.0">
-        <attvalues>
-          <attvalue for="1" value="2.68" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-AUDITORIO" target="B_0200L7-POLANCO" id="108" weight="84.0">
-        <attvalues>
-          <attvalue for="1" value="1.4" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-POLANCO" target="B_0200L7-SANJOAQUIN" id="109" weight="128.0">
-        <attvalues>
-          <attvalue for="1" value="2.13" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-SANJOAQUIN" target="B_0200L7-TACUBA" id="110" weight="154.0">
-        <attvalues>
-          <attvalue for="1" value="2.57" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-TACUBA" target="B_0200L7-REFINERIA" id="111" weight="142.0">
-        <attvalues>
-          <attvalue for="1" value="2.37" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-TACUBA" target="B_0200L2-TACUBA" id="112" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-REFINERIA" target="B_0200L7-CAMARONES" id="113" weight="104.0">
-        <attvalues>
-          <attvalue for="1" value="1.73" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-CAMARONES" target="B_0200L7-AQUILESSERD" id="114" weight="146.0">
-        <attvalues>
-          <attvalue for="1" value="2.43" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-AQUILESSERD" target="B_0200L7-ELROSARIO" id="115" weight="176.0">
-        <attvalues>
-          <attvalue for="1" value="2.93" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L7-ELROSARIO" target="B_0200L6-ELROSARIO" id="116" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L6-MARTINCARR" target="B_0200L6-LAVILLA" id="117" weight="117.0">
-        <attvalues>
-          <attvalue for="1" value="1.95" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L6-MARTINCARR" target="B_0200L4-MARTINCARR" id="118" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L6-LAVILLA" target="B_0200L6-DTVO18MARZO" id="119" weight="70.0">
-        <attvalues>
-          <attvalue for="1" value="1.17" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L6-DTVO18MARZO" target="B_0200L6-LINDAVISTA" id="120" weight="109.0">
-        <attvalues>
-          <attvalue for="1" value="1.82" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L6-DTVO18MARZO" target="B_0200L3-DTVO18MARZO" id="121" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L6-LINDAVISTA" target="B_0200L6-ITOPETROLEO" id="122" weight="132.0">
-        <attvalues>
-          <attvalue for="1" value="2.2" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L6-ITOPETROLEO" target="B_0200L6-VALLEJO" id="123" weight="84.0">
-        <attvalues>
-          <attvalue for="1" value="1.4" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L6-ITOPETROLEO" target="B_0200L5-ITOPETROLEO" id="124" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L6-VALLEJO" target="B_0200L6-NORTE45" id="125" weight="78.0">
-        <attvalues>
-          <attvalue for="1" value="1.3" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L6-NORTE45" target="B_0200L6-FERRERIA" id="126" weight="115.0">
-        <attvalues>
-          <attvalue for="1" value="1.92" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L6-FERRERIA" target="B_0200L6-AZCAPOTZALCO" id="127" weight="122.0">
-        <attvalues>
-          <attvalue for="1" value="2.03" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L6-AZCAPOTZALCO" target="B_0200L6-TEZOZOMOC" id="128" weight="105.0">
-        <attvalues>
-          <attvalue for="1" value="1.75" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L6-TEZOZOMOC" target="B_0200L6-ELROSARIO" id="129" weight="131.0">
-        <attvalues>
-          <attvalue for="1" value="2.18" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L5-PANTITLAN" target="B_0200L5-HANGARES" id="130" weight="180.0">
-        <attvalues>
-          <attvalue for="1" value="3.0" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L5-PANTITLAN" target="B_0200L1-PANTITLAN" id="131" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L5-HANGARES" target="B_0200L5-TNALAEREA" id="132" weight="140.0">
-        <attvalues>
-          <attvalue for="1" value="2.33" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L5-TNALAEREA" target="B_0200L5-OCEANIA" id="133" weight="130.0">
-        <attvalues>
-          <attvalue for="1" value="2.17" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L5-OCEANIA" target="B_0200L5-ARAGON" id="134" weight="134.0">
-        <attvalues>
-          <attvalue for="1" value="2.23" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L5-ARAGON" target="B_0200L5-EDUARDOMOLI" id="135" weight="102.0">
-        <attvalues>
-          <attvalue for="1" value="1.7" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L5-EDUARDOMOLI" target="B_0200L5-CONSULADO" id="136" weight="97.0">
-        <attvalues>
-          <attvalue for="1" value="1.62" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L5-CONSULADO" target="B_0200L5-VALLEGOMEZ" id="137" weight="76.0">
-        <attvalues>
-          <attvalue for="1" value="1.27" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L5-CONSULADO" target="B_0200L4-CONSULADO" id="138" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L5-VALLEGOMEZ" target="B_0200L5-MISTERIOS" id="139" weight="124.0">
-        <attvalues>
-          <attvalue for="1" value="2.07" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L5-MISTERIOS" target="B_0200L5-LARAZA" id="140" weight="100.0">
-        <attvalues>
-          <attvalue for="1" value="1.67" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L5-LARAZA" target="B_0200L5-AUTOBUSESNTE" id="141" weight="114.0">
-        <attvalues>
-          <attvalue for="1" value="1.9" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L5-LARAZA" target="B_0200L3-LARAZA" id="142" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L5-AUTOBUSESNTE" target="B_0200L5-ITOPETROLEO" id="143" weight="122.0">
-        <attvalues>
-          <attvalue for="1" value="2.03" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L5-ITOPETROLEO" target="B_0200L5-POLITECNICO" id="144" weight="135.0">
-        <attvalues>
-          <attvalue for="1" value="2.25" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L4-SNTAANITA" target="B_0200L4-JAMAICA" id="145" weight="90.0">
-        <attvalues>
-          <attvalue for="1" value="1.5" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L4-JAMAICA" target="B_0200L4-FRAYSERVANDO" id="146" weight="121.0">
-        <attvalues>
-          <attvalue for="1" value="2.02" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L4-FRAYSERVANDO" target="B_0200L4-CANDELARIA" id="147" weight="81.0">
-        <attvalues>
-          <attvalue for="1" value="1.35" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L4-CANDELARIA" target="B_0200L4-MORELOS" id="148" weight="124.0">
-        <attvalues>
-          <attvalue for="1" value="2.07" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L4-CANDELARIA" target="B_0200L1-CANDELARIA" id="149" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L4-MORELOS" target="B_0200L4-CANALNTE" id="150" weight="107.0">
-        <attvalues>
-          <attvalue for="1" value="1.78" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L4-CANALNTE" target="B_0200L4-CONSULADO" id="151" weight="105.0">
-        <attvalues>
-          <attvalue for="1" value="1.75" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L4-CONSULADO" target="B_0200L4-BONDOJITO" id="152" weight="77.0">
-        <attvalues>
-          <attvalue for="1" value="1.28" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L4-BONDOJITO" target="B_0200L4-TALISMAN" id="153" weight="118.0">
-        <attvalues>
-          <attvalue for="1" value="1.97" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L4-TALISMAN" target="B_0200L4-MARTINCARR" id="154" weight="129.0">
-        <attvalues>
-          <attvalue for="1" value="2.15" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-UNIVERSIDAD" target="B_0200L3-COPILCO" id="155" weight="158.0">
-        <attvalues>
-          <attvalue for="1" value="2.63" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-COPILCO" target="B_0200L3-MAQ" id="156" weight="162.0">
-        <attvalues>
-          <attvalue for="1" value="2.7" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-MAQ" target="B_0200L3-VIVEROS" id="157" weight="108.0">
-        <attvalues>
-          <attvalue for="1" value="1.8" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-VIVEROS" target="B_0200L3-COYOACAN" id="158" weight="114.0">
-        <attvalues>
-          <attvalue for="1" value="1.9" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-COYOACAN" target="B_0200L3-ZAPATA" id="159" weight="140.0">
-        <attvalues>
-          <attvalue for="1" value="2.33" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-ZAPATA" target="B_0200L3-DIVISIONNTE" id="160" weight="113.0">
-        <attvalues>
-          <attvalue for="1" value="1.88" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-DIVISIONNTE" target="B_0200L3-EUGENIA" id="161" weight="89.0">
-        <attvalues>
-          <attvalue for="1" value="1.48" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-EUGENIA" target="B_0200L3-ETIOPIA" id="162" weight="119.0">
-        <attvalues>
-          <attvalue for="1" value="1.98" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-ETIOPIA" target="B_0200L3-CENTROMEDICO" id="163" weight="144.0">
-        <attvalues>
-          <attvalue for="1" value="2.4" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-CENTROMEDICO" target="B_0200L3-HOSPITALGRAL" id="164" weight="82.0">
-        <attvalues>
-          <attvalue for="1" value="1.37" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-HOSPITALGRAL" target="B_0200L3-NINOSHEROES" id="165" weight="85.0">
-        <attvalues>
-          <attvalue for="1" value="1.42" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-NINOSHEROES" target="B_0200L3-BALDERAS" id="166" weight="86.0">
-        <attvalues>
-          <attvalue for="1" value="1.43" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-BALDERAS" target="B_0200L3-JUAREZ" id="167" weight="84.0">
-        <attvalues>
-          <attvalue for="1" value="1.4" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-BALDERAS" target="B_0200L1-BALDERAS" id="168" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-JUAREZ" target="B_0200L3-HIDALGO" id="169" weight="51.0">
-        <attvalues>
-          <attvalue for="1" value="0.85" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-HIDALGO" target="B_0200L3-GUERRERO" id="170" weight="91.0">
-        <attvalues>
-          <attvalue for="1" value="1.52" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-HIDALGO" target="B_0200L2-HIDALGO" id="171" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
-          <attvalue for="2" value="transbordo" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-GUERRERO" target="B_0200L3-TLATELOLCO" id="172" weight="128.0">
-        <attvalues>
-          <attvalue for="1" value="2.13" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-TLATELOLCO" target="B_0200L3-LARAZA" id="173" weight="179.0">
-        <attvalues>
-          <attvalue for="1" value="2.98" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-LARAZA" target="B_0200L3-POTRERO" id="174" weight="133.0">
-        <attvalues>
-          <attvalue for="1" value="2.22" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-POTRERO" target="B_0200L3-DTVO18MARZO" id="175" weight="122.0">
-        <attvalues>
-          <attvalue for="1" value="2.03" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L3-DTVO18MARZO" target="B_0200L3-INDIOSVERD" id="176" weight="145.0">
-        <attvalues>
-          <attvalue for="1" value="2.42" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L2-TASQUENA" target="B_0200L2-GRALANAYA" id="177" weight="167.0">
-        <attvalues>
-          <attvalue for="1" value="2.78" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L2-GRALANAYA" target="B_0200L2-ERMITA" id="178" weight="110.0">
-        <attvalues>
-          <attvalue for="1" value="1.83" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L2-ERMITA" target="B_0200L2-PORTALES" id="179" weight="99.0">
-        <attvalues>
-          <attvalue for="1" value="1.65" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L2-PORTALES" target="B_0200L2-NATIVITAS" id="180" weight="126.0">
-        <attvalues>
-          <attvalue for="1" value="2.1" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L2-NATIVITAS" target="B_0200L2-VILLADECORT" id="181" weight="93.0">
-        <attvalues>
-          <attvalue for="1" value="1.55" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L2-VILLADECORT" target="B_0200L2-XOLA" id="182" weight="95.0">
-        <attvalues>
-          <attvalue for="1" value="1.58" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L2-XOLA" target="B_0200L2-VIADUCTO" id="183" weight="70.0">
-        <attvalues>
-          <attvalue for="1" value="1.17" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L2-VIADUCTO" target="B_0200L2-CHABACANO" id="184" weight="103.0">
+      <edge source="B_0200LB-OCEANIA" target="B_0200LB-ROMERORUBIO" id="64" weight="103.0">
         <attvalues>
           <attvalue for="1" value="1.72" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200L2-CHABACANO" target="B_0200L2-SANANTONIO" id="185" weight="85.0">
+      <edge source="B_0200LB-OCEANIA" target="B_0200L5-OCEANIA" id="65" weight="269.4">
         <attvalues>
-          <attvalue for="1" value="1.42" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L2-SANANTONIO" target="B_0200L2-PINOSUAREZ" id="186" weight="108.0">
-        <attvalues>
-          <attvalue for="1" value="1.8" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L2-PINOSUAREZ" target="B_0200L2-ZOCALO" id="187" weight="100.0">
-        <attvalues>
-          <attvalue for="1" value="1.67" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L2-PINOSUAREZ" target="B_0200L1-PINOSUAREZ" id="188" weight="5.0">
-        <attvalues>
-          <attvalue for="1" value="5.0" />
+          <attvalue for="1" value="4.49" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.49" />
           <attvalue for="2" value="transbordo" />
         </attvalues>
       </edge>
-      <edge source="B_0200L2-ZOCALO" target="B_0200L2-ALLENDE" id="189" weight="83.0">
+      <edge source="B_0200LB-DPVOOCEANIA" target="B_0200LB-BOSQUEARAGON" id="66" weight="149.0">
         <attvalues>
-          <attvalue for="1" value="1.38" />
+          <attvalue for="1" value="2.48" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200L2-ALLENDE" target="B_0200L2-BELLASARTES" id="190" weight="56.0">
+      <edge source="B_0200LB-DPVOOCEANIA" target="B_0200LB-OCEANIA" id="67" weight="116.0">
         <attvalues>
-          <attvalue for="1" value="0.93" />
+          <attvalue for="1" value="1.93" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200L2-BELLASARTES" target="B_0200L2-HIDALGO" id="191" weight="67.0">
+      <edge source="B_0200LB-BOSQUEARAGON" target="B_0200LB-VILLAARAGON" id="68" weight="106.0">
         <attvalues>
-          <attvalue for="1" value="1.12" />
+          <attvalue for="1" value="1.77" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200L2-HIDALGO" target="B_0200L2-REVOLUCION" id="192" weight="84.0">
+      <edge source="B_0200LB-BOSQUEARAGON" target="B_0200LB-DPVOOCEANIA" id="69" weight="149.0">
         <attvalues>
-          <attvalue for="1" value="1.4" />
+          <attvalue for="1" value="2.48" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200L2-REVOLUCION" target="B_0200L2-SANCOSME" id="193" weight="82.0">
+      <edge source="B_0200LB-VILLAARAGON" target="B_0200LB-NEZAHUALCO" id="70" weight="169.0">
         <attvalues>
-          <attvalue for="1" value="1.37" />
+          <attvalue for="1" value="2.82" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200L2-SANCOSME" target="B_0200L2-NORMAL" id="194" weight="84.0">
+      <edge source="B_0200LB-VILLAARAGON" target="B_0200LB-BOSQUEARAGON" id="71" weight="106.0">
         <attvalues>
-          <attvalue for="1" value="1.4" />
+          <attvalue for="1" value="1.77" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200L2-NORMAL" target="B_0200L2-COLMILITAR" id="195" weight="80.0">
-        <attvalues>
-          <attvalue for="1" value="1.33" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L2-COLMILITAR" target="B_0200L2-POPOTLA" id="196" weight="63.0">
-        <attvalues>
-          <attvalue for="1" value="1.05" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L2-POPOTLA" target="B_0200L2-CUITLAHUAC" id="197" weight="88.0">
-        <attvalues>
-          <attvalue for="1" value="1.47" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L2-CUITLAHUAC" target="B_0200L2-TACUBA" id="198" weight="84.0">
-        <attvalues>
-          <attvalue for="1" value="1.4" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L2-TACUBA" target="B_0200L2-PANTEONES" id="199" weight="175.0">
+      <edge source="B_0200LB-NEZAHUALCO" target="B_0200LB-IMPULSORA" id="72" weight="175.0">
         <attvalues>
           <attvalue for="1" value="2.92" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200L2-PANTEONES" target="B_0200L2-CUATROCAMIN" id="200" weight="199.0">
+      <edge source="B_0200LB-NEZAHUALCO" target="B_0200LB-VILLAARAGON" id="73" weight="169.0">
         <attvalues>
-          <attvalue for="1" value="3.32" />
+          <attvalue for="1" value="2.82" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200L1-PANTITLAN" target="B_0200L1-ZARAGOZA" id="201" weight="168.0">
-        <attvalues>
-          <attvalue for="1" value="2.8" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L1-ZARAGOZA" target="B_0200L1-GOMEZFARIAS" id="202" weight="114.0">
-        <attvalues>
-          <attvalue for="1" value="1.9" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L1-GOMEZFARIAS" target="B_0200L1-PTOAEREO" id="203" weight="87.0">
-        <attvalues>
-          <attvalue for="1" value="1.45" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L1-PTOAEREO" target="B_0200L1-BALBUENA" id="204" weight="92.0">
-        <attvalues>
-          <attvalue for="1" value="1.53" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L1-BALBUENA" target="B_0200L1_MOCTEZUMA" id="205" weight="98.0">
-        <attvalues>
-          <attvalue for="1" value="1.63" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L1_MOCTEZUMA" target="B_0200L1-SANLAZARO" id="206" weight="71.0">
-        <attvalues>
-          <attvalue for="1" value="1.18" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L1-SANLAZARO" target="B_0200L1-CANDELARIA" id="207" weight="124.0">
-        <attvalues>
-          <attvalue for="1" value="2.07" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L1-CANDELARIA" target="B_0200L1-MERCED" id="208" weight="101.0">
-        <attvalues>
-          <attvalue for="1" value="1.68" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L1-MERCED" target="B_0200L1-PINOSUAREZ" id="209" weight="96.0">
-        <attvalues>
-          <attvalue for="1" value="1.6" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L1-PINOSUAREZ" target="B_0200L1-ISABELLACA" id="210" weight="64.0">
-        <attvalues>
-          <attvalue for="1" value="1.07" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L1-ISABELLACA" target="B_0200L1-SALTODELAGUA" id="211" weight="69.0">
-        <attvalues>
-          <attvalue for="1" value="1.15" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L1-SALTODELAGUA" target="B_0200L1-BALDERAS" id="212" weight="76.0">
-        <attvalues>
-          <attvalue for="1" value="1.27" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L1-BALDERAS" target="B_0200L1-CUAUHTEMOC" id="213" weight="65.0">
-        <attvalues>
-          <attvalue for="1" value="1.08" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L1-CUAUHTEMOC" target="B_0200L1-INSURGENTES" id="214" weight="111.0">
-        <attvalues>
-          <attvalue for="1" value="1.85" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L1-INSURGENTES" target="B_0200L1-SEVILLA" id="215" weight="99.0">
-        <attvalues>
-          <attvalue for="1" value="1.65" />
-        </attvalues>
-      </edge>
-      <edge source="B_0200L1-SEVILLA" target="B_0200L1-CHAPULTEPEC" id="216" weight="67.0">
+      <edge source="B_0200LB-IMPULSORA" target="B_0200LB-RIOREMEDIOS" id="74" weight="67.0">
         <attvalues>
           <attvalue for="1" value="1.12" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200L1-CHAPULTEPEC" target="B_0200L1-JUANACATLAN" id="217" weight="132.0">
+      <edge source="B_0200LB-IMPULSORA" target="B_0200LB-NEZAHUALCO" id="75" weight="175.0">
+        <attvalues>
+          <attvalue for="1" value="2.92" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-RIOREMEDIOS" target="B_0200LB-MUZQUIZ" id="76" weight="147.0">
+        <attvalues>
+          <attvalue for="1" value="2.45" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-RIOREMEDIOS" target="B_0200LB-IMPULSORA" id="77" weight="67.0">
+        <attvalues>
+          <attvalue for="1" value="1.12" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-MUZQUIZ" target="B_0200LB-ECATEPEC" id="78" weight="186.0">
+        <attvalues>
+          <attvalue for="1" value="3.1" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-MUZQUIZ" target="B_0200LB-RIOREMEDIOS" id="79" weight="147.0">
+        <attvalues>
+          <attvalue for="1" value="2.45" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-ECATEPEC" target="B_0200LB-OLIMPICA" id="80" weight="85.0">
+        <attvalues>
+          <attvalue for="1" value="1.42" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-ECATEPEC" target="B_0200LB-MUZQUIZ" id="81" weight="186.0">
+        <attvalues>
+          <attvalue for="1" value="3.1" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-OLIMPICA" target="B_0200LB-PLAZAARAGON" id="82" weight="97.0">
+        <attvalues>
+          <attvalue for="1" value="1.62" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-OLIMPICA" target="B_0200LB-ECATEPEC" id="83" weight="85.0">
+        <attvalues>
+          <attvalue for="1" value="1.42" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-PLAZAARAGON" target="B_0200LB-CIUDADAZTECA" id="84" weight="82.0">
+        <attvalues>
+          <attvalue for="1" value="1.37" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-PLAZAARAGON" target="B_0200LB-OLIMPICA" id="85" weight="97.0">
+        <attvalues>
+          <attvalue for="1" value="1.62" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LB-CIUDADAZTECA" target="B_0200LB-PLAZAARAGON" id="86" weight="82.0">
+        <attvalues>
+          <attvalue for="1" value="1.37" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-LAPAZ" target="B_0200LA-LOSREYES" id="87" weight="208.0">
+        <attvalues>
+          <attvalue for="1" value="3.47" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-LOSREYES" target="B_0200LA-LAPAZ" id="88" weight="208.0">
+        <attvalues>
+          <attvalue for="1" value="3.47" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-LOSREYES" target="B_0200LA-STAMARTA" id="89" weight="191.0">
+        <attvalues>
+          <attvalue for="1" value="3.18" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-STAMARTA" target="B_0200LA-LOSREYES" id="90" weight="191.0">
+        <attvalues>
+          <attvalue for="1" value="3.18" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-STAMARTA" target="B_0200LA-ACATITLA" id="91" weight="123.0">
+        <attvalues>
+          <attvalue for="1" value="2.05" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-ACATITLA" target="B_0200LA-STAMARTA" id="92" weight="123.0">
+        <attvalues>
+          <attvalue for="1" value="2.05" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-ACATITLA" target="B_0200LA-PENONVIEJO" id="93" weight="151.0">
+        <attvalues>
+          <attvalue for="1" value="2.52" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-PENONVIEJO" target="B_0200LA-ACATITLA" id="94" weight="151.0">
+        <attvalues>
+          <attvalue for="1" value="2.52" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-PENONVIEJO" target="B_0200LA-GUELATAO" id="95" weight="233.0">
+        <attvalues>
+          <attvalue for="1" value="3.88" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-GUELATAO" target="B_0200LA-PENONVIEJO" id="96" weight="233.0">
+        <attvalues>
+          <attvalue for="1" value="3.88" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-GUELATAO" target="B_0200LA-TEPALCATES" id="97" weight="129.0">
+        <attvalues>
+          <attvalue for="1" value="2.15" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-TEPALCATES" target="B_0200LA-GUELATAO" id="98" weight="129.0">
+        <attvalues>
+          <attvalue for="1" value="2.15" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-TEPALCATES" target="B_0200LA-CANALSANJUAN" id="99" weight="159.0">
+        <attvalues>
+          <attvalue for="1" value="2.65" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-CANALSANJUAN" target="B_0200LA-TEPALCATES" id="100" weight="159.0">
+        <attvalues>
+          <attvalue for="1" value="2.65" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-CANALSANJUAN" target="B_0200LA-AGRICOLA" id="101" weight="123.0">
+        <attvalues>
+          <attvalue for="1" value="2.05" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-AGRICOLA" target="B_0200LA-CANALSANJUAN" id="102" weight="123.0">
+        <attvalues>
+          <attvalue for="1" value="2.05" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-AGRICOLA" target="B_0200LA-PANTITLAN" id="103" weight="153.0">
+        <attvalues>
+          <attvalue for="1" value="2.55" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-PANTITLAN" target="B_0200LA-AGRICOLA" id="104" weight="153.0">
+        <attvalues>
+          <attvalue for="1" value="2.55" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-PANTITLAN" target="B_0200L9-PANTITLAN" id="105" weight="543.6">
+        <attvalues>
+          <attvalue for="1" value="9.06" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.06" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-PANTITLAN" target="B_0200L5-PANTITLAN" id="106" weight="569.4">
+        <attvalues>
+          <attvalue for="1" value="9.49" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.49" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200LA-PANTITLAN" target="B_0200L1-PANTITLAN" id="107" weight="540.0">
+        <attvalues>
+          <attvalue for="1" value="9.0" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.0" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-PANTITLAN" target="B_0200L9-PUEBLA" id="108" weight="167.0">
+        <attvalues>
+          <attvalue for="1" value="2.78" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-PANTITLAN" target="B_0200LA-PANTITLAN" id="109" weight="548.4">
+        <attvalues>
+          <attvalue for="1" value="9.14" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.14" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-PANTITLAN" target="B_0200L5-PANTITLAN" id="110" weight="569.4">
+        <attvalues>
+          <attvalue for="1" value="9.49" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.49" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-PANTITLAN" target="B_0200L1-PANTITLAN" id="111" weight="540.0">
+        <attvalues>
+          <attvalue for="1" value="9.0" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.0" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-PUEBLA" target="B_0200L9-CIUDADDVA" id="112" weight="102.0">
+        <attvalues>
+          <attvalue for="1" value="1.7" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-PUEBLA" target="B_0200L9-PANTITLAN" id="113" weight="130.0">
+        <attvalues>
+          <attvalue for="1" value="2.17" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-CIUDADDVA" target="B_0200L9-VELODROMO" id="114" weight="137.0">
+        <attvalues>
+          <attvalue for="1" value="2.28" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-CIUDADDVA" target="B_0200L9-PUEBLA" id="115" weight="119.0">
+        <attvalues>
+          <attvalue for="1" value="1.98" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-VELODROMO" target="B_0200L9-MIXIUHCA" id="116" weight="112.0">
+        <attvalues>
+          <attvalue for="1" value="1.87" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-VELODROMO" target="B_0200L9-CIUDADDVA" id="117" weight="142.0">
+        <attvalues>
+          <attvalue for="1" value="2.37" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-MIXIUHCA" target="B_0200L9-JAMAICA" id="118" weight="107.0">
+        <attvalues>
+          <attvalue for="1" value="1.78" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-MIXIUHCA" target="B_0200L9-VELODROMO" id="119" weight="130.0">
+        <attvalues>
+          <attvalue for="1" value="2.17" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-JAMAICA" target="B_0200L9-CHABACANO" id="120" weight="132.0">
         <attvalues>
           <attvalue for="1" value="2.2" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200L1-JUANACATLAN" target="B_0200L1-TACUBAYA" id="218" weight="154.0">
+      <edge source="B_0200L9-JAMAICA" target="B_0200L9-MIXIUHCA" id="121" weight="123.0">
+        <attvalues>
+          <attvalue for="1" value="2.05" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-JAMAICA" target="B_0200L4-JAMAICA" id="122" weight="284.4">
+        <attvalues>
+          <attvalue for="1" value="4.74" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.74" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-CHABACANO" target="B_0200L9-LAZAROCAR" id="123" weight="123.0">
+        <attvalues>
+          <attvalue for="1" value="2.05" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-CHABACANO" target="B_0200L9-JAMAICA" id="124" weight="132.0">
+        <attvalues>
+          <attvalue for="1" value="2.2" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-CHABACANO" target="B_0200L8-CHABACANO" id="125" weight="274.8">
+        <attvalues>
+          <attvalue for="1" value="4.58" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.58" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-CHABACANO" target="B_0200L2-CHABACANO" id="126" weight="266.4">
+        <attvalues>
+          <attvalue for="1" value="4.44" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.44" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-LAZAROCAR" target="B_0200L9-CENTROMEDICO" id="127" weight="130.0">
+        <attvalues>
+          <attvalue for="1" value="2.17" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-LAZAROCAR" target="B_0200L9-CHABACANO" id="128" weight="107.0">
+        <attvalues>
+          <attvalue for="1" value="1.78" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-CENTROMEDICO" target="B_0200L9-CHILPANCINGO" id="129" weight="142.0">
+        <attvalues>
+          <attvalue for="1" value="2.37" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-CENTROMEDICO" target="B_0200L9-LAZAROCAR" id="130" weight="112.0">
+        <attvalues>
+          <attvalue for="1" value="1.87" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-CENTROMEDICO" target="B_0200L3-CENTROMEDICO" id="131" weight="246.6">
+        <attvalues>
+          <attvalue for="1" value="4.11" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.11" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-CHILPANCINGO" target="B_0200L9-PATRIOTISMO" id="132" weight="119.0">
+        <attvalues>
+          <attvalue for="1" value="1.98" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-CHILPANCINGO" target="B_0200L9-CENTROMEDICO" id="133" weight="137.0">
+        <attvalues>
+          <attvalue for="1" value="2.28" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-PATRIOTISMO" target="B_0200L9-TACUBAYA" id="134" weight="130.0">
+        <attvalues>
+          <attvalue for="1" value="2.17" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-PATRIOTISMO" target="B_0200L9-CHILPANCINGO" id="135" weight="102.0">
+        <attvalues>
+          <attvalue for="1" value="1.7" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-TACUBAYA" target="B_0200L9-PATRIOTISMO" id="136" weight="167.0">
+        <attvalues>
+          <attvalue for="1" value="2.78" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-TACUBAYA" target="B_0200L7-TACUBAYA" id="137" weight="559.2">
+        <attvalues>
+          <attvalue for="1" value="9.32" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.32" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L9-TACUBAYA" target="B_0200L1-TACUBAYA" id="138" weight="540.0">
+        <attvalues>
+          <attvalue for="1" value="9.0" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.0" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-CONST1917" target="B_0200L8-UAM-I" id="139" weight="135.0">
+        <attvalues>
+          <attvalue for="1" value="2.25" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-UAM-I" target="B_0200L8-CONST1917" id="140" weight="135.0">
+        <attvalues>
+          <attvalue for="1" value="2.25" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-UAM-I" target="B_0200L8-CERROESTRELLA" id="141" weight="132.0">
+        <attvalues>
+          <attvalue for="1" value="2.2" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-CERROESTRELLA" target="B_0200L8-UAM-I" id="142" weight="132.0">
+        <attvalues>
+          <attvalue for="1" value="2.2" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-CERROESTRELLA" target="B_0200L8-IZTAPALAPA" id="143" weight="96.0">
+        <attvalues>
+          <attvalue for="1" value="1.6" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-IZTAPALAPA" target="B_0200L8-CERROESTRELLA" id="144" weight="96.0">
+        <attvalues>
+          <attvalue for="1" value="1.6" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-IZTAPALAPA" target="B_0200L8-ATLALILCO" id="145" weight="89.0">
+        <attvalues>
+          <attvalue for="1" value="1.48" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-ATLALILCO" target="B_0200L8-IZTAPALAPA" id="146" weight="89.0">
+        <attvalues>
+          <attvalue for="1" value="1.48" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-ATLALILCO" target="B_0200L8-ESCUADRON" id="147" weight="198.0">
+        <attvalues>
+          <attvalue for="1" value="3.3" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-ATLALILCO" target="B_020L12-ATLALILCO" id="148" weight="647.4">
+        <attvalues>
+          <attvalue for="1" value="10.79" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="2.79" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-ESCUADRON" target="B_0200L8-ATLALILCO" id="149" weight="198.0">
+        <attvalues>
+          <attvalue for="1" value="3.3" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-ESCUADRON" target="B_0200L8-ACULCO" id="150" weight="99.0">
+        <attvalues>
+          <attvalue for="1" value="1.65" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-ACULCO" target="B_0200L8-ESCUADRON" id="151" weight="99.0">
+        <attvalues>
+          <attvalue for="1" value="1.65" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-ACULCO" target="B_0200L8-APATLACO" id="152" weight="71.0">
+        <attvalues>
+          <attvalue for="1" value="1.18" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-APATLACO" target="B_0200L8-ACULCO" id="153" weight="71.0">
+        <attvalues>
+          <attvalue for="1" value="1.18" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-APATLACO" target="B_0200L8-IZTACALCO" id="154" weight="111.0">
+        <attvalues>
+          <attvalue for="1" value="1.85" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-IZTACALCO" target="B_0200L8-APATLACO" id="155" weight="111.0">
+        <attvalues>
+          <attvalue for="1" value="1.85" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-IZTACALCO" target="B_0200L8-COYUYA" id="156" weight="120.0">
+        <attvalues>
+          <attvalue for="1" value="2.0" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-COYUYA" target="B_0200L8-IZTACALCO" id="157" weight="120.0">
+        <attvalues>
+          <attvalue for="1" value="2.0" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-COYUYA" target="B_0200L8-STAANITA" id="158" weight="122.0">
+        <attvalues>
+          <attvalue for="1" value="2.03" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-STAANITA" target="B_0200L8-COYUYA" id="159" weight="122.0">
+        <attvalues>
+          <attvalue for="1" value="2.03" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-STAANITA" target="B_0200L8-LAVIGA" id="160" weight="82.0">
+        <attvalues>
+          <attvalue for="1" value="1.37" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-STAANITA" target="B_0200L4-SNTAANITA" id="161" weight="284.4">
+        <attvalues>
+          <attvalue for="1" value="4.74" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.74" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-LAVIGA" target="B_0200L8-STAANITA" id="162" weight="82.0">
+        <attvalues>
+          <attvalue for="1" value="1.37" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-LAVIGA" target="B_0200L8-CHABACANO" id="163" weight="101.0">
+        <attvalues>
+          <attvalue for="1" value="1.68" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-CHABACANO" target="B_0200L8-LAVIGA" id="164" weight="101.0">
+        <attvalues>
+          <attvalue for="1" value="1.68" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-CHABACANO" target="B_0200L8-OBRERA" id="165" weight="136.0">
+        <attvalues>
+          <attvalue for="1" value="2.27" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-CHABACANO" target="B_0200L9-CHABACANO" id="166" weight="243.6">
+        <attvalues>
+          <attvalue for="1" value="4.06" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.06" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-CHABACANO" target="B_0200L2-CHABACANO" id="167" weight="266.4">
+        <attvalues>
+          <attvalue for="1" value="4.44" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.44" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-OBRERA" target="B_0200L8-CHABACANO" id="168" weight="136.0">
+        <attvalues>
+          <attvalue for="1" value="2.27" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-OBRERA" target="B_0200L8-DOCTORES" id="169" weight="97.0">
+        <attvalues>
+          <attvalue for="1" value="1.62" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-DOCTORES" target="B_0200L8-OBRERA" id="170" weight="97.0">
+        <attvalues>
+          <attvalue for="1" value="1.62" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-DOCTORES" target="B_0200L8-SALTOAGUA" id="171" weight="73.0">
+        <attvalues>
+          <attvalue for="1" value="1.22" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-SALTOAGUA" target="B_0200L8-DOCTORES" id="172" weight="73.0">
+        <attvalues>
+          <attvalue for="1" value="1.22" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-SALTOAGUA" target="B_0200L8-SANJUANLETRAN" id="173" weight="45.0">
+        <attvalues>
+          <attvalue for="1" value="0.75" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-SALTOAGUA" target="B_0200L1-SALTODELAGUA" id="174" weight="240.0">
+        <attvalues>
+          <attvalue for="1" value="4.0" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.0" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-SANJUANLETRAN" target="B_0200L8-SALTOAGUA" id="175" weight="45.0">
+        <attvalues>
+          <attvalue for="1" value="0.75" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-SANJUANLETRAN" target="B_0200L8-BELLASARTES" id="176" weight="63.0">
+        <attvalues>
+          <attvalue for="1" value="1.05" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-BELLASARTES" target="B_0200L8-SANJUANLETRAN" id="177" weight="63.0">
+        <attvalues>
+          <attvalue for="1" value="1.05" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-BELLASARTES" target="B_0200L8-GARIBALDI" id="178" weight="83.0">
+        <attvalues>
+          <attvalue for="1" value="1.38" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-BELLASARTES" target="B_0200L2-BELLASARTES" id="179" weight="266.4">
+        <attvalues>
+          <attvalue for="1" value="4.44" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.44" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-GARIBALDI" target="B_0200L8-BELLASARTES" id="180" weight="83.0">
+        <attvalues>
+          <attvalue for="1" value="1.38" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L8-GARIBALDI" target="B_0200LB-GARIBALDI" id="181" weight="278.4">
+        <attvalues>
+          <attvalue for="1" value="4.64" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.64" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-BARRANCA" target="B_0200L7-MIXCOAC" id="182" weight="160.0">
+        <attvalues>
+          <attvalue for="1" value="2.67" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-MIXCOAC" target="B_0200L7-BARRANCA" id="183" weight="160.0">
+        <attvalues>
+          <attvalue for="1" value="2.67" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-MIXCOAC" target="B_0200L7-SANANTONIO" id="184" weight="87.0">
+        <attvalues>
+          <attvalue for="1" value="1.45" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-MIXCOAC" target="B_020L12-MIXCOAC" id="185" weight="347.4">
+        <attvalues>
+          <attvalue for="1" value="5.79" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="2.79" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-SANANTONIO" target="B_0200L7-MIXCOAC" id="186" weight="87.0">
+        <attvalues>
+          <attvalue for="1" value="1.45" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-SANANTONIO" target="B_0200L7-SANPEDROPINOS" id="187" weight="77.0">
+        <attvalues>
+          <attvalue for="1" value="1.28" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-SANPEDROPINOS" target="B_0200L7-SANANTONIO" id="188" weight="77.0">
+        <attvalues>
+          <attvalue for="1" value="1.28" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-SANPEDROPINOS" target="B_0200L7-TACUBAYA" id="189" weight="121.0">
+        <attvalues>
+          <attvalue for="1" value="2.02" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-TACUBAYA" target="B_0200L7-SANPEDROPINOS" id="190" weight="121.0">
+        <attvalues>
+          <attvalue for="1" value="2.02" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-TACUBAYA" target="B_0200L7-CONSTITUYENTES" id="191" weight="113.0">
+        <attvalues>
+          <attvalue for="1" value="1.88" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-TACUBAYA" target="B_0200L9-TACUBAYA" id="192" weight="543.6">
+        <attvalues>
+          <attvalue for="1" value="9.06" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.06" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-TACUBAYA" target="B_0200L1-TACUBAYA" id="193" weight="540.0">
+        <attvalues>
+          <attvalue for="1" value="9.0" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.0" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-CONSTITUYENTES" target="B_0200L7-TACUBAYA" id="194" weight="113.0">
+        <attvalues>
+          <attvalue for="1" value="1.88" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-CONSTITUYENTES" target="B_0200L7-AUDITORIO" id="195" weight="161.0">
+        <attvalues>
+          <attvalue for="1" value="2.68" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-AUDITORIO" target="B_0200L7-CONSTITUYENTES" id="196" weight="161.0">
+        <attvalues>
+          <attvalue for="1" value="2.68" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-AUDITORIO" target="B_0200L7-POLANCO" id="197" weight="84.0">
+        <attvalues>
+          <attvalue for="1" value="1.4" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-POLANCO" target="B_0200L7-AUDITORIO" id="198" weight="84.0">
+        <attvalues>
+          <attvalue for="1" value="1.4" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-POLANCO" target="B_0200L7-SANJOAQUIN" id="199" weight="128.0">
+        <attvalues>
+          <attvalue for="1" value="2.13" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-SANJOAQUIN" target="B_0200L7-POLANCO" id="200" weight="128.0">
+        <attvalues>
+          <attvalue for="1" value="2.13" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-SANJOAQUIN" target="B_0200L7-TACUBA" id="201" weight="154.0">
         <attvalues>
           <attvalue for="1" value="2.57" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
-      <edge source="B_0200L1-TACUBAYA" target="B_0200L1-OBSERVATORIO" id="219" weight="170.0">
+      <edge source="B_0200L7-TACUBA" target="B_0200L7-SANJOAQUIN" id="202" weight="154.0">
+        <attvalues>
+          <attvalue for="1" value="2.57" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-TACUBA" target="B_0200L7-REFINERIA" id="203" weight="142.0">
+        <attvalues>
+          <attvalue for="1" value="2.37" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-TACUBA" target="B_0200L2-TACUBA" id="204" weight="266.4">
+        <attvalues>
+          <attvalue for="1" value="4.44" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.44" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-REFINERIA" target="B_0200L7-TACUBA" id="205" weight="142.0">
+        <attvalues>
+          <attvalue for="1" value="2.37" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-REFINERIA" target="B_0200L7-CAMARONES" id="206" weight="104.0">
+        <attvalues>
+          <attvalue for="1" value="1.73" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-CAMARONES" target="B_0200L7-REFINERIA" id="207" weight="104.0">
+        <attvalues>
+          <attvalue for="1" value="1.73" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-CAMARONES" target="B_0200L7-AQUILESSERD" id="208" weight="146.0">
+        <attvalues>
+          <attvalue for="1" value="2.43" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-AQUILESSERD" target="B_0200L7-CAMARONES" id="209" weight="146.0">
+        <attvalues>
+          <attvalue for="1" value="2.43" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-AQUILESSERD" target="B_0200L7-ELROSARIO" id="210" weight="176.0">
+        <attvalues>
+          <attvalue for="1" value="2.93" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-ELROSARIO" target="B_0200L7-AQUILESSERD" id="211" weight="176.0">
+        <attvalues>
+          <attvalue for="1" value="2.93" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L7-ELROSARIO" target="B_0200L6-ELROSARIO" id="212" weight="289.2">
+        <attvalues>
+          <attvalue for="1" value="4.82" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.82" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-MARTINCARR" target="B_0200L6-LAVILLA" id="213" weight="117.0">
+        <attvalues>
+          <attvalue for="1" value="1.95" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-MARTINCARR" target="B_0200L4-MARTINCARR" id="214" weight="284.4">
+        <attvalues>
+          <attvalue for="1" value="4.74" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.74" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-LAVILLA" target="B_0200L6-MARTINCARR" id="215" weight="117.0">
+        <attvalues>
+          <attvalue for="1" value="1.95" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-LAVILLA" target="B_0200L6-DTVO18MARZO" id="216" weight="70.0">
+        <attvalues>
+          <attvalue for="1" value="1.17" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-DTVO18MARZO" target="B_0200L6-LAVILLA" id="217" weight="70.0">
+        <attvalues>
+          <attvalue for="1" value="1.17" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-DTVO18MARZO" target="B_0200L6-LINDAVISTA" id="218" weight="109.0">
+        <attvalues>
+          <attvalue for="1" value="1.82" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-DTVO18MARZO" target="B_0200L3-DTVO18MARZO" id="219" weight="246.6">
+        <attvalues>
+          <attvalue for="1" value="4.11" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.11" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-LINDAVISTA" target="B_0200L6-DTVO18MARZO" id="220" weight="109.0">
+        <attvalues>
+          <attvalue for="1" value="1.82" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-LINDAVISTA" target="B_0200L6-ITOPETROLEO" id="221" weight="132.0">
+        <attvalues>
+          <attvalue for="1" value="2.2" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-ITOPETROLEO" target="B_0200L6-LINDAVISTA" id="222" weight="132.0">
+        <attvalues>
+          <attvalue for="1" value="2.2" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-ITOPETROLEO" target="B_0200L6-VALLEJO" id="223" weight="84.0">
+        <attvalues>
+          <attvalue for="1" value="1.4" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-ITOPETROLEO" target="B_0200L5-ITOPETROLEO" id="224" weight="269.4">
+        <attvalues>
+          <attvalue for="1" value="4.49" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.49" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-VALLEJO" target="B_0200L6-ITOPETROLEO" id="225" weight="84.0">
+        <attvalues>
+          <attvalue for="1" value="1.4" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-VALLEJO" target="B_0200L6-NORTE45" id="226" weight="78.0">
+        <attvalues>
+          <attvalue for="1" value="1.3" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-NORTE45" target="B_0200L6-VALLEJO" id="227" weight="78.0">
+        <attvalues>
+          <attvalue for="1" value="1.3" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-NORTE45" target="B_0200L6-FERRERIA" id="228" weight="115.0">
+        <attvalues>
+          <attvalue for="1" value="1.92" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-FERRERIA" target="B_0200L6-NORTE45" id="229" weight="115.0">
+        <attvalues>
+          <attvalue for="1" value="1.92" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-FERRERIA" target="B_0200L6-AZCAPOTZALCO" id="230" weight="122.0">
+        <attvalues>
+          <attvalue for="1" value="2.03" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-AZCAPOTZALCO" target="B_0200L6-FERRERIA" id="231" weight="122.0">
+        <attvalues>
+          <attvalue for="1" value="2.03" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-AZCAPOTZALCO" target="B_0200L6-TEZOZOMOC" id="232" weight="105.0">
+        <attvalues>
+          <attvalue for="1" value="1.75" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-TEZOZOMOC" target="B_0200L6-AZCAPOTZALCO" id="233" weight="105.0">
+        <attvalues>
+          <attvalue for="1" value="1.75" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-TEZOZOMOC" target="B_0200L6-ELROSARIO" id="234" weight="131.0">
+        <attvalues>
+          <attvalue for="1" value="2.18" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-ELROSARIO" target="B_0200L6-TEZOZOMOC" id="235" weight="131.0">
+        <attvalues>
+          <attvalue for="1" value="2.18" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L6-ELROSARIO" target="B_0200L7-ELROSARIO" id="236" weight="259.2">
+        <attvalues>
+          <attvalue for="1" value="4.32" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.32" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-PANTITLAN" target="B_0200L5-HANGARES" id="237" weight="180.0">
+        <attvalues>
+          <attvalue for="1" value="3.0" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-PANTITLAN" target="B_0200LA-PANTITLAN" id="238" weight="548.4">
+        <attvalues>
+          <attvalue for="1" value="9.14" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.14" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-PANTITLAN" target="B_0200L9-PANTITLAN" id="239" weight="543.6">
+        <attvalues>
+          <attvalue for="1" value="9.06" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.06" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-PANTITLAN" target="B_0200L1-PANTITLAN" id="240" weight="540.0">
+        <attvalues>
+          <attvalue for="1" value="9.0" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.0" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-HANGARES" target="B_0200L5-PANTITLAN" id="241" weight="180.0">
+        <attvalues>
+          <attvalue for="1" value="3.0" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-HANGARES" target="B_0200L5-TNALAEREA" id="242" weight="140.0">
+        <attvalues>
+          <attvalue for="1" value="2.33" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-TNALAEREA" target="B_0200L5-HANGARES" id="243" weight="140.0">
+        <attvalues>
+          <attvalue for="1" value="2.33" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-TNALAEREA" target="B_0200L5-OCEANIA" id="244" weight="130.0">
+        <attvalues>
+          <attvalue for="1" value="2.17" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-OCEANIA" target="B_0200L5-TNALAEREA" id="245" weight="130.0">
+        <attvalues>
+          <attvalue for="1" value="2.17" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-OCEANIA" target="B_0200L5-ARAGON" id="246" weight="134.0">
+        <attvalues>
+          <attvalue for="1" value="2.23" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-OCEANIA" target="B_0200LB-OCEANIA" id="247" weight="278.4">
+        <attvalues>
+          <attvalue for="1" value="4.64" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.64" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-ARAGON" target="B_0200L5-OCEANIA" id="248" weight="134.0">
+        <attvalues>
+          <attvalue for="1" value="2.23" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-ARAGON" target="B_0200L5-EDUARDOMOLI" id="249" weight="102.0">
+        <attvalues>
+          <attvalue for="1" value="1.7" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-EDUARDOMOLI" target="B_0200L5-ARAGON" id="250" weight="102.0">
+        <attvalues>
+          <attvalue for="1" value="1.7" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-EDUARDOMOLI" target="B_0200L5-CONSULADO" id="251" weight="97.0">
+        <attvalues>
+          <attvalue for="1" value="1.62" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-CONSULADO" target="B_0200L5-EDUARDOMOLI" id="252" weight="97.0">
+        <attvalues>
+          <attvalue for="1" value="1.62" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-CONSULADO" target="B_0200L5-VALLEGOMEZ" id="253" weight="76.0">
+        <attvalues>
+          <attvalue for="1" value="1.27" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-CONSULADO" target="B_0200L4-CONSULADO" id="254" weight="284.4">
+        <attvalues>
+          <attvalue for="1" value="4.74" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.74" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-VALLEGOMEZ" target="B_0200L5-CONSULADO" id="255" weight="76.0">
+        <attvalues>
+          <attvalue for="1" value="1.27" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-VALLEGOMEZ" target="B_0200L5-MISTERIOS" id="256" weight="124.0">
+        <attvalues>
+          <attvalue for="1" value="2.07" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-MISTERIOS" target="B_0200L5-VALLEGOMEZ" id="257" weight="124.0">
+        <attvalues>
+          <attvalue for="1" value="2.07" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-MISTERIOS" target="B_0200L5-LARAZA" id="258" weight="100.0">
+        <attvalues>
+          <attvalue for="1" value="1.67" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-LARAZA" target="B_0200L5-MISTERIOS" id="259" weight="100.0">
+        <attvalues>
+          <attvalue for="1" value="1.67" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-LARAZA" target="B_0200L5-AUTOBUSESNTE" id="260" weight="114.0">
+        <attvalues>
+          <attvalue for="1" value="1.9" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-LARAZA" target="B_0200L3-LARAZA" id="261" weight="546.6">
+        <attvalues>
+          <attvalue for="1" value="9.11" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.11" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-AUTOBUSESNTE" target="B_0200L5-LARAZA" id="262" weight="114.0">
+        <attvalues>
+          <attvalue for="1" value="1.9" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-AUTOBUSESNTE" target="B_0200L5-ITOPETROLEO" id="263" weight="122.0">
+        <attvalues>
+          <attvalue for="1" value="2.03" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-ITOPETROLEO" target="B_0200L5-AUTOBUSESNTE" id="264" weight="122.0">
+        <attvalues>
+          <attvalue for="1" value="2.03" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-ITOPETROLEO" target="B_0200L5-POLITECNICO" id="265" weight="135.0">
+        <attvalues>
+          <attvalue for="1" value="2.25" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-ITOPETROLEO" target="B_0200L6-ITOPETROLEO" id="266" weight="289.2">
+        <attvalues>
+          <attvalue for="1" value="4.82" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.82" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L5-POLITECNICO" target="B_0200L5-ITOPETROLEO" id="267" weight="135.0">
+        <attvalues>
+          <attvalue for="1" value="2.25" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-SNTAANITA" target="B_0200L4-JAMAICA" id="268" weight="90.0">
+        <attvalues>
+          <attvalue for="1" value="1.5" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-SNTAANITA" target="B_0200L8-STAANITA" id="269" weight="274.8">
+        <attvalues>
+          <attvalue for="1" value="4.58" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.58" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-JAMAICA" target="B_0200L4-FRAYSERVANDO" id="270" weight="121.0">
+        <attvalues>
+          <attvalue for="1" value="2.02" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-JAMAICA" target="B_0200L4-SNTAANITA" id="271" weight="90.0">
+        <attvalues>
+          <attvalue for="1" value="1.5" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-JAMAICA" target="B_0200L9-JAMAICA" id="272" weight="243.6">
+        <attvalues>
+          <attvalue for="1" value="4.06" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.06" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-FRAYSERVANDO" target="B_0200L4-CANDELARIA" id="273" weight="81.0">
+        <attvalues>
+          <attvalue for="1" value="1.35" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-FRAYSERVANDO" target="B_0200L4-JAMAICA" id="274" weight="121.0">
+        <attvalues>
+          <attvalue for="1" value="2.02" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-CANDELARIA" target="B_0200L4-MORELOS" id="275" weight="124.0">
+        <attvalues>
+          <attvalue for="1" value="2.07" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-CANDELARIA" target="B_0200L4-FRAYSERVANDO" id="276" weight="81.0">
+        <attvalues>
+          <attvalue for="1" value="1.35" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-CANDELARIA" target="B_0200L1-CANDELARIA" id="277" weight="240.0">
+        <attvalues>
+          <attvalue for="1" value="4.0" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.0" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-MORELOS" target="B_0200L4-CANALNTE" id="278" weight="107.0">
+        <attvalues>
+          <attvalue for="1" value="1.78" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-MORELOS" target="B_0200L4-CANDELARIA" id="279" weight="124.0">
+        <attvalues>
+          <attvalue for="1" value="2.07" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-MORELOS" target="B_0200LB-MORELOS" id="280" weight="278.4">
+        <attvalues>
+          <attvalue for="1" value="4.64" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.64" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-CANALNTE" target="B_0200L4-CONSULADO" id="281" weight="105.0">
+        <attvalues>
+          <attvalue for="1" value="1.75" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-CANALNTE" target="B_0200L4-MORELOS" id="282" weight="107.0">
+        <attvalues>
+          <attvalue for="1" value="1.78" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-CONSULADO" target="B_0200L4-BONDOJITO" id="283" weight="77.0">
+        <attvalues>
+          <attvalue for="1" value="1.28" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-CONSULADO" target="B_0200L4-CANALNTE" id="284" weight="105.0">
+        <attvalues>
+          <attvalue for="1" value="1.75" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-CONSULADO" target="B_0200L5-CONSULADO" id="285" weight="269.4">
+        <attvalues>
+          <attvalue for="1" value="4.49" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.49" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-BONDOJITO" target="B_0200L4-TALISMAN" id="286" weight="118.0">
+        <attvalues>
+          <attvalue for="1" value="1.97" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-BONDOJITO" target="B_0200L4-CONSULADO" id="287" weight="77.0">
+        <attvalues>
+          <attvalue for="1" value="1.28" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-TALISMAN" target="B_0200L4-MARTINCARR" id="288" weight="129.0">
+        <attvalues>
+          <attvalue for="1" value="2.15" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-TALISMAN" target="B_0200L4-BONDOJITO" id="289" weight="118.0">
+        <attvalues>
+          <attvalue for="1" value="1.97" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-MARTINCARR" target="B_0200L4-TALISMAN" id="290" weight="129.0">
+        <attvalues>
+          <attvalue for="1" value="2.15" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L4-MARTINCARR" target="B_0200L6-MARTINCARR" id="291" weight="289.2">
+        <attvalues>
+          <attvalue for="1" value="4.82" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.82" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-UNIVERSIDAD" target="B_0200L3-COPILCO" id="292" weight="158.0">
+        <attvalues>
+          <attvalue for="1" value="2.63" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-COPILCO" target="B_0200L3-UNIVERSIDAD" id="293" weight="158.0">
+        <attvalues>
+          <attvalue for="1" value="2.63" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-COPILCO" target="B_0200L3-MAQ" id="294" weight="162.0">
+        <attvalues>
+          <attvalue for="1" value="2.7" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-MAQ" target="B_0200L3-COPILCO" id="295" weight="162.0">
+        <attvalues>
+          <attvalue for="1" value="2.7" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-MAQ" target="B_0200L3-VIVEROS" id="296" weight="108.0">
+        <attvalues>
+          <attvalue for="1" value="1.8" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-VIVEROS" target="B_0200L3-MAQ" id="297" weight="108.0">
+        <attvalues>
+          <attvalue for="1" value="1.8" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-VIVEROS" target="B_0200L3-COYOACAN" id="298" weight="114.0">
+        <attvalues>
+          <attvalue for="1" value="1.9" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-COYOACAN" target="B_0200L3-VIVEROS" id="299" weight="114.0">
+        <attvalues>
+          <attvalue for="1" value="1.9" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-COYOACAN" target="B_0200L3-ZAPATA" id="300" weight="140.0">
+        <attvalues>
+          <attvalue for="1" value="2.33" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-ZAPATA" target="B_0200L3-COYOACAN" id="301" weight="140.0">
+        <attvalues>
+          <attvalue for="1" value="2.33" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-ZAPATA" target="B_0200L3-DIVISIONNTE" id="302" weight="113.0">
+        <attvalues>
+          <attvalue for="1" value="1.88" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-ZAPATA" target="B_020L12-ZAPATA" id="303" weight="347.4">
+        <attvalues>
+          <attvalue for="1" value="5.79" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="2.79" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-DIVISIONNTE" target="B_0200L3-ZAPATA" id="304" weight="113.0">
+        <attvalues>
+          <attvalue for="1" value="1.88" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-DIVISIONNTE" target="B_0200L3-EUGENIA" id="305" weight="89.0">
+        <attvalues>
+          <attvalue for="1" value="1.48" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-EUGENIA" target="B_0200L3-DIVISIONNTE" id="306" weight="89.0">
+        <attvalues>
+          <attvalue for="1" value="1.48" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-EUGENIA" target="B_0200L3-ETIOPIA" id="307" weight="119.0">
+        <attvalues>
+          <attvalue for="1" value="1.98" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-ETIOPIA" target="B_0200L3-EUGENIA" id="308" weight="119.0">
+        <attvalues>
+          <attvalue for="1" value="1.98" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-ETIOPIA" target="B_0200L3-CENTROMEDICO" id="309" weight="144.0">
+        <attvalues>
+          <attvalue for="1" value="2.4" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-CENTROMEDICO" target="B_0200L3-ETIOPIA" id="310" weight="144.0">
+        <attvalues>
+          <attvalue for="1" value="2.4" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-CENTROMEDICO" target="B_0200L3-HOSPITALGRAL" id="311" weight="82.0">
+        <attvalues>
+          <attvalue for="1" value="1.37" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-CENTROMEDICO" target="B_0200L9-CENTROMEDICO" id="312" weight="243.6">
+        <attvalues>
+          <attvalue for="1" value="4.06" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.06" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-HOSPITALGRAL" target="B_0200L3-CENTROMEDICO" id="313" weight="82.0">
+        <attvalues>
+          <attvalue for="1" value="1.37" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-HOSPITALGRAL" target="B_0200L3-NINOSHEROES" id="314" weight="85.0">
+        <attvalues>
+          <attvalue for="1" value="1.42" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-NINOSHEROES" target="B_0200L3-HOSPITALGRAL" id="315" weight="85.0">
+        <attvalues>
+          <attvalue for="1" value="1.42" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-NINOSHEROES" target="B_0200L3-BALDERAS" id="316" weight="86.0">
+        <attvalues>
+          <attvalue for="1" value="1.43" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-BALDERAS" target="B_0200L3-NINOSHEROES" id="317" weight="86.0">
+        <attvalues>
+          <attvalue for="1" value="1.43" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-BALDERAS" target="B_0200L3-JUAREZ" id="318" weight="84.0">
+        <attvalues>
+          <attvalue for="1" value="1.4" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-BALDERAS" target="B_0200L1-BALDERAS" id="319" weight="240.0">
+        <attvalues>
+          <attvalue for="1" value="4.0" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.0" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-JUAREZ" target="B_0200L3-BALDERAS" id="320" weight="84.0">
+        <attvalues>
+          <attvalue for="1" value="1.4" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-JUAREZ" target="B_0200L3-HIDALGO" id="321" weight="51.0">
+        <attvalues>
+          <attvalue for="1" value="0.85" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-HIDALGO" target="B_0200L3-JUAREZ" id="322" weight="51.0">
+        <attvalues>
+          <attvalue for="1" value="0.85" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-HIDALGO" target="B_0200L3-GUERRERO" id="323" weight="91.0">
+        <attvalues>
+          <attvalue for="1" value="1.52" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-HIDALGO" target="B_0200L2-HIDALGO" id="324" weight="266.4">
+        <attvalues>
+          <attvalue for="1" value="4.44" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.44" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-GUERRERO" target="B_0200L3-HIDALGO" id="325" weight="91.0">
+        <attvalues>
+          <attvalue for="1" value="1.52" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-GUERRERO" target="B_0200L3-TLATELOLCO" id="326" weight="128.0">
+        <attvalues>
+          <attvalue for="1" value="2.13" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-GUERRERO" target="B_0200LB-GUERRERO" id="327" weight="278.4">
+        <attvalues>
+          <attvalue for="1" value="4.64" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.64" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-TLATELOLCO" target="B_0200L3-GUERRERO" id="328" weight="128.0">
+        <attvalues>
+          <attvalue for="1" value="2.13" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-TLATELOLCO" target="B_0200L3-LARAZA" id="329" weight="179.0">
+        <attvalues>
+          <attvalue for="1" value="2.98" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-LARAZA" target="B_0200L3-TLATELOLCO" id="330" weight="179.0">
+        <attvalues>
+          <attvalue for="1" value="2.98" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-LARAZA" target="B_0200L3-POTRERO" id="331" weight="133.0">
+        <attvalues>
+          <attvalue for="1" value="2.22" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-LARAZA" target="B_0200L5-LARAZA" id="332" weight="569.4">
+        <attvalues>
+          <attvalue for="1" value="9.49" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.49" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-POTRERO" target="B_0200L3-LARAZA" id="333" weight="133.0">
+        <attvalues>
+          <attvalue for="1" value="2.22" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-POTRERO" target="B_0200L3-DTVO18MARZO" id="334" weight="122.0">
+        <attvalues>
+          <attvalue for="1" value="2.03" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-DTVO18MARZO" target="B_0200L3-POTRERO" id="335" weight="122.0">
+        <attvalues>
+          <attvalue for="1" value="2.03" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-DTVO18MARZO" target="B_0200L3-INDIOSVERD" id="336" weight="145.0">
+        <attvalues>
+          <attvalue for="1" value="2.42" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-DTVO18MARZO" target="B_0200L6-DTVO18MARZO" id="337" weight="289.2">
+        <attvalues>
+          <attvalue for="1" value="4.82" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.82" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L3-INDIOSVERD" target="B_0200L3-DTVO18MARZO" id="338" weight="145.0">
+        <attvalues>
+          <attvalue for="1" value="2.42" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-TASQUENA" target="B_0200L2-GRALANAYA" id="339" weight="167.0">
+        <attvalues>
+          <attvalue for="1" value="2.78" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-GRALANAYA" target="B_0200L2-TASQUENA" id="340" weight="167.0">
+        <attvalues>
+          <attvalue for="1" value="2.78" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-GRALANAYA" target="B_0200L2-ERMITA" id="341" weight="110.0">
+        <attvalues>
+          <attvalue for="1" value="1.83" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-ERMITA" target="B_0200L2-GRALANAYA" id="342" weight="110.0">
+        <attvalues>
+          <attvalue for="1" value="1.83" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-ERMITA" target="B_0200L2-PORTALES" id="343" weight="99.0">
+        <attvalues>
+          <attvalue for="1" value="1.65" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-ERMITA" target="B_020L12-ERMITA" id="344" weight="347.4">
+        <attvalues>
+          <attvalue for="1" value="5.79" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="2.79" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-PORTALES" target="B_0200L2-ERMITA" id="345" weight="99.0">
+        <attvalues>
+          <attvalue for="1" value="1.65" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-PORTALES" target="B_0200L2-NATIVITAS" id="346" weight="126.0">
+        <attvalues>
+          <attvalue for="1" value="2.1" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-NATIVITAS" target="B_0200L2-PORTALES" id="347" weight="126.0">
+        <attvalues>
+          <attvalue for="1" value="2.1" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-NATIVITAS" target="B_0200L2-VILLADECORT" id="348" weight="93.0">
+        <attvalues>
+          <attvalue for="1" value="1.55" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-VILLADECORT" target="B_0200L2-NATIVITAS" id="349" weight="93.0">
+        <attvalues>
+          <attvalue for="1" value="1.55" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-VILLADECORT" target="B_0200L2-XOLA" id="350" weight="95.0">
+        <attvalues>
+          <attvalue for="1" value="1.58" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-XOLA" target="B_0200L2-VILLADECORT" id="351" weight="95.0">
+        <attvalues>
+          <attvalue for="1" value="1.58" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-XOLA" target="B_0200L2-VIADUCTO" id="352" weight="70.0">
+        <attvalues>
+          <attvalue for="1" value="1.17" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-VIADUCTO" target="B_0200L2-XOLA" id="353" weight="70.0">
+        <attvalues>
+          <attvalue for="1" value="1.17" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-VIADUCTO" target="B_0200L2-CHABACANO" id="354" weight="103.0">
+        <attvalues>
+          <attvalue for="1" value="1.72" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-CHABACANO" target="B_0200L2-VIADUCTO" id="355" weight="103.0">
+        <attvalues>
+          <attvalue for="1" value="1.72" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-CHABACANO" target="B_0200L2-SANANTONIO" id="356" weight="85.0">
+        <attvalues>
+          <attvalue for="1" value="1.42" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-CHABACANO" target="B_0200L9-CHABACANO" id="357" weight="243.6">
+        <attvalues>
+          <attvalue for="1" value="4.06" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.06" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-CHABACANO" target="B_0200L8-CHABACANO" id="358" weight="274.8">
+        <attvalues>
+          <attvalue for="1" value="4.58" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.58" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-SANANTONIO" target="B_0200L2-CHABACANO" id="359" weight="85.0">
+        <attvalues>
+          <attvalue for="1" value="1.42" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-SANANTONIO" target="B_0200L2-PINOSUAREZ" id="360" weight="108.0">
+        <attvalues>
+          <attvalue for="1" value="1.8" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-PINOSUAREZ" target="B_0200L2-SANANTONIO" id="361" weight="108.0">
+        <attvalues>
+          <attvalue for="1" value="1.8" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-PINOSUAREZ" target="B_0200L2-ZOCALO" id="362" weight="100.0">
+        <attvalues>
+          <attvalue for="1" value="1.67" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-PINOSUAREZ" target="B_0200L1-PINOSUAREZ" id="363" weight="240.0">
+        <attvalues>
+          <attvalue for="1" value="4.0" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.0" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-ZOCALO" target="B_0200L2-PINOSUAREZ" id="364" weight="100.0">
+        <attvalues>
+          <attvalue for="1" value="1.67" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-ZOCALO" target="B_0200L2-ALLENDE" id="365" weight="83.0">
+        <attvalues>
+          <attvalue for="1" value="1.38" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-ALLENDE" target="B_0200L2-ZOCALO" id="366" weight="83.0">
+        <attvalues>
+          <attvalue for="1" value="1.38" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-ALLENDE" target="B_0200L2-BELLASARTES" id="367" weight="56.0">
+        <attvalues>
+          <attvalue for="1" value="0.93" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-BELLASARTES" target="B_0200L2-ALLENDE" id="368" weight="56.0">
+        <attvalues>
+          <attvalue for="1" value="0.93" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-BELLASARTES" target="B_0200L2-HIDALGO" id="369" weight="67.0">
+        <attvalues>
+          <attvalue for="1" value="1.12" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-BELLASARTES" target="B_0200L8-BELLASARTES" id="370" weight="274.8">
+        <attvalues>
+          <attvalue for="1" value="4.58" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.58" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-HIDALGO" target="B_0200L2-BELLASARTES" id="371" weight="67.0">
+        <attvalues>
+          <attvalue for="1" value="1.12" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-HIDALGO" target="B_0200L2-REVOLUCION" id="372" weight="84.0">
+        <attvalues>
+          <attvalue for="1" value="1.4" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-HIDALGO" target="B_0200L3-HIDALGO" id="373" weight="246.6">
+        <attvalues>
+          <attvalue for="1" value="4.11" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.11" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-REVOLUCION" target="B_0200L2-HIDALGO" id="374" weight="84.0">
+        <attvalues>
+          <attvalue for="1" value="1.4" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-REVOLUCION" target="B_0200L2-SANCOSME" id="375" weight="82.0">
+        <attvalues>
+          <attvalue for="1" value="1.37" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-SANCOSME" target="B_0200L2-REVOLUCION" id="376" weight="82.0">
+        <attvalues>
+          <attvalue for="1" value="1.37" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-SANCOSME" target="B_0200L2-NORMAL" id="377" weight="84.0">
+        <attvalues>
+          <attvalue for="1" value="1.4" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-NORMAL" target="B_0200L2-SANCOSME" id="378" weight="84.0">
+        <attvalues>
+          <attvalue for="1" value="1.4" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-NORMAL" target="B_0200L2-COLMILITAR" id="379" weight="80.0">
+        <attvalues>
+          <attvalue for="1" value="1.33" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-COLMILITAR" target="B_0200L2-NORMAL" id="380" weight="80.0">
+        <attvalues>
+          <attvalue for="1" value="1.33" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-COLMILITAR" target="B_0200L2-POPOTLA" id="381" weight="63.0">
+        <attvalues>
+          <attvalue for="1" value="1.05" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-POPOTLA" target="B_0200L2-COLMILITAR" id="382" weight="63.0">
+        <attvalues>
+          <attvalue for="1" value="1.05" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-POPOTLA" target="B_0200L2-CUITLAHUAC" id="383" weight="88.0">
+        <attvalues>
+          <attvalue for="1" value="1.47" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-CUITLAHUAC" target="B_0200L2-POPOTLA" id="384" weight="88.0">
+        <attvalues>
+          <attvalue for="1" value="1.47" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-CUITLAHUAC" target="B_0200L2-TACUBA" id="385" weight="84.0">
+        <attvalues>
+          <attvalue for="1" value="1.4" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-TACUBA" target="B_0200L2-CUITLAHUAC" id="386" weight="84.0">
+        <attvalues>
+          <attvalue for="1" value="1.4" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-TACUBA" target="B_0200L2-PANTEONES" id="387" weight="175.0">
+        <attvalues>
+          <attvalue for="1" value="2.92" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-TACUBA" target="B_0200L7-TACUBA" id="388" weight="259.2">
+        <attvalues>
+          <attvalue for="1" value="4.32" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.32" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-PANTEONES" target="B_0200L2-TACUBA" id="389" weight="175.0">
+        <attvalues>
+          <attvalue for="1" value="2.92" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-PANTEONES" target="B_0200L2-CUATROCAMIN" id="390" weight="199.0">
+        <attvalues>
+          <attvalue for="1" value="3.32" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L2-CUATROCAMIN" target="B_0200L2-PANTEONES" id="391" weight="199.0">
+        <attvalues>
+          <attvalue for="1" value="3.32" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-PANTITLAN" target="B_0200L1-ZARAGOZA" id="392" weight="168.0">
+        <attvalues>
+          <attvalue for="1" value="2.8" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-PANTITLAN" target="B_0200LA-PANTITLAN" id="393" weight="548.4">
+        <attvalues>
+          <attvalue for="1" value="9.14" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.14" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-PANTITLAN" target="B_0200L9-PANTITLAN" id="394" weight="543.6">
+        <attvalues>
+          <attvalue for="1" value="9.06" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.06" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-PANTITLAN" target="B_0200L5-PANTITLAN" id="395" weight="569.4">
+        <attvalues>
+          <attvalue for="1" value="9.49" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.49" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-ZARAGOZA" target="B_0200L1-PANTITLAN" id="396" weight="168.0">
+        <attvalues>
+          <attvalue for="1" value="2.8" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-ZARAGOZA" target="B_0200L1-GOMEZFARIAS" id="397" weight="114.0">
+        <attvalues>
+          <attvalue for="1" value="1.9" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-GOMEZFARIAS" target="B_0200L1-ZARAGOZA" id="398" weight="114.0">
+        <attvalues>
+          <attvalue for="1" value="1.9" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-GOMEZFARIAS" target="B_0200L1-PTOAEREO" id="399" weight="87.0">
+        <attvalues>
+          <attvalue for="1" value="1.45" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-PTOAEREO" target="B_0200L1-GOMEZFARIAS" id="400" weight="87.0">
+        <attvalues>
+          <attvalue for="1" value="1.45" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-PTOAEREO" target="B_0200L1-BALBUENA" id="401" weight="92.0">
+        <attvalues>
+          <attvalue for="1" value="1.53" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-BALBUENA" target="B_0200L1-PTOAEREO" id="402" weight="92.0">
+        <attvalues>
+          <attvalue for="1" value="1.53" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-BALBUENA" target="B_0200L1_MOCTEZUMA" id="403" weight="98.0">
+        <attvalues>
+          <attvalue for="1" value="1.63" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1_MOCTEZUMA" target="B_0200L1-BALBUENA" id="404" weight="98.0">
+        <attvalues>
+          <attvalue for="1" value="1.63" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1_MOCTEZUMA" target="B_0200L1-SANLAZARO" id="405" weight="71.0">
+        <attvalues>
+          <attvalue for="1" value="1.18" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-SANLAZARO" target="B_0200L1_MOCTEZUMA" id="406" weight="71.0">
+        <attvalues>
+          <attvalue for="1" value="1.18" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-SANLAZARO" target="B_0200L1-CANDELARIA" id="407" weight="124.0">
+        <attvalues>
+          <attvalue for="1" value="2.07" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-SANLAZARO" target="B_0200LB-SANLAZARO" id="408" weight="278.4">
+        <attvalues>
+          <attvalue for="1" value="4.64" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.64" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-CANDELARIA" target="B_0200L1-SANLAZARO" id="409" weight="124.0">
+        <attvalues>
+          <attvalue for="1" value="2.07" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-CANDELARIA" target="B_0200L1-MERCED" id="410" weight="101.0">
+        <attvalues>
+          <attvalue for="1" value="1.68" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-CANDELARIA" target="B_0200L4-CANDELARIA" id="411" weight="284.4">
+        <attvalues>
+          <attvalue for="1" value="4.74" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.74" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-MERCED" target="B_0200L1-CANDELARIA" id="412" weight="101.0">
+        <attvalues>
+          <attvalue for="1" value="1.68" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-MERCED" target="B_0200L1-PINOSUAREZ" id="413" weight="96.0">
+        <attvalues>
+          <attvalue for="1" value="1.6" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-PINOSUAREZ" target="B_0200L1-MERCED" id="414" weight="96.0">
+        <attvalues>
+          <attvalue for="1" value="1.6" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-PINOSUAREZ" target="B_0200L1-ISABELLACA" id="415" weight="64.0">
+        <attvalues>
+          <attvalue for="1" value="1.07" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-PINOSUAREZ" target="B_0200L2-PINOSUAREZ" id="416" weight="266.4">
+        <attvalues>
+          <attvalue for="1" value="4.44" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.44" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-ISABELLACA" target="B_0200L1-PINOSUAREZ" id="417" weight="64.0">
+        <attvalues>
+          <attvalue for="1" value="1.07" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-ISABELLACA" target="B_0200L1-SALTODELAGUA" id="418" weight="69.0">
+        <attvalues>
+          <attvalue for="1" value="1.15" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-SALTODELAGUA" target="B_0200L1-ISABELLACA" id="419" weight="69.0">
+        <attvalues>
+          <attvalue for="1" value="1.15" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-SALTODELAGUA" target="B_0200L1-BALDERAS" id="420" weight="76.0">
+        <attvalues>
+          <attvalue for="1" value="1.27" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-SALTODELAGUA" target="B_0200L8-SALTOAGUA" id="421" weight="274.8">
+        <attvalues>
+          <attvalue for="1" value="4.58" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.58" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-BALDERAS" target="B_0200L1-SALTODELAGUA" id="422" weight="76.0">
+        <attvalues>
+          <attvalue for="1" value="1.27" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-BALDERAS" target="B_0200L1-CUAUHTEMOC" id="423" weight="65.0">
+        <attvalues>
+          <attvalue for="1" value="1.08" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-BALDERAS" target="B_0200L3-BALDERAS" id="424" weight="246.6">
+        <attvalues>
+          <attvalue for="1" value="4.11" />
+          <attvalue for="3" value="3.0" />
+          <attvalue for="4" value="1.11" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-CUAUHTEMOC" target="B_0200L1-BALDERAS" id="425" weight="65.0">
+        <attvalues>
+          <attvalue for="1" value="1.08" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-CUAUHTEMOC" target="B_0200L1-INSURGENTES" id="426" weight="111.0">
+        <attvalues>
+          <attvalue for="1" value="1.85" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-INSURGENTES" target="B_0200L1-CUAUHTEMOC" id="427" weight="111.0">
+        <attvalues>
+          <attvalue for="1" value="1.85" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-INSURGENTES" target="B_0200L1-SEVILLA" id="428" weight="99.0">
+        <attvalues>
+          <attvalue for="1" value="1.65" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-SEVILLA" target="B_0200L1-INSURGENTES" id="429" weight="99.0">
+        <attvalues>
+          <attvalue for="1" value="1.65" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-SEVILLA" target="B_0200L1-CHAPULTEPEC" id="430" weight="67.0">
+        <attvalues>
+          <attvalue for="1" value="1.12" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-CHAPULTEPEC" target="B_0200L1-SEVILLA" id="431" weight="67.0">
+        <attvalues>
+          <attvalue for="1" value="1.12" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-CHAPULTEPEC" target="B_0200L1-JUANACATLAN" id="432" weight="132.0">
+        <attvalues>
+          <attvalue for="1" value="2.2" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-JUANACATLAN" target="B_0200L1-CHAPULTEPEC" id="433" weight="132.0">
+        <attvalues>
+          <attvalue for="1" value="2.2" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-JUANACATLAN" target="B_0200L1-TACUBAYA" id="434" weight="154.0">
+        <attvalues>
+          <attvalue for="1" value="2.57" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-TACUBAYA" target="B_0200L1-JUANACATLAN" id="435" weight="154.0">
+        <attvalues>
+          <attvalue for="1" value="2.57" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-TACUBAYA" target="B_0200L1-OBSERVATORIO" id="436" weight="170.0">
         <attvalues>
           <attvalue for="1" value="2.83" />
+          <attvalue for="2" value="tramo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-TACUBAYA" target="B_0200L9-TACUBAYA" id="437" weight="543.6">
+        <attvalues>
+          <attvalue for="1" value="9.06" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.06" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-TACUBAYA" target="B_0200L7-TACUBAYA" id="438" weight="559.2">
+        <attvalues>
+          <attvalue for="1" value="9.32" />
+          <attvalue for="3" value="8.0" />
+          <attvalue for="4" value="1.32" />
+          <attvalue for="2" value="transbordo" />
+        </attvalues>
+      </edge>
+      <edge source="B_0200L1-OBSERVATORIO" target="B_0200L1-TACUBAYA" id="439" weight="170.0">
+        <attvalues>
+          <attvalue for="1" value="2.83" />
+          <attvalue for="2" value="tramo" />
         </attvalues>
       </edge>
     </edges>
