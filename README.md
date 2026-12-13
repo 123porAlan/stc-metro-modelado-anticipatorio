@@ -2,7 +2,7 @@
 
 **Alumno:** Alan Bellon García\
 **Asesor:** M. en Fil. C. Enrique Francisco Soto Astorga\
-**Fecha de este reporte:** 2026-10-01 (actualizado — ver [Sección 4](#4-extensión-multi-día--eventos-estocásticos-2026-09-27) , [Sección 5](#5-ubicación-en-la-red-comparación-de-modelos-y-evaluación-sistemática-del-ruteo-2026-09-27) , [Sección 6](#6-capacidad-por-línea-suspensión-de-tramos-tasas-calibradas-y-experimento-multi-semilla-2026-09-27) , [Sección 7](#7-selección-fija-de-modelo-30-semillas-y-edad-del-evento-2026-09-27) , [Sección 8](#8-aviso-de-restablecimiento-y-histgb-en-el-ruteo-2026-09-27) , [Sección 9](#9-aviso-con-error-aditivo-2026-09-27) , [Sección 10](#10-ruteo-por-edad-del-evento-hora-0--1-y--2-2026-09-27) , [Sección 11](#11-sensibilidad-del-aviso-reactivo-con-regla-de-duración-y-hora--1-por-tipo-2026-09-27) , [Sección 12](#12-sistema-híbrido-y-sensibilidad-del-umbral-de-la-regla-2026-09-27) , [Sección 13](#13-horizonte-sub-horario-bloques-de-15-minutos-2026-09-29) , [Sección 14](#14-retraso-por-suspensión-sin-filtración-de-la-duración-2026-09-30) y [Sección 15](#15-perfiles-de-estación-derivados-de-datos-2026-09-30))
+**Fecha de este reporte:** 2026-12-13. Estado vigente en las [Secciones 17–20](#17-gráfica-dirigida-vc-por-arco-transbordos-diferenciados-y-redistribución-de-la-demanda-2026-12-12); las Secciones 4–15 se conservan como historial.
 
 Este documento resume el estado técnico y metodológico del prototipo descrito en el
 anexo de titulación (*"Modelado y prototipado de un sistema de Inteligencia Artificial
@@ -10,17 +10,43 @@ Anticipatoria para la estimación de estados de congestión en el STC Metro de l
 de México"*), con base en el código y los datos actualmente presentes en
 `00_Programas/tesis_metro_ai/`.
 
+> **Estado vigente (2026-12-13).** Las Secciones 17–19 cambiaron el simulador para atender
+> los comentarios A, B, C y D del asesor:
+> - Gráfica dirigida, V/C por arco y transbordos diferenciados con espera en andén.
+> - Redistribución de la demanda ante un evento.
+> - Choques persistentes y líneas base.
+> - Demanda calibrada con la EOD 2017 en seis semanas de 2025.
+> - Capacidad FE-10 en la Línea 12.
+>
+> **Los resultados que valen para la tesis son los de la [Sección 20](#20-resultados-del-experimento-de-30-semillas-versión-de-las-secciones-1719-2026-12-13)**
+> (30 semillas × 2 variantes). Los números de las Secciones 4–15 salen del simulador
+> anterior y no deben citarse. Resumen de la Sección 20, variante `base`:
+> - **Modelo contra el promedio histórico por franja:** gana en 30/30 semillas y en los 4
+>   horizontes (58% menos RMSE a 15 min, 27% a 60 min). La segunda condición de refutación
+>   no se cumple.
+> - **Ruteo con evento, ahorro posible capturado (reactivo / reactivo + duración / IA):**
+>   97.6 / 94.0 / 97.3% a 15 min; 91.8 / 89.7 / 94.8% a 30; 80.0 / 80.5 / 90.9% a 45; y
+>   56.7 / 61.1 / 81.5% a 60. A 15 min empatan; de 30 min en adelante la IA gana con
+>   P = 100%.
+> - **Punto B:** los choques persistentes fortalecen al reactivo más que a la IA (a 60 min el
+>   reactivo pasa de 14% a 57% y la IA de 66% a 81%). La ventaja de la IA no es un artefacto
+>   de un generador con ruido independiente.
+> - **Variable de contagio:** el modelo no la usa (`desvio_potencial_vc` con importancia 0).
+>   Su ventaja sale de la congestión reciente y de la hora del día.
+> - **Comparación pareada `base` contra `sin_choques`:** no es válida y no debe citarse
+>   (Sección 20.3).
+
 ---
 
 ## 1. Mapeo contra los objetivos de la tesis
 
 | Objetivo secundario (Anexo) | Estado | Evidencia en código |
 |---|---|---|
-| Generar dataset sintético de afluencia/disrupciones | ✅ Completo (14 días sintéticos, laboral+fin de semana, eventos estocásticos con tasas calibradas, capacidad por línea) | `generador_sintetico_horario.py`, `simulador_congestion.py`, `datos_procesados/*.csv` |
-| Representar la red como grafo con pesos | ✅ Completo | `grafo_metro.py` → `grafo_base_metro.gexf` |
+| Generar dataset sintético de afluencia/disrupciones | ✅ Completo. Vigente (Secciones 17–19): 42 días (2025-10-27 a 2025-12-07), demanda calibrada con la EOD 2017, eventos estocásticos, redistribución de la demanda y choques persistentes. Antes: 14 días de enero de 2026 | `generador_sintetico_horario.py`, `simulador_congestion.py`, `datos_procesados/*.csv` |
+| Representar la red como grafo con pesos | ✅ Completo. Vigente: gráfica dirigida, 195 nodos y 440 arcos, con transbordos diferenciados (Sección 17) | `grafo_metro.py` → `grafo_base_metro.gexf` |
 | Modelo de estimación a horizonte corto (10–60 min) | ✅ Bloques de 15 min con un modelo por horizonte (15, 30, 45 y 60 min) (Secciones 13 y 14); comparación de 6 configuraciones; modelo fijo RandomForest + línea/tramo porque la selección por semilla es inestable (Secciones 6.4 y 7.1); HistGB rutea peor (Sección 8.2) | `entrenador_anticipatorio.py` → `modelos/modelo_anticipatorio.pkl` |
 | Algoritmo de ruteo que integre la métrica predictiva | ✅ Prueba de concepto funcional | `ruteo_anticipatorio.py` |
-| Integración estimación + ruteo en prototipo funcional | ✅ Evaluado en bloques de 15 min con 7 variantes × 30 semillas (1,164 bloques con evento y 3,071,024 casos O-D por horizonte; Sección 15.7). Sin aviso, la IA captura 86.4 / 75.0 / 62.5 / 44.2% del ahorro posible a 15 / 30 / 45 / 60 min, contra 86.6 / 68.8 / 42.2 / 0.0% del reactivo: lo supera con P ≥ 99.8% a 45 y 60 min, empata a 15 min (P = 46%) y a 30 min solo lo supera con aviso. Con aviso perfecto sube a 88.2 / 79.9 / 71.3 / 62.7% (+6,238 a +33,696 min frente a sin aviso, P ≥ 99.8%). Resultados con horizonte de 1 hora: Secciones 7–12 | `ruteo_anticipatorio.py` |
+| Integración estimación + ruteo en prototipo funcional | ✅ **Vigente: Sección 20** (30 semillas × 2 variantes; IA 97.3 / 94.8 / 90.9 / 81.5% frente a reactivo 97.6 / 91.8 / 80.0 / 56.7% a 15 / 30 / 45 / 60 min). Historial: evaluado en bloques de 15 min con 7 variantes × 30 semillas (1,164 bloques con evento y 3,071,024 casos O-D por horizonte; Sección 15.7). Sin aviso, la IA captura 86.4 / 75.0 / 62.5 / 44.2% del ahorro posible a 15 / 30 / 45 / 60 min, contra 86.6 / 68.8 / 42.2 / 0.0% del reactivo: lo supera con P ≥ 99.8% a 45 y 60 min, empata a 15 min (P = 46%) y a 30 min solo lo supera con aviso. Con aviso perfecto sube a 88.2 / 79.9 / 71.3 / 62.7% (+6,238 a +33,696 min frente a sin aviso, P ≥ 99.8%). Resultados con horizonte de 1 hora: Secciones 7–12 | `ruteo_anticipatorio.py` |
 | Explicabilidad de las recomendaciones | ✅ Iniciado (importancia por permutación, agnóstica al modelo) | `entrenador_anticipatorio.py` → `importancia_variables.png` |
 | Sistema reactivo de comparación (índice 5.5) | ✅ Implementado y comparado: estático vs. reactivo vs. anticipatorio vs. oráculo | `ruteo_anticipatorio.py` |
 
@@ -33,6 +59,12 @@ sistemáticas (6.4) sobre múltiples escenarios, no solo el caso de prueba únic
 ---
 
 ## 2. Pipeline técnico actual (orden de ejecución)
+
+> **Vigente desde la Sección 19.** El orden actual está en la [Sección 19.7](#197-cómo-ejecutar-orden-completo-desde-la-sección-19):
+> `grafo_metro.py` → `calibracion_eod2017.py` → `generador_sintetico_horario.py` →
+> `simulador_congestion.py` → `entrenador_anticipatorio.py` → `ruteo_anticipatorio.py` →
+> `experimento_semillas.py`. El diagrama de abajo describe la versión original (gráfica no
+> dirigida, transbordos de 5 min, 14 días).
 
 ```
 datos_crudos/ (GTFS)                afluenciastc_desglosado_01_2026.csv
@@ -2355,3 +2387,600 @@ Pasos, desde la raíz del repositorio:
 **Requisito:** la app usa `datos_procesados/dataset_features_entrenamiento.csv` como lectura
 de la congestión reciente de la red. Ese archivo está en `.gitignore`, así que en un clon
 nuevo hay que generarlo antes con el pipeline de la [Sección 2](#2-pipeline-técnico-actual-orden-de-ejecución).
+
+---
+
+## 17. Gráfica dirigida, V/C por arco, transbordos diferenciados y redistribución de la demanda (2026-12-12)
+
+Responde a los comentarios del asesor sobre la V2 (puntos A y D) y corrige dos cosas que el
+texto de la tesis (V4, apartados 2.3 y 3.2) ya afirmaba y el código no hacía: la gráfica no
+era dirigida y V/C se calculaba con el sentido más cargado. **Todos los resultados de las
+Secciones 4–15 salen del simulador anterior**; con estos cambios hay que regenerar datos,
+reentrenar y repetir los experimentos antes de citarlos en la tesis.
+
+Archivos tocados: `parametros_red.py` (nuevo), `grafo_metro.py`, `simulador_congestion.py`,
+`generador_sintetico_horario.py`, `entrenador_anticipatorio.py`, `app_interfaz.py` y
+`experimento_semillas.py`.
+
+### 17.1 Gráfica dirigida
+- `grafo_metro.py` construye un `nx.DiGraph`. Cada tramo físico es un par de arcos, uno
+  por sentido, con el tiempo promedio del GTFS **en ese sentido**.
+- Instancia: **195 nodos** (andenes), **366 arcos de línea** (183 tramos × 2) y **74 arcos
+  de transbordo** (uno por sentido), **440 arcos** en total. El GTFS trae los dos sentidos
+  de todos los tramos con tiempo válido (0 arcos completados con el sentido contrario).
+- `weight` está en segundos en todos los arcos (antes los transbordos lo tenían en
+  minutos); los scripts usan `tiempo_minutos`.
+
+### 17.2 V/C por arco dirigido
+- La carga se acumula por arco: V es el flujo del arco **en su sentido** y C la capacidad
+  de un sentido de la línea. Antes los dos sentidos recibían el V/C del más cargado, lo
+  que castigaba los viajes a contraflujo (comentario del asesor, 2.3).
+- El dataset tiene una fila por arco dirigido y bloque (el doble que antes). La columna
+  `tramo` ya era direccional (`origen-destino`), así que el target encoding del
+  entrenador distingue sentidos.
+- Los eventos ocurren en un tramo físico y afectan a sus dos arcos.
+
+### 17.3 Transbordos diferenciados (comentario D)
+Costo del arco de transbordo a → b = caminata entre andenes + espera media en el andén de
+la línea de b (mitad de su intervalo entre trenes, derivado de la frecuencia de la Sección
+6.1). Parámetros en `parametros_red.py`:
+
+| Clase | Estaciones | Caminata | Costo total (con espera) |
+|---|---|---|---|
+| Larga | La Raza, Tacubaya, Pantitlán, Atlalilco | 8 min | 9.0–10.8 min |
+| Normal | las otras 24 correspondencias | 3 min | 4.0–5.8 min |
+
+**Supuesto por calibrar:** no hay fuente pública con el tiempo de caminata de cada
+correspondencia; las tres largas son las que nombró el asesor, más Atlalilco. Basta con
+editar `CAMINATA_TRANSBORDO_LARGO_MIN` y volver a correr `grafo_metro.py`. La espera no
+crece con la congestión del andén: ese efecto solo entra por el BPR de los arcos de línea.
+
+### 17.4 Redistribución de la demanda ante un evento (comentario A)
+Antes la demanda seguía su ruta habitual aunque el tramo estuviera suspendido, así que el
+ejemplo de la Línea 9 no podía reproducirse. Ahora, mientras un incidente de plataforma o
+una falla mecánica está activo:
+
+1. Los usuarios cuya ruta habitual cruza el tramo afectado comparan contra una gráfica
+   **percibida**: tiempo ideal + penalización del evento (retraso de suspensión, o el BPR
+   de la carga fantasma en una falla). No conocen la congestión que su propio desvío va a
+   causar.
+2. Si la ruta percibida es distinta, una fracción de su demanda se mueve a ella:
+   `FRACCION_DESVIO_MAX × severidad` (0.8 × s), alcanzada en `BLOQUES_RAMPA_DESVIO` = 2
+   bloques (en el primer bloque se desvía la mitad: la información tarda en difundirse).
+3. Al terminar el evento la demanda regresa en `BLOQUES_RECUPERACION` = 2 bloques
+   (recuperación gradual, parte del comentario B).
+4. La carga desviada se suma a los arcos de la ruta alterna y entra al BPR: es el
+   contagio de la demanda desviada.
+
+La lluvia no provoca desvío (marcha lenta generalizada, sin cierre de tramo). Los tres
+parámetros son **supuestos ilustrativos**, fijados antes de entrenar y sin ajustar después.
+
+**Ejemplo reproducible de la Línea 9.** `--evento-fijo` agrega un incidente determinista
+sin alterar los eventos aleatorios de la semilla:
+
+```bash
+python simulador_congestion.py --semilla 42 \
+  --salida datos_procesados/dirigida_v3_linea9/dataset_features_entrenamiento.csv \
+  --evento-fijo '2026-01-13;9;Mixiuhca;Jamaica;07:30;8;1.0'
+```
+
+Contra la misma semilla sin el evento (2026-01-13), la carga de la Línea 9 baja ~17 mil
+pasajeros-arco en el primer bloque y ~32 mil en el segundo, y la Línea 1 recibe +28 mil y
++53 mil (más las líneas 2, 3, 4 y 5 en menor medida). La carga desviada decrece en los dos
+bloques posteriores al fin del evento.
+
+### 17.5 Nueva variable del modelo: `desvio_potencial_vc`
+Para cada arco, la demanda (pasajeros del bloque) cuya ruta habitual cruza un tramo con
+evento activo y cuya ruta percibida pasa por ese arco, dividida entre la capacidad del arco.
+Usa solo información disponible en el presente (el evento observado y la demanda O-D
+habitual), no el futuro. Es lo que permite, en principio, anticipar que la línea alterna se
+va a cargar antes de que la congestión aparezca. El entrenador la incluye si existe en el
+dataset (`features_base_de`).
+
+> Al escribir el capítulo 4: esta variable usa el mismo mecanismo de desvío que el
+> generador. Es justo la clase de acoplamiento generador-modelo que advierte el asesor (las
+> dos especificaciones deben ser distintas). Conviene reportar resultados con y sin ella.
+
+### 17.6 Verificación de la propiedad FIFO
+El simulador revisa, para cada arco y cada par de bloques consecutivos, que el tiempo no
+caiga más de 15 min (si cayera más, convendría esperar en el andén para llegar antes). Con
+la semilla 42: **0 violaciones** en 462,000 transiciones arco-bloque; caída máxima 5.77 min.
+Detalle por día en `verificacion_fifo.csv`, junto al dataset.
+
+### 17.7 Prueba de humo (semilla 42, solo para verificar que el pipeline corre)
+- Simulador: 418,880 filas, 37 eventos, 988 filas con evento, ~45 s.
+- Entrenador (`--sin-comparacion`): MAE a 15 min = 0.0015, ~2.5 min.
+  `desvio_potencial_vc` tiene importancia 0 (ver 17.8).
+- Ruteo a 15 min: corre de principio a fin, ~40 s.
+
+**No son resultados para la tesis**: es una sola semilla.
+
+### 17.8 Hallazgo: el contagio mueve la carga pero casi no la congestión
+En el ejemplo de la Línea 9 la carga de la Línea 1 sube mucho, pero su retraso total
+apenas cambia (+0.1 a +0.3 min sumando todos sus arcos). La red simulada tiene holgura: un
+arco de la Línea 1 lleva ~6 mil pasajeros por bloque contra una capacidad de ~11.4 mil
+(V/C ≈ 0.5), y la `congestibilidad` media de todo el dataset es 0.02 min. Con β = 4 el BPR
+casi no castiga por debajo de V/C = 1. Tampoco se desvía mucha gente con los eventos
+aleatorios (~0 a 3,600 pasajeros por día): la severidad Beta(2,5) da retrasos de ~2.5 min,
+que rara vez justifican un transbordo de 4–10 min.
+
+No se ajustó ningún parámetro para aumentar el efecto, porque eso sería calibrar el
+generador después de ver resultados. Es el problema de calibración del comentario C del
+asesor (demanda por hora y por tramo derivada de entradas diarias). Debe discutirse en el
+apartado 4.2 y como limitación en el capítulo 7.
+
+### 17.9 Cómo ejecutar
+**Entorno.** `env/` apunta a Python 3.14, que ya no está en el sistema (ahora hay 3.15), así
+que no arranca. Para las pruebas se creó `.venv/` con Python 3.15: pandas 3.1.2, numpy
+2.5.5, networkx 3.7, scikit-learn 1.10.0, scipy 1.18.1, matplotlib y seaborn. Falta
+instalar streamlit para la app.
+
+```bash
+source .venv/bin/activate
+pip install streamlit            # solo para la app
+python grafo_metro.py            # gráfica dirigida (sobrescribe grafo_base_metro.gexf)
+python generador_sintetico_horario.py
+python simulador_congestion.py   # o con --semilla/--salida/--evento-fijo
+python entrenador_anticipatorio.py
+python ruteo_anticipatorio.py
+python experimento_semillas.py   # 30 semillas
+```
+
+- Los archivos previos del generador y la gráfica anterior están respaldados en
+  `datos_procesados/respaldo_no_dirigida/`.
+- `experimento_semillas.py` ahora escribe en `datos_procesados/semillas_v3_dirigida/` y
+  `modelos/v3_dirigida/`, sin tocar los resultados de las Secciones 7–15.
+- **Espacio en disco:** las corridas anteriores ocupan ~93 GB y el dataset dirigido pesa el
+  doble por semilla. Con todas las variantes no cabría en los ~155 GB libres; conviene
+  empezar solo con la variante `base`.
+- La app usa por defecto `datos_procesados/dataset_features_entrenamiento.csv` y
+  `modelos/modelo_anticipatorio.pkl`. Hay que regenerarlos con la gráfica dirigida, porque
+  el pickle anterior se entrenó con scikit-learn 1.8.
+
+### 17.10 Pendiente
+- **B:** hecho en la [Sección 18](#18-choques-persistentes-punto-b-y-líneas-base-2026-12-12).
+- **C:** hecho en la [Sección 19](#19-calibración-con-la-eod-2017-y-ventana-de-seis-semanas-punto-c-2026-12-12).
+- **Interfaz:** cuando el usuario agrega un evento, la app no recalcula
+  `desvio_potencial_vc` ni el desvío de la demanda; solo modifica la congestión del tramo
+  elegido.
+- **Supuestos por calibrar:** caminata de transbordo, fracción de desvío, rampa y
+  recuperación.
+
+---
+
+## 18. Choques persistentes (punto B) y líneas base (2026-12-12)
+
+Comentario B del asesor: si el generador produce la congestión como "perfil horario +
+ruido independiente", el promedio histórico por franja es el mejor predictor posible por
+construcción, y la segunda condición de refutación cae por cómo está escrito el
+generador. Se agregaron desviaciones **persistentes** respecto del perfil y las líneas
+base contra las que se mide el modelo.
+
+Archivos: `simulador_congestion.py`, `entrenador_anticipatorio.py` y
+`experimento_semillas.py`.
+
+### 18.1 Tres choques persistentes (en `simulador_congestion.py`)
+1. **Factores de demanda AR(1).** Multiplican la demanda O-D de cada bloque:
+   `log f = g(b) + l_línea(b)`.
+   - `g` es común a toda la red: φ = 0.95 (vida media ~3.4 h), σ = 0.10.
+   - `l` es propio de la línea del origen del viaje: φ = 0.90 (~1.6 h), σ = 0.08.
+   - Se corrige la media para que E[f] = 1: un día de demanda alta sigue alto varias horas,
+     pero la demanda esperada no cambia.
+2. **Eventos masivos.** Seis sedes junto al Metro con su aforo aproximado: Estadio GNP
+   Seguros (Ciudad Deportiva), Palacio de los Deportes (Velódromo), Arena Ciudad de México
+   (Ferrería), Auditorio Nacional (Auditorio), Estadio Olímpico Universitario (Universidad)
+   y Estadio Ciudad de los Deportes (San Antonio).
+   - Frecuencia: Poisson de 0.25 eventos por día laboral y 0.70 por día de fin de semana.
+   - Asistencia: ocupación U(0.7, 1.0) del aforo, de la que 35% usa el Metro.
+   - Horario: inicio entre 19 y 21 h (laboral) o entre 16 y 20 h (fin de semana); el evento
+     dura 3 h.
+   - Las llegadas crecen durante las 2 h previas al inicio y las salidas se vacían en la
+     hora siguiente al fin.
+   - Los asistentes salen de las estaciones en proporción a la demanda del día de cada una
+     y regresan a la misma estación.
+   - Las salidas posteriores a las 24:00 se pierden, porque el Metro ya cerró.
+3. **Recuperación gradual del servicio.** Al terminar una falla o un incidente, su impacto
+   decae linealmente en 3 bloques (45 min): 75%, 50% y 25%. Representa a los pasajeros
+   acumulados en andenes y a los trenes fuera de intervalo.
+   - El tramo ya figura sin evento (`hay_evento = 0`), así que el modelo solo puede inferir
+     la recuperación a partir de la congestión reciente.
+   - También suaviza la caída del retraso al restablecerse el servicio: un incidente con
+     s = 1 ya no baja 30 min de golpe, lo que ayuda a la propiedad FIFO.
+
+**Las tres condiciones del esqueleto:**
+- **Familia paramétrica distinta a la del modelo:** procesos log-normales AR(1), pulsos
+  deterministas y decaimientos lineales, frente a un bosque aleatorio sobre rezagos.
+- **Parámetros congelados:** todos se fijaron el 2026-12-12, antes de generar datos con
+  ellos, y no se ajustaron después de ver resultados.
+- **Escenarios impredecibles:** el modelo no recibe los factores AR(1) ni el calendario de
+  eventos masivos (en la realidad los conciertos se anuncian; sería una feature futura).
+
+Todos los valores son **supuestos ilustrativos por calibrar** (comentario C).
+
+Los choques usan su propio generador aleatorio (`semilla + 2,000,000`), así que los eventos
+aleatorios no cambian. Con `--sin-choques` el dataset es **idéntico byte a byte** al de la
+Sección 17, lo que se verificó con la semilla 42. El simulador guarda junto al dataset
+`factores_demanda.csv` (factor por día, línea y bloque) y `eventos_masivos.csv`.
+
+### 18.2 Variante del experimento
+`experimento_semillas.py --variante base sin_choques` corre las dos versiones con las
+mismas semillas; `--comparar base sin_choques` hace la comparación pareada.
+
+### 18.3 Líneas base en el entrenador
+`entrenador_anticipatorio.py` reporta en el mismo conjunto de prueba:
+- **PromedioHistoricoFranja:** media del target en entrenamiento por arco dirigido, tipo
+  de día y bloque de 15 min. Si la franja no aparece en entrenamiento, usa la media del
+  arco en ese bloque y, al final, la del arco. Es la línea base de la segunda condición de
+  refutación.
+- **Persistencia:** congestión futura = congestión actual.
+
+En la evaluación final se agregan `RMSE_hist`, `RMSE_persist`, sus versiones `_evento` y
+`mejora_RMSE_vs_hist` = 1 − RMSE / RMSE_hist (>0 significa que el modelo supera al promedio
+histórico). Se guardan en `metricas_test` del pickle, así que `experimento_semillas.py` las
+agrega por horizonte. En la validación por días las dos líneas base aparecen como filas
+más de la comparación de modelos.
+
+### 18.4 Prueba de humo (semilla 42; no son resultados para la tesis)
+Simulador con choques: factores de demanda entre 0.62 y 1.72, dos eventos masivos (Palacio
+de los Deportes con 6,991 asistentes en Metro y Auditorio Nacional con 3,221) y **0
+violaciones FIFO**.
+
+RMSE en el conjunto de prueba (minutos), modelo / promedio histórico / persistencia:
+
+| Horizonte | Sin choques (17) | Con choques (18) |
+|---|---|---|
+| 15 min | 0.033 / 0.090 / 0.044 | 0.034 / 0.103 / 0.041 |
+| 30 min | 0.044 / 0.088 / 0.070 | 0.049 / 0.101 / 0.070 |
+| 60 min | 0.055 / 0.082 / 0.107 | 0.061 / 0.096 / 0.110 |
+
+Lectura preliminar:
+- El modelo supera al promedio histórico en todos los horizontes, con y sin choques
+  (mejora de 33% a 67% del RMSE).
+- **La mejora no viene de los choques del Punto B.** Viene de los eventos aleatorios, que
+  ya eran desviaciones persistentes: duran ~2 h y el promedio no las ve.
+- Los choques cambian poco la congestión (media 0.0195 → 0.0206 min) porque la red simulada
+  tiene holgura (Sección 17.8). Un ±10–40% de demanda casi no mueve el BPR con V/C ≈ 0.5.
+  El problema es la calibración (comentario C), no el mecanismo.
+- **Hallazgo:** con la recuperación gradual, en las filas con evento la persistencia
+  (RMSE 0.089) le gana al modelo (0.186) a 15 min. Conviene revisarlo con las 30 semillas
+  antes de concluir.
+- **Hallazgo en el ruteo (15 min, filas con evento).** Con choques, el reactivo captura
+  97.9% del ahorro posible y la IA anticipatoria 73.6%, con 830 casos peores que la ruta
+  estática. Sin choques fue 84.3% frente a 90.8%. La recuperación gradual hace que el
+  retraso presente sea un buen estimador del inmediato, lo que favorece al reactivo, y el
+  modelo predice mal la salida de la recuperación. Es una sola semilla: hay que
+  confirmarlo con `--variante base sin_choques` en las 30 semillas. Si se sostiene, es un
+  resultado legítimo para el capítulo 6, no algo que deba "arreglarse" ajustando
+  parámetros.
+
+### 18.5 Cómo ejecutar
+```bash
+source .venv/bin/activate
+python simulador_congestion.py                  # con choques (por defecto)
+python simulador_congestion.py --sin-choques    # generador de la Sección 17
+python entrenador_anticipatorio.py              # ahora imprime las líneas base
+python experimento_semillas.py --variante base sin_choques
+```
+
+---
+
+## 19. Calibración con la EOD 2017 y ventana de seis semanas (punto C, 2026-12-12)
+
+Comentario C del asesor: la afluencia diaria por estación del portal de datos abiertos son
+entradas por día, sin hora ni destino. Para obtener V por tramo y por hora hacen falta un
+perfil horario y una matriz origen-destino, que tienen que salir de la Encuesta Origen
+Destino 2017. Además, enero es atípico y catorce días son pocos.
+
+Archivos: `calibracion_eod2017.py` (nuevo), `generador_sintetico_horario.py` y
+`parametros_red.py` (la limpieza de nombres de estaciones se movió ahí para compartirla).
+
+### 19.1 Fuente
+INEGI, *Encuesta Origen-Destino en Hogares de la Zona Metropolitana del Valle de México
+2017*, datos abiertos en CSV:
+<https://www.inegi.org.mx/contenidos/programas/eod/2017/datosabiertos/eod_2017_csv.zip>.
+- Descargado el 2026-12-12 (25 MB) en `datos_crudos/eod_2017/` y descomprimido en
+  `datos_crudos/eod_2017/extraido/`.
+- `datos_crudos/` está en `.gitignore`: en un clon nuevo hay que volver a descargarlo.
+- Licencia: términos de libre uso del INEGI.
+
+La clave es la tabla `ttransporte`, que registra cada tramo de un viaje por medio de
+transporte. En los tramos en Metro (`p5_14 = 05`) anota la estación donde la persona subió
+(`p5_17_1c`) y donde bajó (`p5_17_2c`). Como los transbordos dentro del Metro no salen de la
+red, cada tramo en Metro es un viaje estación de entrada → estación de salida: una matriz
+O-D de Metro **observada**, no supuesta.
+- 67,466 tramos en Metro; 65,073 utilizables (estaciones y hora conocidas, 5–23 h, origen
+  ≠ destino): 40,530 entre semana y 24,543 en sábado.
+- Cada tramo se pondera con su factor de expansión (`factor`).
+- **Hora de entrada al Metro** = hora de inicio del viaje (`tviaje.p5_9`) + duración de los
+  tramos anteriores del mismo viaje (`p5_16` orden, `p5_16_1` duración). Por ejemplo, el
+  microbús hasta la estación.
+- **Nombres:** 196 claves de estación de Metro del catálogo se cruzan con las 163
+  estaciones de la gráfica normalizando acentos y signos. Las 16 que no coinciden van en
+  `ALIAS_EOD`; por ejemplo, Azcapotzalco hoy se llama UAM Azcapotzalco.
+
+### 19.2 Qué produce `calibracion_eod2017.py`
+- `datos_procesados/eod2017_perfil_horario.csv`: fracción de las entradas diarias de cada
+  estación en cada hora (5–23), por tipo de día (entre semana o sábado).
+- `datos_procesados/eod2017_prob_destino.csv`: p(destino | origen, hora, tipo de día).
+- `datos_procesados/eod2017_validacion_estaciones.csv`: comparación con la afluencia.
+
+**Suavizado.** La muestra no alcanza para 163 × 19 × 162 celdas, así que cada probabilidad
+se encoge hacia la de un nivel más agregado con pseudoconteos de tramos muestrales:
+- p(d | o, h) → p(d | o, periodo) → p(d | o) → p(d), con k = 10, 10 y 20.
+- El perfil horario de la estación → perfil global, con k = 30.
+
+Una celda con pocos encuestados se parece a su nivel agregado; una con muchos, a sí misma.
+Los pseudoconteos son supuestos fijados antes de generar datos.
+
+**Validación.**
+- La participación de cada estación en las entradas laborales según la EOD 2017
+  correlaciona **r = 0.917** con la mediana laboral de 2025 de la afluencia (163
+  estaciones).
+- Las mayores diferencias son Constituyentes, Terminal Aérea, Insurgentes Sur e
+  Insurgentes, además de Juanacatlán y Observatorio, cerradas casi todo 2025.
+- Los perfiles salen con la forma esperada:
+  - Indios Verdes y Pantitlán: 61% de sus entradas entre 6 y 9 h.
+  - Polanco: 68% entre 17 y 20 h.
+  - Bellas Artes: pico a las 19 h.
+  - Universidad: repartida a lo largo del día.
+- Perfil global entre semana: pico a las 7 h con 11.3% de las entradas; 34.9% entre 6 y
+  9 h y 27.6% entre 17 y 20 h. El perfil supuesto anterior ponía 18% en la hora pico.
+
+### 19.3 Cómo lo usa el generador
+`generador_sintetico_horario.py --demanda eod2017` es el modo por defecto:
+- entradas(o, d, h) = entradas observadas de la estación ese día (afluencia) × perfil
+  EOD(o, h).
+- viajes(o → d', h) = entradas(o, h) × p(d' | o, h).
+- **Volumen y forma:** el volumen diario sigue saliendo de los datos de ese día; la EOD
+  aporta la forma horaria y los destinos. El total de viajes de la matriz cuadra
+  exactamente con la afluencia del día (4,746,750 el 2025-11-12). El modelo
+  gravitacional perdía viajes al truncar a enteros.
+- **Estaciones cerradas:** una estación sin entradas ese día tampoco recibe salidas; la
+  probabilidad se renormaliza entre las abiertas.
+- **Fines de semana:** la EOD no encuestó domingos. Fines de semana y festivos usan el
+  patrón del sábado (limitación).
+
+Con `--demanda gravitacional` se vuelve al modelo de las Secciones 15–18.
+
+### 19.4 Ventana de simulación
+Por defecto, **2025-10-27 a 2025-12-07**: seis semanas completas, 29 días laborales y 13
+de fin de semana. El festivo del 17 de noviembre se simula como fin de semana; los
+festivos están en `FESTIVOS`.
+- **Por qué esa ventana:** en septiembre y octubre de 2025 la Línea 1 movía la mitad de su
+  afluencia normal por la modernización, y diciembre trae vacaciones. Enero de 2026, la
+  ventana anterior, tenía Auditorio cerrada los 14 días.
+- **Cierres en la ventana nueva:** Juanacatlán y Observatorio siguen cerradas hasta
+  mediados de noviembre, y los datos lo reflejan.
+- Otra ventana: `--inicio AAAA-MM-DD --fin AAAA-MM-DD`. La anterior era `--inicio
+  2026-01-05 --fin 2026-01-18`.
+- Las tasas de lluvia dependen del mes: noviembre (3.0 días) y diciembre (1.5) son tan secos
+  como enero (2.8). La lluvia sigue siendo poco frecuente en la ventana.
+
+### 19.5 Efecto sobre la congestión simulada (semilla 42, con choques del Punto B)
+Hasta ahora la red simulada iba holgada (Sección 17.8), así que los efectos de la
+Sección 17 y del Punto B apenas se notaban. Con la demanda de la EOD:
+- **V/C en arcos de línea:** mediana 0.16, percentil 90 de 0.49 y percentil 99 de 1.20;
+  1.7% de las filas pasan de V/C = 1.
+- **Por línea** (percentil 99 en días laborales): Línea 12 2.7, B 1.19, 8 1.11, 9 1.03 y
+  1 0.99. Los tramos más saturados son Línea 12 de Periférico Oriente a Ermita en la
+  mañana (V/C hasta 4.3).
+- **Congestión media:** 0.0506 min, frente a 0.0195 con el modelo gravitacional. El
+  percentil 99 sube de 0.27 a 0.66 min.
+- **Ejecución:** 1,256,640 filas (42 días), 92 eventos aleatorios, 14 eventos masivos, 0
+  violaciones FIFO (caída máxima 9.7 min) y ~2 min de simulación.
+
+### 19.6 Prueba de humo del modelo y del ruteo (una semilla; no son resultados para la tesis)
+
+| Horizonte | RMSE modelo | RMSE promedio histórico | RMSE persistencia | Mejora vs. histórico |
+|---|---|---|---|---|
+| 15 min | 0.069 | 0.151 | 0.150 | 55% |
+| 30 min | 0.092 | 0.150 | 0.237 | 39% |
+| 45 min | 0.104 | 0.148 | 0.295 | 30% |
+| 60 min | 0.112 | 0.146 | 0.345 | 23% |
+
+En las filas con evento a 15 min, la persistencia (0.25) sigue ganándole al modelo
+(0.82), como en la Sección 18.4.
+
+Ruteo, porcentaje del ahorro posible capturado en bloques con evento:
+
+| Horizonte | Reactivo | Reactivo + duración | IA anticipatoria | Híbrido |
+|---|---|---|---|---|
+| 15 min | 98.5% | 93.2% | 96.3% | 90.8% |
+| 60 min | 70.0% | 81.0% | 81.8% | 82.1% |
+
+Lectura preliminar:
+- A 15 min el reactivo basta.
+- A 60 min la IA supera al reactivo puro (+11.8 puntos), pero casi empata con el reactivo
+  que usa el aviso de duración (+0.8 puntos).
+- Es el mismo patrón de las Secciones 14–15, ahora sobre una demanda calibrada. Hay que
+  confirmarlo con las 30 semillas.
+
+### 19.7 Cómo ejecutar (orden completo desde la Sección 19)
+```bash
+source .venv/bin/activate
+python grafo_metro.py
+python calibracion_eod2017.py          # una vez; necesita datos_crudos/eod_2017/extraido/
+python generador_sintetico_horario.py  # EOD 2017, 2025-10-27 a 2025-12-07
+python simulador_congestion.py
+python entrenador_anticipatorio.py
+python ruteo_anticipatorio.py
+python experimento_semillas.py --variante base sin_choques
+```
+
+**Costo:** la ventana triplica el número de días.
+- **Por semilla:** ~2 min de simulación, ~10 min de entrenamiento y ~220 MB de dataset.
+- **Experimento completo** (30 semillas, dos variantes): del orden de 10–12 h y ~15 GB.
+
+### 19.8 Limitaciones que siguen (para el apartado 4.2 y el capítulo 7)
+- **La EOD es de 2017 y la afluencia de 2025.** Se supone que la forma horaria y los
+  destinos no cambiaron. Esto ignora la Línea 12 (cerrada 2021–2024), el trabajo remoto
+  posterior a la pandemia y las estaciones nuevas o renombradas.
+- **Sin domingos:** se usa el patrón del sábado.
+- **Muestra limitada:** el suavizado hace que las celdas con pocos encuestados se parezcan
+  a su nivel agregado.
+- **Solo entradas:** la afluencia trae entradas, no salidas, así que la matriz respeta el
+  total por origen pero no por destino (no hay doble restricción).
+- **Capacidad:** se mantiene la nominal (170 pasajeros por carro), no la de aplastamiento.
+
+### 19.9 Revisión de la capacidad de la Línea 12 (2026-12-12, antes del experimento de semillas)
+Con la demanda de la EOD, la Línea 12 quedaba pegada al tope del BPR en hora pico: V/C
+mediano de 2.0 en el pico y hasta 4.3. En la interfaz, el viaje Tláhuac → Mixcoac de las
+7:00 tardaba 174 min contra 54.6 de tiempo ideal. Revisión:
+
+- **Demanda: no está inflada.** En noviembre de 2025 la Línea 12 tuvo ~440 mil entradas
+  por día laboral, más que las líneas 8 (415 mil) y 9 (321 mil). La EOD incluso le da
+  menos peso (9.1% de las entradas) que la afluencia de 2025 (11.3%).
+- **Flota e intervalo: coinciden con lo publicado.** La flota es de 30 trenes FE-10 de 7
+  carros. El intervalo derivado es de 5.6 min (10.7 trenes/h por sentido); el STC reportó
+  7 min en octubre de 2024 y los usuarios reportan de 3 a 10 min.
+- **Capacidad por tren: subestimada, corregida.** El código aplicaba 170 pasajeros por
+  carro (7 × 170 = 1,190 por tren), pero los carros del FE-10 son más anchos y CAF
+  especifica 1,471 pasajeros por tren. Se agregó `PASAJEROS_POR_TREN = {'12': 1471}` en
+  `parametros_red.py`. La capacidad por sentido pasa de 12,780 a **15,798 pasajeros/h**.
+  Es un dato con fuente, corregido antes de correr el experimento, no un ajuste a
+  resultados.
+
+Efecto (semilla 42):
+- V/C pico mediano de la Línea 12: 2.0 → 1.6 (máximo 2.8).
+- Tláhuac → Mixcoac a las 7:00: 174 → 137 min.
+- Congestión media de la red: 0.0506 → 0.0347 min.
+- 0 violaciones FIFO.
+
+Los números de las Secciones 19.5 y 19.6 son anteriores a esta corrección.
+
+**Lo que queda: el BPR en un metro sobrecargado.** Con V/C = 1.6 el BPR multiplica el tiempo
+de cada tramo por ~2.0–2.5. En un metro, el exceso de demanda no hace que los trenes corran
+más lento: produce espera en andén porque la gente deja pasar trenes. Es la objeción del
+asesor sobre el apartado 2.3. Las salidas posibles: declararlo como limitación (opción a del
+asesor), o cambiar de función (asignación con capacidad en transporte público, Spiess y
+Florian, 1989; De Cea y Fernández, 1993). No se tocaron α, β ni el tope, porque cambiarlos
+es una decisión de modelado que debe tomarse con el asesor.
+
+Modelo y ruteo después de la corrección (semilla 42; reemplaza a 19.6):
+
+| Horizonte | RMSE modelo | Promedio histórico | Persistencia | Mejora vs. histórico |
+|---|---|---|---|---|
+| 15 min | 0.060 | 0.150 | 0.132 | 60% |
+| 60 min | 0.108 | 0.141 | 0.272 | 24% |
+
+| Horizonte | Reactivo | Reactivo + duración | IA anticipatoria | Híbrido |
+|---|---|---|---|---|
+| 15 min | 99.0% | 93.1% | 96.8% | 90.7% |
+| 60 min | 74.6% | 86.4% | 71.0% | 72.6% |
+
+**Ojo:** a 60 min la IA pasó de superar al reactivo (81.8% contra 70.0%) a quedar por
+debajo (71.0% contra 74.6%) solo por corregir la capacidad de una línea. Con una sola
+semilla y ~250 filas con evento en prueba, la comparación es muy sensible. Por eso el
+experimento de 30 semillas es indispensable antes de concluir.
+
+---
+
+## 20. Resultados del experimento de 30 semillas (versión de las Secciones 17–19, 2026-12-13)
+
+Corrida: `experimento_semillas.py --variante base sin_choques --paralelo 1`, del 2026-12-12
+a las 18:40 al 2026-12-13. Son 60 corridas sin errores (30 semillas × 2 variantes), de
+~18 min cada una. Log: `logs_experimento/experimento_v3_dirigida_20261212_1840.log`.
+Tablas: `modelos/v3_dirigida/`.
+
+Configuración común:
+- Gráfica dirigida, V/C por arco y transbordos diferenciados (Sección 17).
+- Demanda calibrada con la EOD 2017, del 2025-10-27 al 2025-12-07 (42 días; Sección 19).
+- Capacidad FE-10 en la Línea 12 (Sección 19.9).
+- RandomForest + línea/tramo, un modelo por horizonte.
+- Split 80/20 cronológico: 17,420 filas con evento en prueba por variante, sumando las
+  semillas.
+
+### 20.1 Modelo contra líneas base (segunda condición de refutación)
+Media de las 30 semillas. Las columnas "gana" cuentan en cuántas semillas el modelo tiene
+menor RMSE.
+
+| Variante | Horizonte | RMSE modelo | RMSE prom. histórico | RMSE persistencia | Mejora vs. histórico (mín.) | Gana a histórico | Gana a persistencia | Gana a persistencia con evento |
+|---|---|---|---|---|---|---|---|---|
+| base | 15 | 0.066 | 0.159 | 0.128 | 58% (45%) | 30/30 | 30/30 | 4/30 |
+| base | 30 | 0.088 | 0.156 | 0.195 | 43% (26%) | 30/30 | 30/30 | 9/30 |
+| base | 45 | 0.099 | 0.152 | 0.234 | 35% (18%) | 30/30 | 30/30 | 22/30 |
+| base | 60 | 0.109 | 0.149 | 0.267 | 27% (13%) | 30/30 | 30/30 | 23/30 |
+| sin_choques | 15 | 0.053 | 0.124 | 0.131 | 58% (49%) | 30/30 | 30/30 | 16/30 |
+| sin_choques | 60 | 0.088 | 0.117 | 0.269 | 26% (14%) | 30/30 | 30/30 | 28/30 |
+
+- **La segunda condición de refutación no se cumple:** el modelo supera al promedio
+  histórico por franja en las 30 semillas y en todos los horizontes.
+- **En las filas con evento, la persistencia le gana al modelo a corto plazo:** a 15 min
+  gana en 26 de 30 semillas en `base`. La ventaja del modelo aparece de 45 min en adelante.
+
+### 20.2 Ruteo en bloques con evento: porcentaje del ahorro posible capturado
+Valores con IC 95% bootstrap por conglomerado (semilla, fecha, bloque).
+
+**base** (con choques del Punto B):
+
+| Horizonte | Reactivo | Reactivo + duración | IA anticipatoria | Híbrido | P(IA > reactivo) | P(IA > reactivo + duración) |
+|---|---|---|---|---|---|---|
+| 15 | 97.6 [97.1; 98.1] | 94.0 [92.5; 95.3] | 97.3 [96.7; 97.9] | 93.7 | 15.7% | 100% |
+| 30 | 91.8 [90.2; 93.2] | 89.7 [87.8; 91.4] | 94.8 [93.9; 95.6] | 92.4 | 100% | 100% |
+| 45 | 80.0 [76.1; 83.3] | 80.5 [76.8; 83.7] | 90.9 [89.3; 92.3] | 89.7 | 100% | 100% |
+| 60 | 56.7 [47.8; 64.0] | 61.1 [53.1; 67.6] | 81.5 [78.4; 84.1] | 81.7 | 100% | 100% |
+
+**sin_choques** (generador de la Sección 17):
+
+| Horizonte | Reactivo | Reactivo + duración | IA anticipatoria | Híbrido |
+|---|---|---|---|---|
+| 15 | 89.3 [85.9; 92.1] | 89.5 [86.5; 92.1] | 91.1 [88.7; 93.1] | 90.2 |
+| 30 | 73.1 [66.6; 78.3] | 76.4 [70.6; 81.2] | 83.2 [79.9; 86.1] | 83.7 |
+| 45 | 48.9 [37.9; 58.1] | 54.8 [44.8; 63.1] | 75.0 [70.3; 79.0] | 75.8 |
+| 60 | 14.3 [−3.7; 29.0] | 22.7 [6.0; 36.2] | 65.9 [59.6; 71.3] | 66.2 |
+
+Lectura:
+1. **A 15 min anticipar no aporta:** el reactivo y la IA empatan (P = 16% de que la IA
+   ahorre más). Coincide con las Secciones 14–15.
+2. **De 30 min en adelante la IA supera al reactivo y al reactivo con aviso de duración**,
+   con intervalos que no se traslapan a 45 y 60 min. A 60 min captura 81.5% contra 56.7%.
+   El híbrido no mejora a la IA sola.
+3. **Los choques del Punto B no fabrican la ventaja de la IA; la reducen.** La recuperación
+   gradual y los choques persistentes hacen que el estado presente sea más informativo, y
+   el reactivo mejora mucho más que la IA: a 60 min pasa de 14% a 57%, la IA de 66% a 81%.
+   La brecha baja de 52 a 25 puntos. Es el argumento contra la objeción B del asesor: el
+   resultado no sale de un generador con ruido independiente, porque con desviaciones
+   persistentes el competidor reactivo se fortalece y aun así la IA gana de 30 min en
+   adelante.
+4. **El resultado de una sola semilla era ruido.** En la Sección 19.9, con la semilla 42, la
+   IA quedaba por debajo del reactivo a 60 min (71.0% contra 74.6%). Con 30 semillas la
+   diferencia a favor de la IA es amplia, y la semilla 42 era la excepción.
+
+### 20.3 La comparación pareada entre variantes no es válida aquí
+`comparacion_pareada_sin_choques_vs_base.csv` da porcentajes mayores a 100% para `base`.
+Esa función compara dos variantes sobre el mismo mundo simulado (mismo oráculo), como las
+del aviso. `base` y `sin_choques` tienen demanda distinta, de modo que el oráculo cambia; el
+script lo advierte ("el ahorro del oraculo difiere entre variantes"). **No debe citarse.**
+La comparación válida es la de cada sistema dentro de su variante (20.2).
+
+### 20.4 Advertencias para el capítulo 6
+- **Los IC pueden ser algo optimistas:** los bloques consecutivos de un mismo evento están
+  correlacionados.
+- **El costo del Punto B es un supuesto:** la parte de los resultados que depende de él
+  (fracción de desvío, eventos masivos, AR(1)) descansa en parámetros ilustrativos.
+- **Sigue la limitación de la BPR** en la Línea 12 (Sección 19.9).
+- **Importancia por permutación** (modelo de 15 min, media de 30 semillas; mide el aumento
+  del RMSE en minutos al barajar cada variable):
+  - Lo que más pesa: `congestibilidad_t` (0.44), la hora y el minuto (0.07 y 0.03) y los
+    rezagos (0.01 a 0.07).
+  - Casi no pesan: las variables del evento (edad, tipo y severidad, ≤ 0.0005).
+  - No pesa nada: `desvio_potencial_vc` (0.0000).
+  - **Conclusión:** el modelo no aprovecha la variable de contagio. Su ventaja sale de la
+    dinámica reciente de la congestión y del momento del día, no de modelar el desvío de
+    la demanda. Esto importa para el apartado 3.1: el contagio está en el generador, pero
+    el modelo no lo representa de forma explícita.
+
+### 20.5 Reproducir y consultar
+- **Reproducir:**
+  `python experimento_semillas.py --variante base sin_choques --paralelo 1` (~18 h, ~28 GB).
+- **Paralelismo:** se usa `--paralelo 1` porque cada entrenamiento ocupa varios GB de RAM
+  (el equipo tiene 7 GB) y ya usa todos los núcleos.
+- **Solo recalcular tablas:** `--solo-agregar` recalcula las tablas sin volver a simular.
+- **Corridas por semilla:** `datos_procesados/semillas_v3_dirigida/<variante>/semilla_<s>/`
+  (dataset, modelo, ruteo, log, `factores_demanda.csv`, `eventos_masivos.csv`,
+  `verificacion_fifo.csv`).
+- **Tablas agregadas:** `modelos/v3_dirigida/`. La principal es `resultados_horizontes.csv`;
+  además, `resultados_semillas_bootstrap*.csv`, `resultados_semillas_por_edad*.csv` y
+  `resultados_semillas_por_tipo*.csv`.
+- **Métricas contra líneas base (20.1):** salen de la tabla "LÍNEAS BASE" que imprime el
+  entrenador en el `log.txt` de cada semilla. Todavía no hay un CSV agregado.
